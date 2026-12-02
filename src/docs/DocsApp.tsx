@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { Home } from "./pages/Home";
 import { Overview } from "./pages/Overview";
+import { dismissBoot } from "./boot";
 
 const Playground = lazy(() => import("./pages/Playground").then((m) => ({ default: m.Playground })));
 const MatrixRainPage     = lazy(() => import("./pages/components/MatrixRainPage").then((m) => ({ default: m.MatrixRainPage })));
@@ -80,10 +81,6 @@ const STARS: [number, number][] = [[33.5, 17.7], [23.3, 33.8], [14.6, 57.2], [17
 // The logo's enso, cut in paper strips that draw themselves while a page chunk loads.
 function Loading() {
   const [line, setLine] = React.useState(0);
-  React.useEffect(() => {
-    const id = setInterval(() => setLine((l) => (l + 1) % LOADING_LINES.length), 1400);
-    return () => clearInterval(id);
-  }, []);
   return (
     <div className="otc-loader" role="status" aria-label="Loading">
       <svg className="otc-loader-mark" viewBox="0 0 128 128" aria-hidden="true">
@@ -102,15 +99,25 @@ function Loading() {
           <circle className="otc-loader-ink" cx="66" cy="65" r="27" stroke="#2b2118" />
         </g>
       </svg>
-      <span className="otc-loader-caption" aria-hidden="true">{LOADING_LINES[line]}</span>
+      {/* caption fades in/out on a loop; swap text at the invisible end of each cycle */}
+      <span className="otc-loader-caption" aria-hidden="true" onAnimationIteration={() => setLine((l) => (l + 1) % LOADING_LINES.length)}>
+        {LOADING_LINES[line]}
+      </span>
     </div>
   );
+}
+
+// Mounted inside the route Suspense: its effect only runs once the first route (and its lazy chunk) has committed.
+function BootDone() {
+  React.useEffect(dismissBoot, []);
+  return null;
 }
 
 export function DocsApp() {
   return (
     <Layout>
       <Suspense fallback={<Loading />}>
+        <BootDone />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/overview" element={<Overview />} />
