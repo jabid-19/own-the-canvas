@@ -19,4 +19,4 @@ Key routing rules:
 
 ## Before every commit
 
-Run `yarn build && yarn build:lib` on the final state of the changes. Both must exit 0. If either fails, do not commit: fix it first, or report the failure. If the build regenerates tracked files, include them in the commit.
+Run `yarn build && yarn build:lib` on the final state of the changes. `.githooks/pre-commit` enforces this (enable once per clone: `git config core.hooksPath .githooks`); never bypass it with `--no-verify`. Both must exit 0. If either fails, do not commit: fix it first, or report the failure. If the build regenerates tracked files, include them in the commit.
