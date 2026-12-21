@@ -3,9 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 import pkg from "../../../package.json";
 import { Helmet } from "react-helmet-async";
 import { sceneIndex } from "./PaperScene";
-import { CanvasTop } from "./CanvasTop";
 
-// the sheet peeking out from underneath each page picks up the banner's second colour
+// the sheet peeking out from underneath each page gets a colour picked from its title
 const UNDER = ["#f2b134", "#e8795a", "#2f6f73", "#e8795a", "#f2b134", "#f2b134"];
 
 const CSS = `
@@ -44,46 +43,8 @@ const CSS = `
   clip-path: var(--cut-sheet);
 }
 
-/* A stretched canvas leaning on the sheet: primed linen face, wrapped side edge with real
-   thickness, tension shading, and a cast shadow. */
-.page-banner {
-  position: relative;
-  padding: 22px 40px 22px 30px;
-}
-.page-canvas {
-  position: relative;
-  height: 128px;
-  overflow: hidden;
-  background: var(--grain), #fbf7ec;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), inset -3px -3px 10px rgba(43,26,8,.13), inset 2px 2px 6px rgba(255,255,255,.7);
-  clip-path: none;
-}
-.page-canvas svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-/* canvas weave over everything, paint included, plus a faint sheen */
-.page-canvas::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(118deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 34%, rgba(255,255,255,0) 70%, rgba(255,255,255,.1) 100%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5'%3E%3Cpath d='M0 .5H5' stroke='rgba(43,26,8,.13)'/%3E%3Cpath d='M.5 0V5' stroke='rgba(43,26,8,.13)'/%3E%3Cpath d='M0 3H5M3 0V5' stroke='rgba(255,255,255,.18)'/%3E");
-  mix-blend-mode: multiply;
-}
-/* the side edge, drawn as a stack of offset faces on a wrapper so overflow:hidden doesn't cut it */
-.page-canvas-wrap {
-  position: relative;
-  box-shadow: 1px 1px 0 #e6dbc2, 2px 2px 0 #e6dbc2, 3px 3px 0 #e6dbc2, 4px 4px 0 #e6dbc2, 5px 5px 0 #e6dbc2, 6px 6px 0 #d6c8a8, 7px 7px 0 #d6c8a8, 8px 8px 0 #d6c8a8, 9px 9px 0 #d6c8a8, 10px 10px 0 #d6c8a8, 16px 18px 20px rgba(var(--shadow-ink), .32);
-}
-
 .page-shell {
-  padding: 8px 56px 88px;
+  padding: 48px 56px 88px;
 }
 
 /* washi tape */
@@ -410,14 +371,12 @@ const CSS = `
 
 @media (max-width: 768px) {
   .page-desk { padding: 20px 12px 56px; }
-  .page-shell { padding: 8px 22px 64px; }
-  .page-banner { padding: 16px 20px 14px 14px; }
-  .page-canvas { height: 96px; }
+  .page-shell { padding: 36px 22px 64px; }
   .page-preview { height: 240px; margin: 34px 22px 26px; }
 }
 @media (max-width: 480px) {
   .page-desk { padding: 14px 6px 48px; }
-  .page-shell { padding: 8px 16px 56px; }
+  .page-shell { padding: 28px 16px 56px; }
   .page-preview { margin: 28px 12px 22px; height: 220px; }
 }
 `;
@@ -440,13 +399,6 @@ export function PageShell({ eyebrow, title, lead, children }: PageShellProps) {
       <div className="page-desk">
         <div className="page-sheet-wrap" style={{ "--under": UNDER[sceneIndex(title)] } as React.CSSProperties}>
           <article className="page-sheet">
-            <div className="page-banner">
-              <div className="page-canvas-wrap">
-                <div className="page-canvas">
-                  <CanvasTop seed={title} />
-                </div>
-              </div>
-            </div>
             <div className="page-shell">
               {eyebrow && <div className="page-eyebrow">{eyebrow}</div>}
               <h1 className="page-title">{title}</h1>

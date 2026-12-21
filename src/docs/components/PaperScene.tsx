@@ -11,10 +11,6 @@ const PALETTES: string[][] = [
 ];
 const TREE = "#22403a";
 
-export function scenePalette(seed: string): string[] {
-  return PALETTES[sceneIndex(seed)];
-}
-
 export function sceneIndex(seed: string): number {
   let h = 0;
   for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) | 0;

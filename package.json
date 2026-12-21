@@ -33,9 +33,7 @@
       "types": "./lib/index.d.ts"
     }
   },
-  "bin": {
-    "own-the-canvas": "bin/mcp.mjs"
-  },
+  "bin": "bin/mcp.mjs",
   "files": [
     "lib",
     "bin/mcp.mjs",
