@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { DragonCursor } from "../../../components/DragonCursor";
@@ -79,27 +80,31 @@ function DragonCursorPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <DragonCursor
+      preset={preset}
+      bodyColor={bodyColor}
+      eyeColor={eyeColor}
+      fireColor={fireColor}
+      backgroundColor={bg}
+      segmentCount={segments}
+      segmentSize={segSize}
+      followSpeed={followSpeed}
+      wingSpan={wingSpan}
+      showFire={showFire}
+      interactive={interactive}
+      starCount={starCount}
+      starColor={starColor}
+      glowingStars={glowingStars}
+      starGlowBlur={starGlowBlur}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: bg }}>
-      <DragonCursor
-        preset={preset}
-        bodyColor={bodyColor}
-        eyeColor={eyeColor}
-        fireColor={fireColor}
-        backgroundColor={bg}
-        segmentCount={segments}
-        segmentSize={segSize}
-        followSpeed={followSpeed}
-        wingSpan={wingSpan}
-        showFire={showFire}
-        interactive={interactive}
-        starCount={starCount}
-        starColor={starColor}
-        glowingStars={glowingStars}
-        starGlowBlur={starGlowBlur}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text={interactive ? "Move cursor to guide the dragon" : "Dragon wanders autonomously"} />
     </div>
   );
@@ -129,7 +134,7 @@ function DragonCursorPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="DragonCursor" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function DragonCursorPage() {
@@ -142,10 +147,7 @@ export function DragonCursorPage() {
     >
       <DragonCursorPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
 
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="DragonCursor" />
 
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>

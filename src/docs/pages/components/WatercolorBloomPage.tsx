@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { WatercolorBloom } from "../../../components/WatercolorBloom";
@@ -94,28 +95,32 @@ function WatercolorBloomPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <WatercolorBloom
+      preset={preset}
+      colors={colors}
+      backgroundColor={bg}
+      bloomRadius={bloomRadius}
+      bloomSpeed={bloomSpeed}
+      opacity={opacity}
+      wetEdge={wetEdge}
+      layerCount={layerCount}
+      noiseAmount={noiseAmount}
+      fadeSpeed={fadeSpeed}
+      interactive={interactive}
+      autoBloom={autoBloom}
+      autoBloomInterval={autoInterval}
+      resolution={resolution}
+      animated={animated}
+      maxBlooms={maxBlooms}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <WatercolorBloom
-        preset={preset}
-        colors={colors}
-        backgroundColor={bg}
-        bloomRadius={bloomRadius}
-        bloomSpeed={bloomSpeed}
-        opacity={opacity}
-        wetEdge={wetEdge}
-        layerCount={layerCount}
-        noiseAmount={noiseAmount}
-        fadeSpeed={fadeSpeed}
-        interactive={interactive}
-        autoBloom={autoBloom}
-        autoBloomInterval={autoInterval}
-        resolution={resolution}
-        animated={animated}
-        maxBlooms={maxBlooms}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel />
     </div>
   );
@@ -149,7 +154,7 @@ function WatercolorBloomPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="WatercolorBloom" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function WatercolorBloomPage() {
@@ -161,6 +166,8 @@ export function WatercolorBloomPage() {
       lead="Soft watercolor washes that bloom and layer with wet-edge effects. Click the canvas to spawn blooms at your cursor. Each bloom grows organically with noisy edges and a characteristic wet paper ring."
     >
       <WatercolorBloomPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="WatercolorBloom" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

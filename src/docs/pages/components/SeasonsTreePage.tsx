@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { DemoSolid } from "../../components/DemoSolid";
@@ -79,25 +80,29 @@ function SeasonsTreePlayground({ onReset }: { onReset?: () => void }) {
     ...(collide ? [``, `{/* falling leaves land on any element marked: */}`, `<h1 data-otc-solid>Your headline here</h1>`] : []),
   ].join("\n");
 
+  const effect = (
+    <SeasonsTree
+      preset={preset}
+      season={season}
+      cycleSeconds={cycleSeconds}
+      trunkColor={trunkColor}
+      leafColor={leafColor}
+      blossomColor={blossomColor}
+      autumnColor={autumnColor}
+      backgroundColor={backgroundColor}
+      treeX={treeX}
+      treeSize={treeSize}
+      wind={wind}
+      interactive={interactive}
+      collide={collide}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: backgroundColor }}>
-      <SeasonsTree
-        preset={preset}
-        season={season}
-        cycleSeconds={cycleSeconds}
-        trunkColor={trunkColor}
-        leafColor={leafColor}
-        blossomColor={blossomColor}
-        autumnColor={autumnColor}
-        backgroundColor={backgroundColor}
-        treeX={treeX}
-        treeSize={treeSize}
-        wind={wind}
-        interactive={interactive}
-        collide={collide}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       {collide && <DemoSolid top="84%">Your headline here</DemoSolid>}
       <PLiveLabel text="Move the cursor across the tree to blow wind" />
     </div>
@@ -126,7 +131,7 @@ function SeasonsTreePlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="SeasonsTree" effect={effect} solid={collide} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function SeasonsTreePage() {
@@ -138,6 +143,8 @@ export function SeasonsTreePage() {
       lead="A tree that lives through the year: spring blossoms, full summer canopy, autumn leaves that let go and flutter down, bare winter branches capped with snow. Every branch sways on its own, and the cursor blows through like wind."
     >
       <SeasonsTreePlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="SeasonsTree" />
 
       <section className="page-section" aria-labelledby="how-h">
         <h2 className="page-h2" id="how-h">How the tree moves</h2>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { KelpForest } from "../../../components/KelpForest";
@@ -62,21 +63,25 @@ function KelpForestPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <KelpForest
+      preset={preset}
+      kelpColor={kelp}
+      fishColor={fish}
+      backgroundColor={bg}
+      kelpCount={kelpCount}
+      fishCount={fishCount}
+      current={current}
+      bubbles={bubbles}
+      lightRays={rays}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: bg }}>
-      <KelpForest
-        preset={preset}
-        kelpColor={kelp}
-        fishColor={fish}
-        backgroundColor={bg}
-        kelpCount={kelpCount}
-        fishCount={fishCount}
-        current={current}
-        bubbles={bubbles}
-        lightRays={rays}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text="Sweep the cursor to push the water" />
     </div>
   );
@@ -100,7 +105,7 @@ function KelpForestPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="KelpForest" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function KelpForestPage() {
@@ -112,6 +117,8 @@ export function KelpForestPage() {
       lead="An underwater kelp forest: buoyant stalks sway in the current, two schools of fish wander between them, bubbles rise, and light filters down from the surface. Sweep the cursor to push the water."
     >
       <KelpForestPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="KelpForest" />
 
       <section className="page-section" aria-labelledby="how-h">
         <h2 className="page-h2" id="how-h">How it moves</h2>

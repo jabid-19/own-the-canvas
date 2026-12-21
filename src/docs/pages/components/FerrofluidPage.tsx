@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { Ferrofluid } from "../../../components/Ferrofluid";
@@ -65,22 +66,26 @@ function FerrofluidPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <Ferrofluid
+      preset={preset}
+      fluidColor={fluidColor}
+      highlightColor={highlightColor}
+      backgroundColor={backgroundColor}
+      spikes={spikes}
+      spikeHeight={spikeHeight}
+      poolWidth={poolWidth}
+      strength={strength}
+      reflection={reflection}
+      interactive={interactive}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: backgroundColor }}>
-      <Ferrofluid
-        preset={preset}
-        fluidColor={fluidColor}
-        highlightColor={highlightColor}
-        backgroundColor={backgroundColor}
-        spikes={spikes}
-        spikeHeight={spikeHeight}
-        poolWidth={poolWidth}
-        strength={strength}
-        reflection={reflection}
-        interactive={interactive}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text="Your cursor is the magnet \u00b7 click to pulse" />
     </div>
   );
@@ -105,7 +110,7 @@ function FerrofluidPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Ferrofluid" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function FerrofluidPage() {
@@ -117,6 +122,8 @@ export function FerrofluidPage() {
       lead="A pool of glossy black ferrofluid on a polished table. Bring the cursor near and spikes erupt in a crown, leaning toward it like a magnet; pull away and they melt back into a smooth puddle. Click to pulse the field."
     >
       <FerrofluidPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="Ferrofluid" />
 
       <section className="page-section" aria-labelledby="how-h">
         <h2 className="page-h2" id="how-h">Why it spikes</h2>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { Komorebi } from "../../../components/Komorebi";
@@ -59,10 +60,14 @@ function KomorebiPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <Komorebi preset={preset} lightColor={light} shadowColor={shadow} backgroundColor={bg} sunHeight={sun}
+      density={density} wind={wind} interactive={interactive} width="100%" height="100%" />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <Komorebi preset={preset} lightColor={light} shadowColor={shadow} backgroundColor={bg} sunHeight={sun}
-        density={density} wind={wind} interactive={interactive} width="100%" height="100%" />
+      {effect}
       <PLiveLabel text={interactive ? "Move to stir the leaves · tap for a gust" : undefined} />
     </div>
   );
@@ -86,7 +91,7 @@ function KomorebiPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Komorebi" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function KomorebiPage() {
@@ -98,6 +103,8 @@ export function KomorebiPage() {
       lead="木漏れ日: sunlight filtering through leaves onto a wall. Every gap in the canopy is a pinhole camera, so the light spots are little images of the sun, stretched into ovals as it gets lower. They open, close and drift as the unseen branches sway, under the soft shadows of nearer leaves. Your cursor is a breeze; a tap sends a gust rippling outward."
     >
       <KomorebiPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+      <GoodFor name="Komorebi" />
+
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>
         <p className="page-p">

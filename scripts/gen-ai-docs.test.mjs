@@ -19,3 +19,14 @@ test("component markdown has a working import and only real presets", () => {
   expect(md).toContain('<MoonlitSea preset="default" />');
   expect(md).toContain("| `horizon` | `number` | `0.42` |");
 });
+
+test("good-for lines reach the markdown and only name real props", () => {
+  for (const c of extractComponents()) {
+    expect(c.goodFor, c.name).toHaveLength(3);
+    const known = [...c.props.map((p) => p.name), "data-otc-solid"];
+    for (const { where, why } of c.goodFor) {
+      expect(componentMarkdown(c)).toContain(`- **${where}**: ${why}`);
+      for (const [, prop] of why.matchAll(/`([^`]+)`/g)) expect(known, `${c.name}: ${prop}`).toContain(prop);
+    }
+  }
+});

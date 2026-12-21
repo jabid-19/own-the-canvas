@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { DemoSolid } from "../../components/DemoSolid";
@@ -63,20 +64,24 @@ function PaperLanternsPlayground({ onReset }: { onReset?: () => void }) {
     ...(collide ? [``, `{/* tapping a marked element releases a lantern from it: */}`, `<button data-otc-solid>Make a wish</button>`] : []),
   ].join("\n");
 
+  const effect = (
+    <PaperLanterns
+      preset={preset}
+      color={color}
+      glowColor={glow}
+      backgroundColor={bg}
+      count={count}
+      riseSpeed={rise}
+      wind={wind}
+      collide={collide}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: bg }}>
-      <PaperLanterns
-        preset={preset}
-        color={color}
-        glowColor={glow}
-        backgroundColor={bg}
-        count={count}
-        riseSpeed={rise}
-        wind={wind}
-        collide={collide}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       {collide && <DemoSolid top="72%">Tap me: make a wish</DemoSolid>}
       <PLiveLabel text="Tap anywhere to release a lantern" />
     </div>
@@ -100,7 +105,7 @@ function PaperLanternsPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="PaperLanterns" effect={effect} solid={collide} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function PaperLanternsPage() {
@@ -112,6 +117,8 @@ export function PaperLanternsPage() {
       lead="Glowing sky lanterns rising into the night with depth, sway, and a warm flicker. Tap to release your own; with collide on, tapping a button sends a lantern up from it."
     >
       <PaperLanternsPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="PaperLanterns" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

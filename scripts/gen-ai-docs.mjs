@@ -1,7 +1,8 @@
 // Generates AI-readable docs from the docs-site component pages:
 //   public/llms.txt, public/llms-full.txt, public/components/<slug>.md  (served by the docs site)
 //   skills/own-the-canvas/SKILL.md + components.md                     (shipped in the npm package)
-// Source of truth = each src/docs/pages/components/*Page.tsx (title, lead, PROPS) + routes in DocsApp.tsx.
+// Source of truth = each src/docs/pages/components/*Page.tsx (title, lead, PROPS) + routes in DocsApp.tsx
+// + src/docs/moods.json + src/docs/goodFor.json.
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,6 +13,7 @@ const SITE = "https://own-the-canvas.vercel.app";
 export function extractComponents(root = ROOT) {
   const pagesDir = join(root, "src/docs/pages/components");
   const moods = JSON.parse(readFileSync(join(root, "src/docs/moods.json"), "utf8"));
+  const goodFor = JSON.parse(readFileSync(join(root, "src/docs/goodFor.json"), "utf8"));
   const app = readFileSync(join(root, "src/docs/DocsApp.tsx"), "utf8");
   const routes = Object.fromEntries(
     [...app.matchAll(/path="(\/components\/[^"]+)"\s+element=\{<(\w+)\s*\/>\}/g)].map((m) => [m[2], m[1]]),
@@ -25,16 +27,17 @@ export function extractComponents(root = ROOT) {
       const name = src.match(/title="([^"]+)"/)?.[1];
       const lead = src.match(/lead="([^"]+)"/)?.[1];
       const propsSrc = src.match(/const PROPS = (\[[\s\S]*?\n\]);/)?.[1];
-      if (!name || !lead || !propsSrc || !routes[page] || !moods[name])
-        throw new Error(`${file}: missing title, lead, PROPS, route or src/docs/moods.json entry`);
+      if (!name || !lead || !propsSrc || !routes[page] || !moods[name] || !goodFor[name])
+        throw new Error(`${file}: missing title, lead, PROPS, route, or entry in src/docs/moods.json or src/docs/goodFor.json`);
       // ponytail: PROPS is a plain object literal in our own source files, so evaluating it is safe and
       // cheaper than a TS parser. Switch to the TypeScript compiler API if pages ever compute PROPS.
       const props = new Function(`return ${propsSrc}`)();
-      return { name, lead, moods: moods[name], path: routes[page], props };
+      return { name, lead, moods: moods[name], goodFor: goodFor[name], path: routes[page], props };
     })
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
+const places = (c) => c.goodFor.map((g) => g.where).join("; ");
 const esc = (s) => String(s).replace(/\|/g, "\\|");
 
 export function componentMarkdown(c) {
@@ -46,6 +49,10 @@ export function componentMarkdown(c) {
     c.lead,
     "",
     `Mood: ${c.moods.join(", ")}`,
+    "",
+    "Good for:",
+    "",
+    ...c.goodFor.map((g) => `- **${g.where}**: ${g.why}`),
     "",
     `Docs and live playground: ${SITE}${c.path}`,
     "",
@@ -85,7 +92,7 @@ const HEADER = `# own-the-canvas
 
 export function generate(root = ROOT) {
   const components = extractComponents(root);
-  const index = components.map((c) => `- [${c.name}](${SITE}${c.path}.md): ${c.lead} Mood: ${c.moods.join(", ")}.`).join("\n");
+  const index = components.map((c) => `- [${c.name}](${SITE}${c.path}.md): ${c.lead} Mood: ${c.moods.join(", ")}. Good for: ${places(c)}.`).join("\n");
   const full = components.map(componentMarkdown).join("\n---\n\n");
 
   const out = {
@@ -100,9 +107,9 @@ ${HEADER}
 ${USAGE}
 ## Picking a component
 
-Choose from the list below by mood. Then read the component's section in [components.md](components.md) for its exact props and presets before writing code.
+Choose from the list below by mood and by where it will be used. Then read the component's section in [components.md](components.md) for its exact props and presets before writing code.
 
-${components.map((c) => `- **${c.name}** (${c.moods.join(", ")}): ${c.lead}`).join("\n")}
+${components.map((c) => `- **${c.name}** (${c.moods.join(", ")}): ${c.lead} Good for: ${places(c)}.`).join("\n")}
 `,
     "skills/own-the-canvas/components.md": full,
     // read by bin/mcp.mjs

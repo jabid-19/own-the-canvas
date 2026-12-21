@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { VoronoiCells } from "../../../components/VoronoiCells";
@@ -76,24 +77,28 @@ function VoronoiCellsPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <VoronoiCells
+      preset={preset}
+      cellCount={cellCount}
+      speed={speed}
+      colorMode={colorMode}
+      cellColor={cellColor}
+      backgroundColor={bg}
+      showEdges={showEdges}
+      edgeColor={edgeColor}
+      resolution={resolution}
+      relaxation={relaxation}
+      interactive={interactive}
+      animated={animated}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <VoronoiCells
-        preset={preset}
-        cellCount={cellCount}
-        speed={speed}
-        colorMode={colorMode}
-        cellColor={cellColor}
-        backgroundColor={bg}
-        showEdges={showEdges}
-        edgeColor={edgeColor}
-        resolution={resolution}
-        relaxation={relaxation}
-        interactive={interactive}
-        animated={animated}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel />
     </div>
   );
@@ -122,7 +127,7 @@ function VoronoiCellsPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="VoronoiCells" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function VoronoiCellsPage() {
@@ -134,6 +139,8 @@ export function VoronoiCellsPage() {
       lead="Animated Voronoi diagram where seed points drift and self-organize via Lloyd relaxation. Click to add seeds, drag to reposition them — each cell continuously reshapes to fill its territory."
     >
       <VoronoiCellsPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="VoronoiCells" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

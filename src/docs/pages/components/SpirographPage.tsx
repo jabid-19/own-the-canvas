@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColorArray, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { Spirograph } from "../../../components/Spirograph";
@@ -86,26 +87,30 @@ function SpirographPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <Spirograph
+      preset={preset}
+      innerRadius={innerRadius}
+      penDistance={penDistance}
+      speed={speed}
+      colors={colors}
+      backgroundColor={bg}
+      lineWidth={lineWidth}
+      trailFade={trailFade}
+      animated={animated}
+      autoReset={autoReset}
+      layerCount={layerCount}
+      symmetry={symmetry}
+      glowEffect={glowEffect}
+      glowBlur={glowBlur}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <Spirograph
-        preset={preset}
-        innerRadius={innerRadius}
-        penDistance={penDistance}
-        speed={speed}
-        colors={colors}
-        backgroundColor={bg}
-        lineWidth={lineWidth}
-        trailFade={trailFade}
-        animated={animated}
-        autoReset={autoReset}
-        layerCount={layerCount}
-        symmetry={symmetry}
-        glowEffect={glowEffect}
-        glowBlur={glowBlur}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel />
     </div>
   );
@@ -136,7 +141,7 @@ function SpirographPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Spirograph" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function SpirographPage() {
@@ -148,6 +153,8 @@ export function SpirographPage() {
       lead="Hypotrochoid parametric curves drawn incrementally in real time. Layer multiple curves, add rotational symmetry and glow — produces petals, mandalas, stars, and fractal-like rosettes."
     >
       <SpirographPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="Spirograph" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

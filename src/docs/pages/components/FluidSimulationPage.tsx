@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PColorArray, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { FluidSimulation, PRESETS as FLUID_PRESETS } from "../../../components/FluidSimulation";
@@ -54,11 +55,15 @@ function FluidSimulationPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <FluidSimulation preset={preset} resolution={resolution}
+      dissipation={dissipation} autoInk={autoInk} mouseForce={mouseForce}
+      inkColors={inkColors} backgroundColor={bg} width="100%" height="100%" />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <FluidSimulation preset={preset} resolution={resolution}
-        dissipation={dissipation} autoInk={autoInk} mouseForce={mouseForce}
-        inkColors={inkColors} backgroundColor={bg} width="100%" height="100%" />
+      {effect}
       <PLiveLabel text="Move cursor to paint fluid" />
     </div>
   );
@@ -82,7 +87,7 @@ function FluidSimulationPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="FluidSimulation" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function FluidSimulationPage() {
@@ -95,10 +100,7 @@ export function FluidSimulationPage() {
     >
       <FluidSimulationPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
 
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="FluidSimulation" />
 
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>

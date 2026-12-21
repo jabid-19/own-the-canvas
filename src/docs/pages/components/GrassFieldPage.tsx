@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { GrassField } from "../../../components/GrassField";
@@ -68,23 +69,27 @@ function GrassFieldPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <GrassField
+      preset={preset}
+      baseColor={base}
+      tipColor={tip}
+      backgroundColor={bg}
+      density={density}
+      bladeHeight={height}
+      wind={wind}
+      gusts={gusts}
+      flowers={flowers}
+      flowerColor={flower}
+      interactive={interactive}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: bg }}>
-      <GrassField
-        preset={preset}
-        baseColor={base}
-        tipColor={tip}
-        backgroundColor={bg}
-        density={density}
-        bladeHeight={height}
-        wind={wind}
-        gusts={gusts}
-        flowers={flowers}
-        flowerColor={flower}
-        interactive={interactive}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text="Sweep the cursor through the grass" />
     </div>
   );
@@ -110,7 +115,7 @@ function GrassFieldPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="GrassField" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function GrassFieldPage() {
@@ -122,6 +127,8 @@ export function GrassFieldPage() {
       lead="Thousands of grass blades on damped springs, swaying in a breeze while gust bands roll across the field. Walk the cursor through and the grass parts around it, then springs back."
     >
       <GrassFieldPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="GrassField" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

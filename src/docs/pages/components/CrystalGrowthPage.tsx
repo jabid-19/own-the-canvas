@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { CrystalGrowth } from "../../../components/CrystalGrowth";
@@ -90,27 +91,31 @@ function CrystalGrowthPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <CrystalGrowth
+      preset={preset}
+      crystalColor={crystalColor}
+      activeColor={activeColor}
+      backgroundColor={bg}
+      growthSpeed={growthSpeed}
+      symmetry={symmetry}
+      branchProbability={branchProb}
+      noiseAmount={noiseAmount}
+      cellSize={cellSize}
+      glowEffect={glowEffect}
+      glowBlur={glowBlur}
+      interactive={interactive}
+      autoReset={autoReset}
+      colorMode={colorMode}
+      animated={animated}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <CrystalGrowth
-        preset={preset}
-        crystalColor={crystalColor}
-        activeColor={activeColor}
-        backgroundColor={bg}
-        growthSpeed={growthSpeed}
-        symmetry={symmetry}
-        branchProbability={branchProb}
-        noiseAmount={noiseAmount}
-        cellSize={cellSize}
-        glowEffect={glowEffect}
-        glowBlur={glowBlur}
-        interactive={interactive}
-        autoReset={autoReset}
-        colorMode={colorMode}
-        animated={animated}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel />
     </div>
   );
@@ -142,7 +147,7 @@ function CrystalGrowthPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="CrystalGrowth" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function CrystalGrowthPage() {
@@ -154,6 +159,8 @@ export function CrystalGrowthPage() {
       lead="Snowflakes that grow: ice arms reach outward and sprout mirrored side branches in faceted, glowing prisms, then melt away and regrow with a new design. Click to seed a flake of your own."
     >
       <CrystalGrowthPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="CrystalGrowth" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

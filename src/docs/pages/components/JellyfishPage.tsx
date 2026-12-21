@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { DemoSolid } from "../../components/DemoSolid";
@@ -63,10 +64,14 @@ function JellyfishPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <Jellyfish preset={preset} count={count} bellColor={bell} glowColor={glow} backgroundColor={bg} tentacleLength={len}
+      pulseRate={pulseRate} interactive={interactive} collide={collide} width="100%" height="100%" />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <Jellyfish preset={preset} count={count} bellColor={bell} glowColor={glow} backgroundColor={bg} tentacleLength={len}
-        pulseRate={pulseRate} interactive={interactive} collide={collide} width="100%" height="100%" />
+      {effect}
       {collide && <DemoSolid>Drift around me</DemoSolid>}
       <PLiveLabel text={interactive ? "Stir the water · tap to make them flash" : undefined} />
     </div>
@@ -92,7 +97,7 @@ function JellyfishPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Jellyfish" effect={effect} solid={collide} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function JellyfishPage() {
@@ -104,6 +109,8 @@ export function JellyfishPage() {
       lead="Moon jellies in open water. Each bell swims by jet propulsion, a quick squeeze that drives it forward and a slow relax, while verlet tentacles and frilled oral arms trail and swirl in the wake. Your cursor stirs the water and they turn away from it; tap and nearby bells flash."
     >
       <JellyfishPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+      <GoodFor name="Jellyfish" />
+
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>
         <p className="page-p">

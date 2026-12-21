@@ -76,7 +76,7 @@ Your coding assistant can read the docs for every component, so it uses real pro
   mkdir -p .claude/skills && cp -r node_modules/own-the-canvas/skills/own-the-canvas .claude/skills/
   ```
 - **Cursor, Copilot, ChatGPT, others:** point them at [`llms.txt`](https://own-the-canvas.vercel.app/llms.txt) (index) or [`llms-full.txt`](https://own-the-canvas.vercel.app/llms-full.txt) (every component and prop).
-- **One component:** every docs page has **Copy prompt**, **Open in Claude**, and **Open in ChatGPT** buttons, and a Markdown version at the page URL plus `.md` (e.g. [`/components/koi-pond.md`](https://own-the-canvas.vercel.app/components/koi-pond.md)).
+- **One component:** every docs page has **Copy AI prompt**, **Ask Claude**, and **Ask ChatGPT** buttons that include your playground settings, and a Markdown version at the page URL plus `.md` (e.g. [`/components/koi-pond.md`](https://own-the-canvas.vercel.app/components/koi-pond.md)).
 
 ---
 

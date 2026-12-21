@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { DiffusionAggregation, PRESETS as DLA_PRESETS } from "../../../components/DiffusionAggregation";
@@ -64,23 +65,27 @@ function DiffusionAggregationPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <DiffusionAggregation
+      preset={preset}
+      particleColor={particleColor}
+      walkerColor={walkerColor}
+      backgroundColor={bg}
+      particleSize={particleSize}
+      walkerCount={walkerCount}
+      stepsPerFrame={stepsPerFrame}
+      seedMode={seedMode}
+      showWalkers={showWalkers}
+      glowEffect={glowEffect}
+      glowBlur={glowBlur}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <DiffusionAggregation
-        preset={preset}
-        particleColor={particleColor}
-        walkerColor={walkerColor}
-        backgroundColor={bg}
-        particleSize={particleSize}
-        walkerCount={walkerCount}
-        stepsPerFrame={stepsPerFrame}
-        seedMode={seedMode}
-        showWalkers={showWalkers}
-        glowEffect={glowEffect}
-        glowBlur={glowBlur}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel />
     </div>
   );
@@ -108,7 +113,7 @@ function DiffusionAggregationPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="DiffusionAggregation" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function DiffusionAggregationPage() {
@@ -120,6 +125,8 @@ export function DiffusionAggregationPage() {
       lead="Diffusion-limited aggregation — particles random-walk until they touch the growing fractal cluster and permanently stick. Produces coral branches, snowflakes, lightning trees, and frost crystals depending on seed mode and color."
     >
       <DiffusionAggregationPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="DiffusionAggregation" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

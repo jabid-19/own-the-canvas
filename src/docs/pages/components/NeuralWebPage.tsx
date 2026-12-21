@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { NeuralWeb } from "../../../components/NeuralWeb";
@@ -99,30 +100,34 @@ function NeuralWebPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <NeuralWeb
+      preset={preset}
+      nodeCount={nodeCount}
+      nodeColor={nodeColor}
+      edgeColor={edgeColor}
+      signalColor={signalColor}
+      backgroundColor={bg}
+      connectionRadius={connRadius}
+      nodeRadius={nodeRadius}
+      lineWidth={lineWidth}
+      speed={speed}
+      pulseInterval={pulseInterval}
+      pulseDecay={pulseDecay}
+      glowEffect={glowEffect}
+      glowBlur={glowBlur}
+      interactive={interactive}
+      animated={animated}
+      wander={wander}
+      wanderSpeed={wanderSpeed}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <NeuralWeb
-        preset={preset}
-        nodeCount={nodeCount}
-        nodeColor={nodeColor}
-        edgeColor={edgeColor}
-        signalColor={signalColor}
-        backgroundColor={bg}
-        connectionRadius={connRadius}
-        nodeRadius={nodeRadius}
-        lineWidth={lineWidth}
-        speed={speed}
-        pulseInterval={pulseInterval}
-        pulseDecay={pulseDecay}
-        glowEffect={glowEffect}
-        glowBlur={glowBlur}
-        interactive={interactive}
-        animated={animated}
-        wander={wander}
-        wanderSpeed={wanderSpeed}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel />
     </div>
   );
@@ -156,7 +161,7 @@ function NeuralWebPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="NeuralWeb" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function NeuralWebPage() {
@@ -168,6 +173,8 @@ export function NeuralWebPage() {
       lead="A pulsing network graph where signals travel between connected nodes, decaying with each hop. Hover to highlight nodes, click to fire a pulse. Watch signals cascade through the network like synaptic firing."
     >
       <NeuralWebPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="NeuralWeb" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

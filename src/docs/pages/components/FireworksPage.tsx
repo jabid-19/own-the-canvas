@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { Fireworks } from "../../../components/Fireworks";
@@ -62,13 +63,17 @@ function FireworksPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <Fireworks preset={preset} particleCount={count} gravity={gravity}
+      spread={spread} backgroundColor={bg} showBackground={showBackground} autoLaunch={autoLaunch}
+      glowEffect={glow} starCount={starCount} starColor={starColor}
+      glowingStars={glowingStars} starGlowBlur={starGlowBlur}
+      width="100%" height="100%" />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <Fireworks preset={preset} particleCount={count} gravity={gravity}
-        spread={spread} backgroundColor={bg} showBackground={showBackground} autoLaunch={autoLaunch}
-        glowEffect={glow} starCount={starCount} starColor={starColor}
-        glowingStars={glowingStars} starGlowBlur={starGlowBlur}
-        width="100%" height="100%" />
+      {effect}
       <PLiveLabel text="Click to launch a shell" />
     </div>
   );
@@ -97,7 +102,7 @@ function FireworksPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Fireworks" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function FireworksPage() {
@@ -110,10 +115,7 @@ export function FireworksPage() {
     >
       <FireworksPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
 
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="Fireworks" />
 
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>

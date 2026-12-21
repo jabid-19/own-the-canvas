@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { Boids } from "../../../components/Boids";
@@ -50,11 +51,15 @@ function BoidsPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <Boids preset={preset} count={count} maxSpeed={maxSpeed} color={color}
+      trailLength={trailLength} separationForce={sepForce}
+      backgroundColor={bg} width="100%" height="100%" />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <Boids preset={preset} count={count} maxSpeed={maxSpeed} color={color}
-        trailLength={trailLength} separationForce={sepForce}
-        backgroundColor={bg} width="100%" height="100%" />
+      {effect}
       <PLiveLabel text="Move cursor to scatter flock" />
     </div>
   );
@@ -76,7 +81,7 @@ function BoidsPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Boids" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function BoidsPage() {
@@ -89,10 +94,7 @@ export function BoidsPage() {
     >
       <BoidsPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
 
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="Boids" />
 
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>

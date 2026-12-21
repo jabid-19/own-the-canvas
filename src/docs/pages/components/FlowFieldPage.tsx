@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PColorArray, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { FlowField, PRESETS as FLOWFIELD_PRESETS } from "../../../components/FlowField";
@@ -59,11 +60,15 @@ function FlowFieldPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <FlowField preset={preset} particleCount={count} speed={speed}
+      curl={curl} interactive={interactive} lineWidth={lineWidth} colors={colors} backgroundColor={bg}
+      width="100%" height="100%" />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <FlowField preset={preset} particleCount={count} speed={speed}
-        curl={curl} interactive={interactive} lineWidth={lineWidth} colors={colors} backgroundColor={bg}
-        width="100%" height="100%" />
+      {effect}
       <PLiveLabel />
     </div>
   );
@@ -90,7 +95,7 @@ function FlowFieldPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="FlowField" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function FlowFieldPage() {
@@ -103,10 +108,7 @@ export function FlowFieldPage() {
     >
       <FlowFieldPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
 
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="FlowField" />
 
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>

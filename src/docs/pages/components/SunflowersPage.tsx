@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { Sunflowers } from "../../../components/Sunflowers";
@@ -62,10 +63,14 @@ function SunflowersPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <Sunflowers preset={preset} count={count} petalColor={petal} centerColor={center} stemColor={stem} backgroundColor={bg}
+      wind={wind} followCursor={followCursor} interactive={interactive} width="100%" height="100%" />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <Sunflowers preset={preset} count={count} petalColor={petal} centerColor={center} stemColor={stem} backgroundColor={bg}
-        wind={wind} followCursor={followCursor} interactive={interactive} width="100%" height="100%" />
+      {effect}
       <PLiveLabel text={followCursor ? "You are the sun · tap a flower head" : "Tap a flower head"} />
     </div>
   );
@@ -90,7 +95,7 @@ function SunflowersPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Sunflowers" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function SunflowersPage() {
@@ -102,6 +107,8 @@ export function SunflowersPage() {
       lead="A row of sunflowers at golden hour. Your cursor is the sun: each heavy head turns to face it on a lagging, springy follow, foreshortened in 3D, with seeds packed in a golden-angle Fibonacci spiral. Stems sway in gusts and in your cursor's wake; tap a head to shake loose a few petals."
     >
       <SunflowersPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+      <GoodFor name="Sunflowers" />
+
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>
         <p className="page-p">

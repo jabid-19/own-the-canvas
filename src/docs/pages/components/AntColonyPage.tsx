@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { AntColony } from "../../../components/AntColony";
@@ -95,29 +96,33 @@ function AntColonyPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <AntColony
+      preset={preset}
+      antCount={antCount}
+      evaporationRate={evapRate}
+      diffusionRate={diffRate}
+      pheromoneStrength={phStrength}
+      antSpeed={antSpeed}
+      sensorAngle={sensorAngle}
+      sensorDistance={sensorDist}
+      turnSpeed={turnSpeed}
+      antColor={antColor}
+      pheromoneColor={phColor}
+      foodColor={foodColor}
+      nestColor={nestColor}
+      backgroundColor={bg}
+      maxFood={maxFood}
+      interactive={interactive}
+      animated={animated}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <AntColony
-        preset={preset}
-        antCount={antCount}
-        evaporationRate={evapRate}
-        diffusionRate={diffRate}
-        pheromoneStrength={phStrength}
-        antSpeed={antSpeed}
-        sensorAngle={sensorAngle}
-        sensorDistance={sensorDist}
-        turnSpeed={turnSpeed}
-        antColor={antColor}
-        pheromoneColor={phColor}
-        foodColor={foodColor}
-        nestColor={nestColor}
-        backgroundColor={bg}
-        maxFood={maxFood}
-        interactive={interactive}
-        animated={animated}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel />
     </div>
   );
@@ -150,7 +155,7 @@ function AntColonyPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="AntColony" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function AntColonyPage() {
@@ -162,6 +167,8 @@ export function AntColonyPage() {
       lead="A stigmergy simulation where ants leave pheromone trails to coordinate foraging. Watch emergent pathways form as the colony discovers food. Click anywhere to drop food sources and observe how the colony adapts its trail network."
     >
       <AntColonyPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="AntColony" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

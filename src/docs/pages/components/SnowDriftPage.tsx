@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { DemoSolid } from "../../components/DemoSolid";
@@ -74,24 +75,28 @@ function SnowDriftPlayground({ onReset }: { onReset?: () => void }) {
     ...(collide ? [``, `{/* snow piles up on any element marked: */}`, `<h1 data-otc-solid>Your headline here</h1>`] : []),
   ].join("\n");
 
+  const effect = (
+    <SnowDrift
+      preset={preset}
+      count={count}
+      color={color}
+      backgroundColor={backgroundColor}
+      flakeSize={flakeSize}
+      wind={wind}
+      fallSpeed={fallSpeed}
+      maxDepth={maxDepth}
+      floorDepth={floorDepth}
+      slope={slope}
+      interactive={interactive}
+      collide={collide}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: backgroundColor }}>
-      <SnowDrift
-        preset={preset}
-        count={count}
-        color={color}
-        backgroundColor={backgroundColor}
-        flakeSize={flakeSize}
-        wind={wind}
-        fallSpeed={fallSpeed}
-        maxDepth={maxDepth}
-        floorDepth={floorDepth}
-        slope={slope}
-        interactive={interactive}
-        collide={collide}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       {collide && <DemoSolid top="42%">Your headline here</DemoSolid>}
       <PLiveLabel text="Sweep the cursor across a drift to brush it off" />
     </div>
@@ -119,7 +124,7 @@ function SnowDriftPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="SnowDrift" effect={effect} solid={collide} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function SnowDriftPage() {
@@ -131,6 +136,8 @@ export function SnowDriftPage() {
       lead="Snowfall that actually piles up: on the ground and on top of your page's headline and buttons. Piles obey the angle of repose, so drifts slump and spill off the edges as clumps, and a cursor sweep brushes the snow away."
     >
       <SnowDriftPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="SnowDrift" />
 
       <section className="page-section" aria-labelledby="how-h">
         <h2 className="page-h2" id="how-h">How the drifts form</h2>

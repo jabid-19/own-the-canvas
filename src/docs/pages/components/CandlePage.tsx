@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { Candle } from "../../../components/Candle";
@@ -62,11 +63,15 @@ function CandlePlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <Candle preset={preset} flameColor={flame} coreColor={core} waxColor={wax} backgroundColor={bg}
+      size={size} candleHeight={candleHeight} flicker={flicker} glowIntensity={glow}
+      interactive={interactive} width="100%" height="100%" />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <Candle preset={preset} flameColor={flame} coreColor={core} waxColor={wax} backgroundColor={bg}
-        size={size} candleHeight={candleHeight} flicker={flicker} glowIntensity={glow}
-        interactive={interactive} width="100%" height="100%" />
+      {effect}
       <PLiveLabel text={interactive ? "Sweep the cursor past the flame · click to snuff" : "Live preview"} />
     </div>
   );
@@ -91,7 +96,7 @@ function CandlePlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Candle" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function CandlePage() {
@@ -103,10 +108,7 @@ export function CandlePage() {
       lead="A single pillar candle in a dark room. The flame breathes and flickers, leans into drafts from your cursor with a springy wobble, and lights the molten pool, the translucent wax and the table. Click to snuff it: the wick smoulders and a thread of smoke curls up before it relights."
     >
       <CandlePlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="Candle" />
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>
         <PropsTable props={PROPS} />

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { DemoSolid } from "../../components/DemoSolid";
@@ -73,11 +74,15 @@ function HummingbirdPlayground({ onReset }: { onReset?: () => void }) {
     collide ? `\n{/* marked elements become flowers; hover one to call a bird to it: */}\n<button data-otc-solid>Get started</button>` : null,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <Hummingbird preset={preset} bodyColor={body} throatColor={throat} bellyColor={belly} flowerColor={flower}
+      backgroundColor={bg} birdCount={birdCount} size={size} speed={speed} interactive={interactive}
+      showFlowers={showFlowers} collide={collide} width="100%" height="100%" />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <Hummingbird preset={preset} bodyColor={body} throatColor={throat} bellyColor={belly} flowerColor={flower}
-        backgroundColor={bg} birdCount={birdCount} size={size} speed={speed} interactive={interactive}
-        showFlowers={showFlowers} collide={collide} width="100%" height="100%" />
+      {effect}
       {collide && <DemoSolid top="30%">Hover me</DemoSolid>}
       <PLiveLabel text={interactive ? "Hold the cursor still nearby · move fast to scare" : "Live preview"} />
     </div>
@@ -106,7 +111,7 @@ function HummingbirdPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Hummingbird" effect={effect} solid={collide} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function HummingbirdPage() {
@@ -118,6 +123,8 @@ export function HummingbirdPage() {
       lead="Hummingbirds in a dusk garden. Wings blur too fast to see; each bird darts between trumpet flowers, stops dead, hovers and sips, its gorget flashing as it turns. Hold your cursor still and one comes to inspect it. With collide, your buttons become flowers, and the one you hover is visited first."
     >
       <HummingbirdPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+      <GoodFor name="Hummingbird" />
+
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>
         <p className="page-p">

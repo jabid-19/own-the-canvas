@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { IncenseSmoke } from "../../../components/IncenseSmoke";
@@ -66,22 +67,26 @@ function IncenseSmokePlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <IncenseSmoke
+      preset={preset}
+      sticks={sticks}
+      color={color}
+      emberColor={emberColor}
+      stickColor={stickColor}
+      backgroundColor={backgroundColor}
+      turbulence={turbulence}
+      rise={rise}
+      thickness={thickness}
+      interactive={interactive}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: backgroundColor }}>
-      <IncenseSmoke
-        preset={preset}
-        sticks={sticks}
-        color={color}
-        emberColor={emberColor}
-        stickColor={stickColor}
-        backgroundColor={backgroundColor}
-        turbulence={turbulence}
-        rise={rise}
-        thickness={thickness}
-        interactive={interactive}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text="Move through the smoke to stir it" />
     </div>
   );
@@ -106,7 +111,7 @@ function IncenseSmokePlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="IncenseSmoke" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function IncenseSmokePage() {
@@ -118,6 +123,8 @@ export function IncenseSmokePage() {
       lead="Smoke rising from incense: a single smooth thread near the ember that breaks into curls and wisps as it climbs, the laminar-to-turbulent transition of a real plume. Move the cursor through it and the air swirls."
     >
       <IncenseSmokePlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="IncenseSmoke" />
 
       <section className="page-section" aria-labelledby="how-h">
         <h2 className="page-h2" id="how-h">How the smoke flows</h2>

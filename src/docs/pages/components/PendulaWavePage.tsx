@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { PendulaWave } from "../../../components/PendulaWave";
@@ -98,29 +99,33 @@ function PendulaWavePlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <PendulaWave
+      preset={preset}
+      color={color}
+      color2={color2}
+      backgroundColor={bg}
+      lineWidth={lineWidth}
+      trailFade={trailFade}
+      speed={speed}
+      damping={damping}
+      freq1={freq1}
+      freq2={freq2}
+      freq3={freq3}
+      amplitude={amplitude}
+      colorMode={colorMode}
+      glowEffect={glowEffect}
+      glowBlur={glowBlur}
+      animated={animated}
+      autoReset={autoReset}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <PendulaWave
-        preset={preset}
-        color={color}
-        color2={color2}
-        backgroundColor={bg}
-        lineWidth={lineWidth}
-        trailFade={trailFade}
-        speed={speed}
-        damping={damping}
-        freq1={freq1}
-        freq2={freq2}
-        freq3={freq3}
-        amplitude={amplitude}
-        colorMode={colorMode}
-        glowEffect={glowEffect}
-        glowBlur={glowBlur}
-        animated={animated}
-        autoReset={autoReset}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel />
     </div>
   );
@@ -154,7 +159,7 @@ function PendulaWavePlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="PendulaWave" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function PendulaWavePage() {
@@ -166,6 +171,8 @@ export function PendulaWavePage() {
       lead="A harmonograph — three coupled pendulums whose combined motion traces intricate Lissajous-like curves. Damping slowly decays the energy, collapsing the pattern to its center before the cycle resets."
     >
       <PendulaWavePlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="PendulaWave" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

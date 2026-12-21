@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { Kaleidoscope } from "../../../components/Kaleidoscope";
@@ -75,23 +76,27 @@ function KaleidoscopePlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <Kaleidoscope
+      preset={preset}
+      segments={segments}
+      speed={speed}
+      colorA={colorA}
+      colorB={colorB}
+      backgroundColor={bg}
+      noiseScale={noiseScale}
+      zoomSpeed={zoomSpeed}
+      rotation={rotation}
+      resolution={resolution}
+      animated={animated}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <Kaleidoscope
-        preset={preset}
-        segments={segments}
-        speed={speed}
-        colorA={colorA}
-        colorB={colorB}
-        backgroundColor={bg}
-        noiseScale={noiseScale}
-        zoomSpeed={zoomSpeed}
-        rotation={rotation}
-        resolution={resolution}
-        animated={animated}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel />
     </div>
   );
@@ -118,7 +123,7 @@ function KaleidoscopePlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Kaleidoscope" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function KaleidoscopePage() {
@@ -130,6 +135,8 @@ export function KaleidoscopePage() {
       lead="Coloured glass shards and beads tumble inside a mirrored wedge, reflected around the centre into an ever-changing rosette that fills the whole canvas edge to edge."
     >
       <KaleidoscopePlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="Kaleidoscope" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

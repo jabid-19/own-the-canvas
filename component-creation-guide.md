@@ -14,11 +14,13 @@ For a component named `MyEffect`:
 3. `src/components/MyEffect/index.ts` — barrel re-export
 4. `src/docs/pages/components/MyEffectPage.tsx` — docs playground page
 
-**Edit (4 existing files):**
+**Edit (6 existing files):**
 5. `src/index.ts` — add export
 6. `src/docs/DocsApp.tsx` — add lazy import + route
 7. `src/docs/components/Sidebar.tsx` — add nav link
 8. `src/docs/moods.json` — add mood tags (feeds docs search, llms.txt, the skill and the MCP server)
+9. `src/docs/goodFor.json` — three "Good for" lines (feeds the page, llms.txt, the skill and the MCP server)
+10. `src/docs/scenes/catalog.ts` — hero, card and one scene of its own
 
 ---
 
@@ -389,6 +391,7 @@ The playground page drives the live demo, controls, dynamic code block, and prop
 
 ```tsx
 import { useState } from "react";
+import { GoodFor } from "../../components/GoodFor";
 import { PageShell } from "../../components/PageShell";
 import { PropsTable } from "../../components/PropsTable";
 import {
@@ -434,18 +437,22 @@ function MyEffectPlayground() {
     `/>`,
   ].join("\n");
 
-  // 4. Preview — the live canvas
+  // 4. Effect and preview — the effect is shared with the scene switcher and must come first in the preview
+  const effect = (
+    <MyEffect
+      preset={preset}
+      color={color}
+      backgroundColor={bg}
+      speed={speed}
+      mode={mode}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: bg }}>
-      <MyEffect
-        preset={preset}
-        color={color}
-        backgroundColor={bg}
-        speed={speed}
-        mode={mode}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel />
     </div>
   );
@@ -476,7 +483,7 @@ function MyEffectPlayground() {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} />;
+  return <PlaygroundShell scenes="MyEffect" effect={effect} preview={preview} controls={controls} code={code} />;
 }
 
 // 6. Page component
@@ -489,10 +496,7 @@ export function MyEffectPage() {
     >
       <MyEffectPlayground />
 
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="MyEffect" />
 
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>
@@ -549,6 +553,22 @@ The array is displayed as-is — put your component where it makes sense alphabe
 
 Then add 6–10 lowercase mood tags to `src/docs/moods.json`, e.g. `"MyEffect": ["calm", "night", "water", "dreamy"]`. Mix feeling (calm, cozy, eerie), scene (ocean, forest, city), time/season (night, winter) and color words people would type. The build and tests fail without an entry.
 
+Add three lines to `src/docs/goodFor.json`: where the effect fits, and why. Put prop names in backticks; a test checks that they exist.
+
+Add the scenes to `src/docs/scenes/catalog.ts`. Words are `[title, text, button]`. The third scene is a layout from `src/docs/scenes/layouts/` that suits this effect in particular:
+
+```ts
+  MyEffect: scenes({
+    hero: ["Sleep by the water", "Six rooms above the bay.", "Check dates"],
+    card: ["Night sailing", "Leaves the harbor at 9 pm", "Book a seat"],
+    own: ["Clock", "Night clock", ["23:48", "High tide in two hours", ""]],
+    // split: true  — one subject in the middle: hero text goes beside it
+    // light: true  — light background: dark text
+  }),
+```
+
+If the effect has a `collide` toggle, also pass `solid={collide}` to `PlaygroundShell`.
+
 ---
 
 ## Checklist
@@ -578,6 +598,8 @@ Copy this into a scratch note and check off as you go:
 [ ] src/docs/DocsApp.tsx — lazy import + route added
 [ ] src/docs/components/Sidebar.tsx — nav link added
 [ ] src/docs/moods.json — mood tags added
+[ ] src/docs/goodFor.json — three lines added
+[ ] src/docs/scenes/catalog.ts — scenes added, checked on a phone width too
 [ ] npm run dev — smoke test: page loads, canvas renders, controls work
 [ ] npm run type-check — no TypeScript errors
 ```

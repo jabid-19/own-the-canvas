@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { DemoSolid } from "../../components/DemoSolid";
@@ -57,19 +58,23 @@ function OrigamiCranesPlayground({ onReset }: { onReset?: () => void }) {
     ...(collide ? [``, `{/* cranes land on any element marked: */}`, `<h1 data-otc-solid>Your headline here</h1>`] : []),
   ].join("\n");
 
+  const effect = (
+    <OrigamiCranes
+      preset={preset}
+      count={count}
+      backgroundColor={backgroundColor}
+      size={size}
+      speed={speed}
+      interactive={interactive}
+      collide={collide}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: backgroundColor }}>
-      <OrigamiCranes
-        preset={preset}
-        count={count}
-        backgroundColor={backgroundColor}
-        size={size}
-        speed={speed}
-        interactive={interactive}
-        collide={collide}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       {collide && <DemoSolid top="58%">Your headline here</DemoSolid>}
       <PLiveLabel text="Cranes circle the cursor" />
     </div>
@@ -92,7 +97,7 @@ function OrigamiCranesPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="OrigamiCranes" effect={effect} solid={collide} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function OrigamiCranesPage() {
@@ -104,6 +109,8 @@ export function OrigamiCranesPage() {
       lead="A flock of folded-paper cranes, rendered as real 3D facets with flat paper shading, so every crease catches the light as they bank and flap. They circle your cursor and land on your page's elements."
     >
       <OrigamiCranesPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="OrigamiCranes" />
 
       <section className="page-section" aria-labelledby="how-h">
         <h2 className="page-h2" id="how-h">How they're drawn</h2>

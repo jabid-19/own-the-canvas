@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { DemoSolid } from "../../components/DemoSolid";
@@ -73,11 +74,15 @@ function OwlPlayground({ onReset }: { onReset?: () => void }) {
     collide ? `\n{/* the owl perches on top of a marked element: */}\n<h2 data-otc-solid>Night shift</h2>` : null,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <Owl preset={preset} featherColor={feather} bellyColor={belly} faceColor={face} eyeColor={eye}
+      beakColor={v.beak} branchColor={v.branch} backgroundColor={bg} earTufts={tufts} size={size}
+      blinkInterval={blinkInterval} followCursor={followCursor} collide={collide} width="100%" height="100%" />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <Owl preset={preset} featherColor={feather} bellyColor={belly} faceColor={face} eyeColor={eye}
-        beakColor={v.beak} branchColor={v.branch} backgroundColor={bg} earTufts={tufts} size={size}
-        blinkInterval={blinkInterval} followCursor={followCursor} collide={collide} width="100%" height="100%" />
+      {effect}
       {collide && <DemoSolid top="78%">Night shift</DemoSolid>}
       <PLiveLabel text={followCursor ? "Move the cursor, then hold still · tap to startle" : "Tap to startle"} />
     </div>
@@ -105,7 +110,7 @@ function OwlPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Owl" effect={effect} solid={collide} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function OwlPage() {
@@ -117,6 +122,8 @@ export function OwlPage() {
       lead="An owl on its perch. Owls can't move their eyes, so the whole head snaps to follow your cursor; it cocks its head when you hold still, bobs to judge distance when something moves fast, blinks slowly, gets drowsy when ignored and fluffs up when tapped. Turn on collide and it perches on your headline instead."
     >
       <OwlPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+      <GoodFor name="Owl" />
+
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>
         <p className="page-p">

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { MoonlitSea } from "../../../components/MoonlitSea";
@@ -65,22 +66,26 @@ function MoonlitSeaPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <MoonlitSea
+      preset={preset}
+      seaColor={seaColor}
+      skyColor={skyColor}
+      moonColor={moonColor}
+      horizon={horizon}
+      moonX={moonX}
+      waveHeight={waveHeight}
+      speed={speed}
+      stars={stars}
+      interactive={interactive}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: skyColor }}>
-      <MoonlitSea
-        preset={preset}
-        seaColor={seaColor}
-        skyColor={skyColor}
-        moonColor={moonColor}
-        horizon={horizon}
-        moonX={moonX}
-        waveHeight={waveHeight}
-        speed={speed}
-        stars={stars}
-        interactive={interactive}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text="Glide over the water to make ripples" />
     </div>
   );
@@ -105,7 +110,7 @@ function MoonlitSeaPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="MoonlitSea" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function MoonlitSeaPage() {
@@ -117,6 +122,8 @@ export function MoonlitSeaPage() {
       lead="The open sea at night: swells roll toward you in perspective, and the moon lays a path of glitter across the water where wave facets tilt its reflection into your eye. Glide the cursor over the water to leave ripples."
     >
       <MoonlitSeaPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="MoonlitSea" />
 
       <section className="page-section" aria-labelledby="how-h">
         <h2 className="page-h2" id="how-h">Where the glitter comes from</h2>

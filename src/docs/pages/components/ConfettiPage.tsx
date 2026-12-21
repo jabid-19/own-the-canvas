@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PToggle, PDivider, PButton, PLiveLabel } from "../../components/PlaygroundControls";
 import { Confetti } from "../../../components/Confetti";
@@ -59,9 +60,13 @@ function ConfettiPlayground({ onReset }: { onReset?: () => void }) {
     `}`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <Confetti trigger={trigger} palette={palette} particleCount={particleCount} spread={spread} gravity={gravity} wind={wind} continuous={continuous} width="100%" height="100%" />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", background: "#111111", position: "relative" }}>
-      <Confetti trigger={trigger} palette={palette} particleCount={particleCount} spread={spread} gravity={gravity} wind={wind} continuous={continuous} width="100%" height="100%" />
+      {effect}
       <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", pointerEvents: "none" }}>
         <div style={{ textAlign: "center", color: "#fff", fontFamily: "var(--mono)", opacity: 0.3 }}>
           <div style={{ fontSize: 32, fontWeight: 700, letterSpacing: 4 }}>CELEBRATE</div>
@@ -88,7 +93,7 @@ function ConfettiPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} previewActions={<PButton label="Launch confetti" onClick={fire} />} />;
+  return <PlaygroundShell scenes="Confetti" effect={effect} onAction={fire} preview={preview} controls={controls} code={code} onReset={onReset} previewActions={<PButton label="Launch confetti" onClick={fire} />} />;
 }
 
 export function ConfettiPage() {
@@ -101,10 +106,7 @@ export function ConfettiPage() {
     >
       <ConfettiPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
 
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="Confetti" />
 
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>

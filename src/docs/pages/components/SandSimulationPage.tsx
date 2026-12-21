@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { SandSimulation } from "../../../components/SandSimulation";
@@ -51,22 +52,26 @@ function SandSimulationPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <SandSimulation
+      preset={preset}
+      cellSize={cellSize}
+      brushSize={brushSize}
+      material={material}
+      sandColor={sandColor}
+      waterColor={waterColor}
+      fireColor={fireColor}
+      wallColor={wallColor}
+      backgroundColor={bg}
+      interactive={interactive}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <SandSimulation
-        preset={preset}
-        cellSize={cellSize}
-        brushSize={brushSize}
-        material={material}
-        sandColor={sandColor}
-        waterColor={waterColor}
-        fireColor={fireColor}
-        wallColor={wallColor}
-        backgroundColor={bg}
-        interactive={interactive}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel />
     </div>
   );
@@ -93,7 +98,7 @@ function SandSimulationPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="SandSimulation" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function SandSimulationPage() {
@@ -105,6 +110,8 @@ export function SandSimulationPage() {
       lead="Falling-sand cellular automaton that pours itself: drifting streams build banded dunes of ochre, rust and cream, and the floor drains when the pile gets high. Paint sand, water, fire, and walls with your mouse."
     >
       <SandSimulationPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="SandSimulation" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

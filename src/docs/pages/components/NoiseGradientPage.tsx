@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { NoiseGradient } from "../../../components/NoiseGradient";
@@ -45,9 +46,13 @@ function NoiseGradientPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <NoiseGradient colors={colors} speed={speed} scale={scale} octaves={octaves} animated={animated} width="100%" height="100%" />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <NoiseGradient colors={colors} speed={speed} scale={scale} octaves={octaves} animated={animated} width="100%" height="100%" />
+      {effect}
       <PLiveLabel text="Perlin noise gradient" />
     </div>
   );
@@ -68,7 +73,7 @@ function NoiseGradientPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="NoiseGradient" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function NoiseGradientPage() {
@@ -81,10 +86,7 @@ export function NoiseGradientPage() {
     >
       <NoiseGradientPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
 
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="NoiseGradient" />
 
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>

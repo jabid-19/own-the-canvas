@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { DemoSolid } from "../../components/DemoSolid";
@@ -73,11 +74,15 @@ function OctopusPlayground({ onReset }: { onReset?: () => void }) {
     collide ? `\n{/* arms grab the edges of marked elements: */}\n<div data-otc-solid>Deep dive</div>` : null,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <Octopus preset={preset} skinColor={skin} spotColor={spot} suckerColor={sucker} eyeColor={eye} inkColor={ink}
+      backgroundColor={bg} size={size} tentacleLength={tentacleLength} followCursor={followCursor}
+      interactive={interactive} collide={collide} width="100%" height="100%" />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <Octopus preset={preset} skinColor={skin} spotColor={spot} suckerColor={sucker} eyeColor={eye} inkColor={ink}
-        backgroundColor={bg} size={size} tentacleLength={tentacleLength} followCursor={followCursor}
-        interactive={interactive} collide={collide} width="100%" height="100%" />
+      {effect}
       {collide && <DemoSolid top="68%">Deep dive</DemoSolid>}
       <PLiveLabel text={interactive ? "Bring the cursor close · tap for ink" : "Live preview"} />
     </div>
@@ -106,7 +111,7 @@ function OctopusPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Octopus" effect={effect} solid={collide} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function OctopusPage() {
@@ -118,6 +123,8 @@ export function OctopusPage() {
       lead="An octopus drifting in deep water. Eight arms ripple and curl; the nearest reach out and coil around your cursor, and with collide they latch onto your page elements and pull the body along. It swims in jet pulses, its pupils stay level however it turns, and a tap makes it blanch, squirt ink and dart away."
     >
       <OctopusPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+      <GoodFor name="Octopus" />
+
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>
         <p className="page-p">

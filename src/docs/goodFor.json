@@ -1,0 +1,342 @@
+{
+  "AntColony": [
+    { "where": "Science and biology pages", "why": "Visitors click to drop food and watch the trails change." },
+    { "where": "Museum screens", "why": "Something new keeps happening, even when nobody touches it." },
+    { "where": "Teamwork and logistics stories", "why": "Shows many small workers finding a route together." }
+  ],
+  "AuroraBorealis": [
+    { "where": "Travel to the far north", "why": "A hero that shows the reason for the trip." },
+    { "where": "Sleep and relaxation apps", "why": "Slow color on a dark sky. Lower `intensity` for bedtime." },
+    { "where": "Winter events", "why": "Sits well behind a ticket or date, since the light stays near the top." }
+  ],
+  "BlackHole": [
+    { "where": "Space films and games", "why": "A dramatic opening screen with one clear center." },
+    { "where": "Astronomy lessons", "why": "The bent grid shows how gravity warps space. Toggle it with `lensing`." },
+    { "where": "Countdowns and teasers", "why": "The slow spin builds tension behind a date." }
+  ],
+  "Boids": [
+    { "where": "Nature and birdwatching sites", "why": "Moves like a real flock and scatters from the cursor." },
+    { "where": "Coding tutorials", "why": "A classic example of simple rules making complex motion." },
+    { "where": "Teamwork and delivery brands", "why": "Many parts moving as one, without a stock photo." }
+  ],
+  "BubbleUniverse": [
+    { "where": "Children's brands", "why": "Bubbles pop on click, so small visitors stay busy." },
+    { "where": "Soap, bath and laundry products", "why": "The theme fits before anyone reads a word." },
+    { "where": "Thank-you pages", "why": "A light, cheerful ending after a form." }
+  ],
+  "ButterflySwarm": [
+    { "where": "Gardens and nature parks", "why": "Butterflies come to a slow cursor and scatter from a fast one." },
+    { "where": "Spring sales", "why": "Adds life to a seasonal banner." },
+    { "where": "Children's books and learning", "why": "Gentle movement that rewards patience." }
+  ],
+  "Candle": [
+    { "where": "Candle and home shops", "why": "Shows warm light better than a product photo." },
+    { "where": "Memorial and remembrance pages", "why": "One quiet flame, nothing else moving." },
+    { "where": "Evening and bedtime apps", "why": "Mostly dark, so it is easy on tired eyes." }
+  ],
+  "Cat": [
+    { "where": "Empty states", "why": "A sleeping cat makes \"nothing here yet\" feel friendly." },
+    { "where": "Pet shops and shelters", "why": "It wakes, purrs and watches the visitor." },
+    { "where": "Personal sites", "why": "With `collide` on, it naps on a headline marked `data-otc-solid`." }
+  ],
+  "CloudSea": [
+    { "where": "Airlines and travel", "why": "The view from a window seat, behind a search form." },
+    { "where": "Sign-in pages", "why": "Calm and wide, with space for a form in the middle." },
+    { "where": "Meditation apps", "why": "Slow drift with no sudden movement. Lower `speed` to slow it further." }
+  ],
+  "Confetti": [
+    { "where": "Completed orders and sign-ups", "why": "Fire one burst when the success message appears." },
+    { "where": "Levels, streaks and goals", "why": "Marks a milestone someone worked for. Keep it rare so it stays special." },
+    { "where": "Launch and birthday pages", "why": "With `continuous`, confetti keeps coming for as long as `trigger` is true." }
+  ],
+  "CrystalGrowth": [
+    { "where": "Winter and holiday pages", "why": "Every snowflake grows with a new design." },
+    { "where": "Jewelry and glass brands", "why": "Sharp, glowing shapes that look cut by hand." },
+    { "where": "Loading screens", "why": "Growth gives the wait a sense of progress." }
+  ],
+  "Dandelion": [
+    { "where": "Journals and wellbeing apps", "why": "Blowing seeds away fits the idea of letting go." },
+    { "where": "Wish and message pages", "why": "A small ritual before someone writes." },
+    { "where": "Tea, herb and garden shops", "why": "With `collide` on, seeds settle on elements marked `data-otc-solid`." }
+  ],
+  "DiffusionAggregation": [
+    { "where": "Generative art portfolios", "why": "Each run grows a different shape." },
+    { "where": "Science articles", "why": "Shows how coral, frost and lightning get their branches." },
+    { "where": "Slow reveals", "why": "The cluster fills the space while someone reads." }
+  ],
+  "DragonCursor": [
+    { "where": "Game title screens", "why": "The dragon flies behind the menu and follows the cursor." },
+    { "where": "Fantasy books and campaigns", "why": "A hero for a novel, a comic or a tabletop group." },
+    { "where": "Playful portfolios", "why": "Gives visitors something to play with. Without a cursor, as on phones, it wanders by itself." }
+  ],
+  "Eye": [
+    { "where": "Opticians and eye care", "why": "A detailed eye that follows the visitor." },
+    { "where": "Thrillers and horror", "why": "Being watched back is unsettling in the right place." },
+    { "where": "Security and privacy pages", "why": "Makes the point about being seen." }
+  ],
+  "Ferrofluid": [
+    { "where": "Product design studios", "why": "Looks like a real object on a table." },
+    { "where": "Audio and speaker brands", "why": "Spikes rise and fall like sound made visible." },
+    { "where": "Magnet and physics lessons", "why": "The cursor acts as the magnet." }
+  ],
+  "FireEffect": [
+    { "where": "Grills and restaurants", "why": "Flames along the bottom, menu above." },
+    { "where": "Hot sauce and spicy food", "why": "Says \"hot\" at a glance. Change `palette` for blue or green fire." },
+    { "where": "Games", "why": "A quick backdrop for a boss fight or a game over screen." }
+  ],
+  "Fireflies": [
+    { "where": "Evening events", "why": "Sets the mood on an invite or ticket page. With `collide` on, fireflies perch on anything marked `data-otc-solid`." },
+    { "where": "Camping and travel sites", "why": "A night scene for a hero, dark enough for white text." },
+    { "where": "Sleep and journaling apps", "why": "Soft glow on a dark screen. Lower `count` to make it calmer." }
+  ],
+  "Fireworks": [
+    { "where": "New year and national holidays", "why": "A full show over a city skyline." },
+    { "where": "Countdowns", "why": "Set `autoLaunch` to false and let visitors launch their own." },
+    { "where": "Big announcements", "why": "For a result or a launch worth a real celebration." }
+  ],
+  "FlowField": [
+    { "where": "Music and focus apps", "why": "Endless flowing lines with no beginning or end." },
+    { "where": "Generative art portfolios", "why": "A new pattern on every visit." },
+    { "where": "Wind, weather and energy sites", "why": "Shows invisible currents without a chart." }
+  ],
+  "FluidSimulation": [
+    { "where": "Paint, ink and print brands", "why": "Visitors drag real-looking ink through water." },
+    { "where": "Music pages", "why": "Rich color that keeps changing for a whole track." },
+    { "where": "Creative portfolios", "why": "Invites play before the scroll." }
+  ],
+  "GalaxySpiral": [
+    { "where": "Planetariums and astronomy", "why": "Visitors tilt the galaxy with the cursor." },
+    { "where": "Science fiction games and books", "why": "An instant sense of scale." },
+    { "where": "Data and discovery products", "why": "Thousands of points that form one picture." }
+  ],
+  "GameOfLife": [
+    { "where": "Coding lessons", "why": "Click cells and see what the rules do." },
+    { "where": "Developer portfolios", "why": "A nod other programmers will notice." },
+    { "where": "404 pages", "why": "Gives a lost visitor something to play with." }
+  ],
+  "GrassField": [
+    { "where": "Farms, parks and outdoor brands", "why": "Grass parts as the cursor walks through it." },
+    { "where": "Site footers", "why": "A natural way to end a long page." },
+    { "where": "Golf, football and running", "why": "The ground itself becomes the hero." }
+  ],
+  "Hummingbird": [
+    { "where": "Bird and garden sites", "why": "Hold the cursor still and one comes closer." },
+    { "where": "Flower shops", "why": "With `collide` on, elements marked `data-otc-solid` become flowers to visit." },
+    { "where": "Empty states", "why": "A small visitor while there is nothing to show." }
+  ],
+  "IncenseSmoke": [
+    { "where": "Yoga and meditation", "why": "One thin line of smoke to rest your eyes on." },
+    { "where": "Incense, tea and perfume shops", "why": "Suggests a scent the screen cannot show." },
+    { "where": "Poetry and slow reading", "why": "Almost still, so it does not compete with text." }
+  ],
+  "InkMountains": [
+    { "where": "Poetry and book pages", "why": "Looks like a painted scroll, light enough for dark text." },
+    { "where": "Walking and hiking trips", "why": "Layers of hills suggest distance and travel." },
+    { "where": "Tea houses and Japanese food", "why": "Quiet, with plenty of empty paper." }
+  ],
+  "IvyGrowth": [
+    { "where": "Garden and plant shops", "why": "With `collide` on, ivy climbs cards marked `data-otc-solid`." },
+    { "where": "Hotels and historic places", "why": "Makes a new page feel old and lived in." },
+    { "where": "Long articles", "why": "The page slowly overgrows while someone reads." }
+  ],
+  "Jellyfish": [
+    { "where": "Aquariums and ocean charities", "why": "They swim, trail and turn away like the real thing." },
+    { "where": "Sleep and breathing apps", "why": "The slow pulse is easy to breathe along with." },
+    { "where": "Dark product pages", "why": "Soft glow that leaves room for text." }
+  ],
+  "Kaleidoscope": [
+    { "where": "Festivals and nightlife", "why": "Bright, symmetrical and always changing." },
+    { "where": "Music players", "why": "Works as a visual for any track." },
+    { "where": "Toy and craft shops", "why": "People know this pattern from childhood." }
+  ],
+  "KelpForest": [
+    { "where": "Diving and snorkeling", "why": "Puts the visitor underwater right away." },
+    { "where": "Aquariums and ocean science", "why": "Fish, light and plants in one scene." },
+    { "where": "Calm waiting screens", "why": "Slow sway with small things to notice." }
+  ],
+  "KoiPond": [
+    { "where": "Wellness and meditation apps", "why": "Slow, quiet movement sits behind a timer without pulling attention from it." },
+    { "where": "Restaurants, spas and hotels", "why": "Fills a hero where a stock photo would normally go." },
+    { "where": "Waiting screens", "why": "People can tap to feed the koi while an upload or booking finishes." }
+  ],
+  "Komorebi": [
+    { "where": "Interior and architecture studios", "why": "Real-looking sunlight on a plain wall." },
+    { "where": "Reading and writing apps", "why": "A light background that suits dark text." },
+    { "where": "Spas and tea rooms", "why": "Feels like sitting beside a window." }
+  ],
+  "Lightning": [
+    { "where": "Weather apps and storm alerts", "why": "Click anywhere to call down a strike." },
+    { "where": "Energy and battery brands", "why": "Raw power in one picture." },
+    { "where": "Horror and fantasy games", "why": "Sets a mood fast. It flashes, so avoid it on pages people read." }
+  ],
+  "MagneticField": [
+    { "where": "Physics lessons", "why": "Drag the poles and the field redraws at once." },
+    { "where": "Engineering and motor brands", "why": "Shows the invisible part of the product." },
+    { "where": "Interactive articles", "why": "Explains a hard idea without a paragraph." }
+  ],
+  "Mandala": [
+    { "where": "Meditation and yoga", "why": "Turns around one still center." },
+    { "where": "Coloring books and craft shops", "why": "Shows the pattern being made." },
+    { "where": "Music and ambient pages", "why": "Slow rotation that suits long listening." }
+  ],
+  "MatrixRain": [
+    { "where": "404 and error pages", "why": "Looks like a system glitch and needs no artwork." },
+    { "where": "Security and developer tools", "why": "Visitors know the page is about code before they read the headline." },
+    { "where": "Hackathons and coding events", "why": "Pass your own letters to `charset`, such as the event name." }
+  ],
+  "Metaballs": [
+    { "where": "Loading screens", "why": "Warm blobs make a wait feel shorter." },
+    { "where": "Retro and 70s themes", "why": "Everyone recognizes a lava lamp." },
+    { "where": "Playful product pages", "why": "Visitors can drag a blob or add a new one." }
+  ],
+  "MoonlitSea": [
+    { "where": "Hotels and sailing trips", "why": "The view guests are paying for, at night." },
+    { "where": "Clocks and bedtime screens", "why": "Dark, slow and easy to leave open." },
+    { "where": "Poetry and music pages", "why": "A strong mood with an empty sky for text." }
+  ],
+  "Moths": [
+    { "where": "Night-time reading and podcasts", "why": "A lamp in the dark with quiet company." },
+    { "where": "Lamp and lighting shops", "why": "With `followCursor` on, the visitor carries the light." },
+    { "where": "Book covers and story pages", "why": "Mysterious without being scary." }
+  ],
+  "NeuralWeb": [
+    { "where": "AI and data products", "why": "Signals travel from node to node when clicked." },
+    { "where": "Network status pages", "why": "Shows a living system behind the numbers." },
+    { "where": "Neuroscience and psychology courses", "why": "A simple picture of neurons firing." }
+  ],
+  "NoiseGradient": [
+    { "where": "Landing pages", "why": "Soft color that suits any brand. Set your own in `colors`." },
+    { "where": "Behind cards and forms", "why": "No shapes or lines to fight with the text." },
+    { "where": "Album and podcast art", "why": "Smooth movement that never repeats exactly." }
+  ],
+  "Octopus": [
+    { "where": "Aquariums and ocean books", "why": "It reaches for the cursor with its nearest arms." },
+    { "where": "Products that do many things at once", "why": "Eight arms make the point with humor." },
+    { "where": "Playful sign-up pages", "why": "With `collide` on, it grabs elements marked `data-otc-solid`." }
+  ],
+  "OrigamiCranes": [
+    { "where": "Peace, hope and charity pages", "why": "Paper cranes already carry that meaning." },
+    { "where": "Paper and craft shops", "why": "Every fold catches the light." },
+    { "where": "Portfolios", "why": "With `collide` on, cranes land on elements marked `data-otc-solid`." }
+  ],
+  "Owl": [
+    { "where": "Night-time reading and study apps", "why": "An owl that stays awake with the visitor." },
+    { "where": "Children's stories", "why": "Turns its head, blinks and gets sleepy." },
+    { "where": "Learning sites", "why": "With `collide` on, it perches on a headline marked `data-otc-solid`." }
+  ],
+  "PaperLanterns": [
+    { "where": "Memorial pages", "why": "Each visitor can send up a light." },
+    { "where": "Festivals and new year events", "why": "Lanterns rise behind the date and place." },
+    { "where": "Donation and pledge pages", "why": "With `collide` on, tapping a marked button releases a lantern." }
+  ],
+  "ParticleField": [
+    { "where": "Tech and analytics pages", "why": "Connected points suggest data and links." },
+    { "where": "Sign-in pages", "why": "Fills the space around a form without distraction." },
+    { "where": "Star maps", "why": "Turn off `connectParticles` for a plain night sky." }
+  ],
+  "PendulaWave": [
+    { "where": "Art and drawing tools", "why": "The line draws itself, then fades and starts again." },
+    { "where": "Maths and physics articles", "why": "Shows how simple swings make complex curves." },
+    { "where": "Music pages", "why": "The curves come from the same ratios as musical notes." }
+  ],
+  "Rain": [
+    { "where": "Weather apps", "why": "Heavier rain brings lightning too. Set it with `dropCount`." },
+    { "where": "Film and story pages", "why": "A wet city street at night is a scene by itself." },
+    { "where": "Focus and sleep sounds", "why": "Matches what people hear." }
+  ],
+  "ReactionDiffusion": [
+    { "where": "Textile and pattern design", "why": "Spots and stripes that look printed by nature." },
+    { "where": "Biology articles", "why": "The same maths behind zebra and fish markings." },
+    { "where": "Loading screens", "why": "The pattern visibly grows while people wait." }
+  ],
+  "SakuraBlossom": [
+    { "where": "Spring campaigns", "why": "Petals fall and gather at the bottom of the page." },
+    { "where": "Japan travel and food", "why": "Sets the place before any photo loads." },
+    { "where": "Weddings and invitations", "why": "With `overlay` on, petals drift over the whole page." }
+  ],
+  "SandSimulation": [
+    { "where": "Break and boredom screens", "why": "Paint with sand, water and fire." },
+    { "where": "Desert travel and geology", "why": "Dunes build up layer by layer." },
+    { "where": "Coding lessons", "why": "Shows how small local rules make a world." }
+  ],
+  "SeasonsTree": [
+    { "where": "Schools and local charities", "why": "Growth and time in one picture." },
+    { "where": "Tree care and garden services", "why": "Fix one season with `season`, or let the year run." },
+    { "where": "Yearly reviews", "why": "A full year passes behind the numbers." }
+  ],
+  "SlimeMold": [
+    { "where": "Transport and route planning", "why": "Finds and strengthens paths like a real network." },
+    { "where": "Biology and science pages", "why": "Based on a living organism." },
+    { "where": "Generative art portfolios", "why": "Golden veins that never form the same way twice." }
+  ],
+  "Snail": [
+    { "where": "Slow travel and slow food", "why": "The mascot says it all." },
+    { "where": "Empty task lists", "why": "A gentle way to say there is no hurry." },
+    { "where": "Garden and nature sites", "why": "With `collide` on, it crawls along a headline marked `data-otc-solid`." }
+  ],
+  "SnowDrift": [
+    { "where": "Holiday sales", "why": "With `collide` on, snow piles up on product tiles and buttons marked `data-otc-solid`." },
+    { "where": "Ski and winter travel", "why": "A live hero that builds up the longer someone stays." },
+    { "where": "A seasonal touch on any site", "why": "Turn on `overlay` to let it snow over the whole page. Clicks still go through." }
+  ],
+  "SolarFlare": [
+    { "where": "Space and science pages", "why": "A close look at a living star. Click for a flare." },
+    { "where": "Solar energy brands", "why": "Shows the source, not another roof panel." },
+    { "where": "Eclipse and space events", "why": "One bright object with dark space for text around it." }
+  ],
+  "SpiderWeb": [
+    { "where": "Halloween pages", "why": "A web, dew and a spider that hunts the cursor." },
+    { "where": "Horror books and games", "why": "Quiet at first, then it moves." },
+    { "where": "Nature lessons", "why": "Hide the spider with `showSpider` for a calmer look." }
+  ],
+  "Spirograph": [
+    { "where": "Toys and drawing apps", "why": "People remember the plastic gears." },
+    { "where": "Loading screens", "why": "The line keeps moving, so the page feels alive." },
+    { "where": "Maths lessons", "why": "Change `innerRadius` and see a new curve." }
+  ],
+  "Starfield": [
+    { "where": "Stargazing and astronomy", "why": "A believable sky with the Milky Way in it." },
+    { "where": "Launch countdowns", "why": "Switch `perspective` to 3D to fly through the stars." },
+    { "where": "Behind almost any dark hero", "why": "Rich enough to look at, quiet enough to read over." }
+  ],
+  "SunbeamDust": [
+    { "where": "Libraries and bookshops", "why": "The light of an old reading room." },
+    { "where": "Furniture and interiors", "why": "Warm, still and lived in." },
+    { "where": "Clocks and focus timers", "why": "Barely moves until the cursor stirs the dust." }
+  ],
+  "Sunflowers": [
+    { "where": "Farms and flower fields", "why": "Every head turns to follow the cursor." },
+    { "where": "Summer campaigns", "why": "Warm color without a stock photo." },
+    { "where": "Newsletter sign-ups", "why": "A cheerful reason to stop near the form." }
+  ],
+  "TidePool": [
+    { "where": "Aquariums and coast walks", "why": "Anemones close when the cursor comes near." },
+    { "where": "Marine biology lessons", "why": "Several animals to find in one small scene." },
+    { "where": "Children's museums", "why": "Rewards touching everything." }
+  ],
+  "TornadoVortex": [
+    { "where": "Weather warnings", "why": "Shows the danger in one look." },
+    { "where": "Disaster films and documentaries", "why": "A dark, moving title screen." },
+    { "where": "Games", "why": "Visitors steer the funnel with the cursor." }
+  ],
+  "VoronoiCells": [
+    { "where": "Architecture and floor planning", "why": "Space divides itself fairly between points." },
+    { "where": "Tile, mosaic and glass brands", "why": "Looks like cut pieces fitting together." },
+    { "where": "Maths and mapping articles", "why": "Drag a point and watch its borders move." }
+  ],
+  "WatercolorBloom": [
+    { "where": "Art classes and paint shops", "why": "Each click leaves a wet bloom of color." },
+    { "where": "Weddings and stationery", "why": "Soft color that spreads like real paint." },
+    { "where": "Children's drawing pages", "why": "Nothing to learn, just click." }
+  ],
+  "WaveInterference": [
+    { "where": "Physics lessons", "why": "Add two sources and find where the water stays still." },
+    { "where": "Audio and acoustics brands", "why": "Makes sound waves visible." },
+    { "where": "Water and wellness sites", "why": "Also works as plain, calm ripples." }
+  ],
+  "WindowRain": [
+    { "where": "Weather and radio apps", "why": "City lights blur behind real-looking drops." },
+    { "where": "Cafes and record shops", "why": "Makes indoors feel warm." },
+    { "where": "Focus and sleep sounds", "why": "Visitors can wipe the glass while they listen." }
+  ]
+}

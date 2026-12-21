@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { ReactionDiffusion } from "../../../components/ReactionDiffusion";
@@ -67,21 +68,25 @@ function ReactionDiffusionPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <ReactionDiffusion
+      preset={preset}
+      feedRate={feedRate}
+      killRate={killRate}
+      speed={speed}
+      resolution={resolution}
+      colorA={colorA}
+      colorB={colorB}
+      backgroundColor={bg}
+      interactive={interactive}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <ReactionDiffusion
-        preset={preset}
-        feedRate={feedRate}
-        killRate={killRate}
-        speed={speed}
-        resolution={resolution}
-        colorA={colorA}
-        colorB={colorB}
-        backgroundColor={bg}
-        interactive={interactive}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text="Draw with the cursor · tap to seed" />
     </div>
   );
@@ -106,7 +111,7 @@ function ReactionDiffusionPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="ReactionDiffusion" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function ReactionDiffusionPage() {
@@ -118,6 +123,8 @@ export function ReactionDiffusionPage() {
       lead="Gray-Scott reaction-diffusion, lit like a wet relief. Feed and kill rates drift slowly across the canvas, so spots, stripes and mazes meet and keep morphing instead of freezing. Draw with your cursor to seed new growth; an exhausted field reseeds itself."
     >
       <ReactionDiffusionPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="ReactionDiffusion" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

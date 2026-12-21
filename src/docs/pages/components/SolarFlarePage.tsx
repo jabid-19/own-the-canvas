@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { SolarFlare } from "../../../components/SolarFlare";
@@ -78,24 +79,28 @@ function SolarFlarePlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <SolarFlare
+      preset={preset}
+      sunColor={sunColor}
+      coronaColor={coronaColor}
+      flareColor={flareColor}
+      backgroundColor={bg}
+      sunRadius={sunRadius}
+      flareCount={flareCount}
+      autoFlare={autoFlare}
+      autoFlareInterval={autoFlareInterval}
+      glowEffect={glowEffect}
+      glowBlur={glowBlur}
+      speed={speed}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: bg }}>
-      <SolarFlare
-        preset={preset}
-        sunColor={sunColor}
-        coronaColor={coronaColor}
-        flareColor={flareColor}
-        backgroundColor={bg}
-        sunRadius={sunRadius}
-        flareCount={flareCount}
-        autoFlare={autoFlare}
-        autoFlareInterval={autoFlareInterval}
-        glowEffect={glowEffect}
-        glowBlur={glowBlur}
-        speed={speed}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text="Click anywhere to trigger a solar flare" />
     </div>
   );
@@ -122,7 +127,7 @@ function SolarFlarePlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="SolarFlare" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function SolarFlarePage() {
@@ -135,10 +140,7 @@ export function SolarFlarePage() {
     >
       <SolarFlarePlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
 
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="SolarFlare" />
 
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>

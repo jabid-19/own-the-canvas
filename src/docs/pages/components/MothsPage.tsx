@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { Moths } from "../../../components/Moths";
@@ -65,20 +66,24 @@ function MothsPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <Moths
+      preset={preset}
+      color={color}
+      lightColor={light}
+      backgroundColor={bg}
+      count={count}
+      angle={angle}
+      speed={speed}
+      followCursor={followCursor}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: bg }}>
-      <Moths
-        preset={preset}
-        color={color}
-        lightColor={light}
-        backgroundColor={bg}
-        count={count}
-        angle={angle}
-        speed={speed}
-        followCursor={followCursor}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text="Your cursor is the lamp · tap to scatter" />
     </div>
   );
@@ -101,7 +106,7 @@ function MothsPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Moths" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function MothsPage() {
@@ -113,6 +118,8 @@ export function MothsPage() {
       lead="Moths spiraling around a lamp, steering by transverse orientation: each one holds the light at a fixed angle, which bends its path into a spiral. Your cursor becomes the lamp."
     >
       <MothsPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="Moths" />
 
       <section className="page-section" aria-labelledby="how-h">
         <h2 className="page-h2" id="how-h">Why they spiral</h2>

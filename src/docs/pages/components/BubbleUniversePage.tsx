@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { BubbleUniverse } from "../../../components/BubbleUniverse";
@@ -72,22 +73,26 @@ function BubbleUniversePlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <BubbleUniverse
+      preset={preset}
+      backgroundColor={bg}
+      shimmerColor={shimmerColor}
+      bubbleCount={bubbleCount}
+      minRadius={minRadius}
+      maxRadius={maxRadius}
+      gravity={gravity}
+      popEffect={popEffect}
+      mergeOnCollide={mergeOnCollide}
+      glowEffect={glowEffect}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: bg }}>
-      <BubbleUniverse
-        preset={preset}
-        backgroundColor={bg}
-        shimmerColor={shimmerColor}
-        bubbleCount={bubbleCount}
-        minRadius={minRadius}
-        maxRadius={maxRadius}
-        gravity={gravity}
-        popEffect={popEffect}
-        mergeOnCollide={mergeOnCollide}
-        glowEffect={glowEffect}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text="Click bubbles to pop · Hover to push" />
     </div>
   );
@@ -112,7 +117,7 @@ function BubbleUniversePlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="BubbleUniverse" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function BubbleUniversePage() {
@@ -125,10 +130,7 @@ export function BubbleUniversePage() {
     >
       <BubbleUniversePlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
 
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="BubbleUniverse" />
 
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>

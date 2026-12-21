@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { DemoSolid } from "../../components/DemoSolid";
@@ -66,21 +67,25 @@ function DandelionPlayground({ onReset }: { onReset?: () => void }) {
     ...(collide ? [``, `{/* seeds land on any element marked: */}`, `<h1 data-otc-solid>Your headline here</h1>`] : []),
   ].join("\n");
 
+  const effect = (
+    <Dandelion
+      preset={preset}
+      color={color}
+      stemColor={stem}
+      backgroundColor={bg}
+      headCount={heads}
+      seedsPerHead={seeds}
+      wind={wind}
+      autoBlow={autoBlow}
+      collide={collide}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: bg }}>
-      <Dandelion
-        preset={preset}
-        color={color}
-        stemColor={stem}
-        backgroundColor={bg}
-        headCount={heads}
-        seedsPerHead={seeds}
-        wind={wind}
-        autoBlow={autoBlow}
-        collide={collide}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       {collide && <DemoSolid top="28%" />}
       <PLiveLabel text="Sweep the cursor across a head to blow it" />
     </div>
@@ -105,7 +110,7 @@ function DandelionPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Dandelion" effect={effect} solid={collide} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function DandelionPage() {
@@ -117,6 +122,8 @@ export function DandelionPage() {
       lead="Dandelion clocks you can blow apart with the cursor. Each seed rides its own parachute, drag-dominated, so it hangs and drifts on the wind, then settles on the ground or on your page's elements."
     >
       <DandelionPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="Dandelion" />
 
       <section className="page-section" aria-labelledby="how-h">
         <h2 className="page-h2" id="how-h">How the seeds fly</h2>

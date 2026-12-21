@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { SlimeMold } from "../../../components/SlimeMold";
@@ -83,27 +84,31 @@ function SlimeMoldPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <SlimeMold
+      preset={preset}
+      agentCount={agentCount}
+      sensorAngle={sensorAngle}
+      sensorDistance={sensorDist}
+      stepSize={stepSize}
+      rotateSpeed={rotateSpeed}
+      trailDecay={trailDecay}
+      diffuseStrength={diffuse}
+      trailColor={trailColor}
+      backgroundColor={bg}
+      resolution={resolution}
+      interactive={interactive}
+      mouseRadius={mouseRadius}
+      mouseStrength={mouseStrength}
+      animated={animated}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <SlimeMold
-        preset={preset}
-        agentCount={agentCount}
-        sensorAngle={sensorAngle}
-        sensorDistance={sensorDist}
-        stepSize={stepSize}
-        rotateSpeed={rotateSpeed}
-        trailDecay={trailDecay}
-        diffuseStrength={diffuse}
-        trailColor={trailColor}
-        backgroundColor={bg}
-        resolution={resolution}
-        interactive={interactive}
-        mouseRadius={mouseRadius}
-        mouseStrength={mouseStrength}
-        animated={animated}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel />
     </div>
   );
@@ -133,7 +138,7 @@ function SlimeMoldPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="SlimeMold" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function SlimeMoldPage() {
@@ -145,6 +150,8 @@ export function SlimeMoldPage() {
       lead="Physarum polycephalum simulation — thousands of agents deposit pheromone trails, sense ahead, and turn toward stronger concentrations. The emergent result is a self-organizing network of branching veins that evolves in real time."
     >
       <SlimeMoldPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="SlimeMold" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

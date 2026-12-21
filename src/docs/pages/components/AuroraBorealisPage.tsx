@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { AuroraBorealis } from "../../../components/AuroraBorealis";
@@ -47,21 +48,25 @@ function AuroraBorealisPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <AuroraBorealis
+      preset={preset}
+      speed={speed}
+      intensity={intensity}
+      layers={layers}
+      waveAmplitude={waveAmplitude}
+      waveFrequency={waveFrequency}
+      starCount={starCount}
+      backgroundColor={bg}
+      animated={animated}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <AuroraBorealis
-        preset={preset}
-        speed={speed}
-        intensity={intensity}
-        layers={layers}
-        waveAmplitude={waveAmplitude}
-        waveFrequency={waveFrequency}
-        starCount={starCount}
-        backgroundColor={bg}
-        animated={animated}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text="Sweep the sky · tap for a substorm" />
     </div>
   );
@@ -86,7 +91,7 @@ function AuroraBorealisPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="AuroraBorealis" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function AuroraBorealisPage() {
@@ -98,6 +103,8 @@ export function AuroraBorealisPage() {
       lead="Northern lights over a mountain lake. Each layer is a folding curtain of vertical rays with a sharp bright hem that fades upward into a second color, brightest where it folds back on itself, mirrored in the still water below. Sweep the cursor across the sky to brighten the curtains; tap to set off a substorm."
     >
       <AuroraBorealisPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="AuroraBorealis" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

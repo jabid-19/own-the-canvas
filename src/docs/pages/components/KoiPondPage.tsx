@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { KoiPond } from "../../../components/KoiPond";
@@ -66,21 +67,25 @@ function KoiPondPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <KoiPond
+      preset={preset}
+      fishColor={fishColor}
+      scaleColor={scaleColor}
+      waterColor={waterColor}
+      lilyColor={lilyColor}
+      fishCount={fishCount}
+      speed={speed}
+      showLilies={showLilies}
+      caustics={caustics}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: waterColor }}>
-      <KoiPond
-        preset={preset}
-        fishColor={fishColor}
-        scaleColor={scaleColor}
-        waterColor={waterColor}
-        lilyColor={lilyColor}
-        fishCount={fishCount}
-        speed={speed}
-        showLilies={showLilies}
-        caustics={caustics}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text="Move to ripple the water · tap to feed the koi" />
     </div>
   );
@@ -104,7 +109,7 @@ function KoiPondPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="KoiPond" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function KoiPondPage() {
@@ -117,10 +122,7 @@ export function KoiPondPage() {
     >
       <KoiPondPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
 
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="KoiPond" />
 
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>

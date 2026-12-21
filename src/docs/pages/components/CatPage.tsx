@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { DemoSolid } from "../../components/DemoSolid";
@@ -70,10 +71,14 @@ function CatPlayground({ onReset }: { onReset?: () => void }) {
     collide ? `\n{/* the cat naps on top of a marked element: */}\n<h2 data-otc-solid>Do not disturb</h2>` : null,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <Cat preset={preset} furColor={fur} stripeColor={stripe} bellyColor={belly} eyeColor={eye} cushionColor={cushion}
+      backgroundColor={bg} size={size} followCursor={followCursor} interactive={interactive} collide={collide} width="100%" height="100%" />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <Cat preset={preset} furColor={fur} stripeColor={stripe} bellyColor={belly} eyeColor={eye} cushionColor={cushion}
-        backgroundColor={bg} size={size} followCursor={followCursor} interactive={interactive} collide={collide} width="100%" height="100%" />
+      {effect}
       {collide && <DemoSolid top="80%">Do not disturb</DemoSolid>}
       <PLiveLabel text={interactive ? "Hover slowly over it to pet · tap to startle" : "Move the cursor near it"} />
     </div>
@@ -101,7 +106,7 @@ function CatPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Cat" effect={effect} solid={collide} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function CatPage() {
@@ -113,6 +118,8 @@ export function CatPage() {
       lead="A cat asleep, curled nose to tail. It breathes and dreams (tail tip and whiskers twitch), flicks an ear when something moves nearby and cracks one eye open to watch your cursor. Hover slowly over it to pet it and it purrs and kneads; tap it and it startles awake, then drifts back to sleep. Turn on collide and it naps on your headline."
     >
       <CatPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+      <GoodFor name="Cat" />
+
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>
         <p className="page-p">

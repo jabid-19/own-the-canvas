@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { BlackHole } from "../../../components/BlackHole";
@@ -84,27 +85,31 @@ function BlackHolePlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <BlackHole
+      preset={preset}
+      diskColor={diskColor}
+      backgroundColor={bg}
+      jetColor={jetColor}
+      particleCount={particleCount}
+      eventHorizonRadius={ehRadius}
+      diskWidth={diskWidth}
+      speed={speed}
+      showJets={showJets}
+      lensing={lensing}
+      interactive={interactive}
+      starCount={starCount}
+      starColor={starColor}
+      glowingStars={glowingStars}
+      starGlowBlur={starGlowBlur}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: bg }}>
-      <BlackHole
-        preset={preset}
-        diskColor={diskColor}
-        backgroundColor={bg}
-        jetColor={jetColor}
-        particleCount={particleCount}
-        eventHorizonRadius={ehRadius}
-        diskWidth={diskWidth}
-        speed={speed}
-        showJets={showJets}
-        lensing={lensing}
-        interactive={interactive}
-        starCount={starCount}
-        starColor={starColor}
-        glowingStars={glowingStars}
-        starGlowBlur={starGlowBlur}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       {interactive && <PLiveLabel text="Move cursor to shift the singularity" />}
     </div>
   );
@@ -135,7 +140,7 @@ function BlackHolePlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="BlackHole" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function BlackHolePage() {
@@ -148,10 +153,7 @@ export function BlackHolePage() {
     >
       <BlackHolePlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
 
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="BlackHole" />
 
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>

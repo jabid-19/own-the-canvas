@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { CloudSea } from "../../../components/CloudSea";
@@ -64,21 +65,25 @@ function CloudSeaPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <CloudSea
+      preset={preset}
+      skyColor={skyColor}
+      sunColor={sunColor}
+      cloudColor={cloudColor}
+      shadowColor={shadowColor}
+      horizon={horizon}
+      coverage={coverage}
+      speed={speed}
+      interactive={interactive}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: skyColor }}>
-      <CloudSea
-        preset={preset}
-        skyColor={skyColor}
-        sunColor={sunColor}
-        cloudColor={cloudColor}
-        shadowColor={shadowColor}
-        horizon={horizon}
-        coverage={coverage}
-        speed={speed}
-        interactive={interactive}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text="Move over the clouds to part them" />
     </div>
   );
@@ -102,7 +107,7 @@ function CloudSeaPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="CloudSea" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function CloudSeaPage() {
@@ -114,6 +119,8 @@ export function CloudSeaPage() {
       lead="Above the clouds at sunset: a deck of cloud stretches to the horizon in perspective, rims lit by a low sun, drifting slowly beneath you. Move the cursor over the clouds and they part as if you were flying through."
     >
       <CloudSeaPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="CloudSea" />
 
       <section className="page-section" aria-labelledby="how-h">
         <h2 className="page-h2" id="how-h">How the clouds are lit</h2>

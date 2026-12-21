@@ -1,5 +1,8 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import { CodeBlock } from "./CodeBlock";
+import { AskAI, Icon } from "./AskAI";
+import { SCENES, sceneCode, type Scene, type SceneSet } from "../scenes";
 
 // ─── Shared style tokens ──────────────────────────────────────────────────────
 const row: React.CSSProperties = {
@@ -255,6 +258,61 @@ const PLAYGROUND_CSS = `
   gap: 10px;
   padding: 14px 18px 4px;
 }
+/* One toolbar on top of the card: scenes on the left, AI actions on the right */
+.pg-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin: 16px 15px 0;
+  container-type: inline-size; /* the sidebar takes width too, so size by the bar, not the window */
+}
+.pg-bar-label { font: 700 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+
+/* Scene switcher: a slot cut into the card with the chosen scene as a slip of cream paper lying in it,
+   like the toggles. Red is left to the one action, Copy AI prompt. */
+.pg-scenes {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: rgba(var(--shadow-ink), .13);
+  box-shadow: inset 0 2px 4px rgba(var(--shadow-ink), .3), 0 1px 0 rgba(255,255,255,.7);
+}
+.pg-scene {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-1);
+  font: 600 14px/1.2 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+.pg-scene svg { flex: none; width: 16px; height: 16px; opacity: .75; }
+.pg-scene:hover { background: rgba(255,255,255,.5); }
+.pg-scene:active { background: rgba(255,255,255,.75); }
+.pg-scene[aria-pressed="true"] {
+  background: var(--bg);
+  color: var(--accent-deep);
+  box-shadow: 0 1px 0 #fff inset, 0 2px 0 rgba(var(--shadow-ink), .3), 0 4px 6px -1px rgba(var(--shadow-ink), .3);
+}
+.pg-scene[aria-pressed="true"] svg { opacity: 1; color: var(--accent); }
+@media (max-width: 640px) { .pg-bar { margin: 12px 9px 0; } }
+@container (max-width: 560px) {
+  .pg-scenes { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .pg-scene { min-height: 44px; padding: 0 8px; }
+}
+/* same height in every scene and breakpoint, matching the 360px in the copied code */
+.has-scenes + .pg-window { height: 360px; margin-bottom: 34px; }
 .pg-code .codeblock { border-radius: 0; box-shadow: none; }
 `;
 
@@ -265,15 +323,82 @@ interface PlaygroundShellProps {
   code: string;
   onReset?: () => void;
   previewActions?: React.ReactNode;
+  /** Opt in to the scene switcher. Needs `effect`: the same element `preview` renders as its first child. */
+  scenes?: SceneSet;
+  effect?: React.ReactNode;
+  /** Mark scene elements with data-otc-solid. */
+  solid?: boolean;
+  /** Wired to the scene's button, and run once when a scene is picked. */
+  onAction?: () => void;
 }
 
-export function PlaygroundShell({ preview, controls, code, onReset, previewActions }: PlaygroundShellProps) {
+export function PlaygroundShell({ preview, controls, code, onReset, previewActions, scenes, effect, solid, onAction }: PlaygroundShellProps) {
+  // In the URL, so a scene can be linked to and survives Reset (which remounts the playground).
+  const [params, setParams] = useSearchParams();
+  const list: Scene[] = scenes ? SCENES[scenes] : [];
+  const scene = list.find((s) => s.id === params.get("scene"));
+
+  const shown = scenes && scene ? sceneCode(scene, scenes, code, { solid, action: !!onAction }) : code;
+  // every playground snippet starts by importing its component (checked in AskAI.test.tsx)
+  const name = code.match(/import \{ (\w+) \} from 'own-the-canvas'/)?.[1] ?? "";
+
+  // Mock controls do nothing, so take everything beside the canvas out of tab order and hit testing.
+  // The canvas itself stays live: some effects listen for clicks and drags on it.
+  const windowRef = useRef<HTMLDivElement>(null);
+  const inert = !!scene && !onAction;
+  useEffect(() => {
+    if (!inert || !windowRef.current) return;
+    const muted: Element[] = [];
+    const mute = (parent: Element) => {
+      for (const el of parent.children) {
+        if (el.tagName === "CANVAS") continue;
+        if (el.querySelector("canvas")) mute(el);
+        else muted.push(el);
+      }
+    };
+    mute(windowRef.current);
+    muted.forEach((el) => el.setAttribute("inert", ""));
+    return () => muted.forEach((el) => el.removeAttribute("inert"));
+  }, [inert, scene?.id]);
+
+  function pick(id?: string) {
+    setParams((p) => {
+      if (id) p.set("scene", id);
+      else p.delete("scene");
+      return p;
+    }, { replace: true });
+    if (id) onAction?.();
+  }
+
   return (
     <div className="pg-card">
       <style dangerouslySetInnerHTML={{ __html: PLAYGROUND_CSS }} />
+      <div className={`pg-bar${scenes ? " has-scenes" : ""}`}>
+        {scenes ? (
+          <div className="pg-scenes" role="group" aria-label="Preview scene">
+            <button type="button" className="pg-scene" aria-pressed={!scene} onClick={() => pick()}>
+              <Icon d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" />
+              Effect only
+            </button>
+            {list.map((s) => (
+              <button key={s.id} type="button" className="pg-scene" aria-pressed={s === scene} onClick={() => pick(s.id)}>
+                <Icon d={s.icon} />
+                {s.label}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <span className="pg-bar-label">Use with AI</span>
+        )}
+        <AskAI name={name} code={shown} scene={scene?.label} />
+      </div>
       {/* Preview: a window cut through the card */}
-      <div className="pg-window">
-        {preview}
+      <div className="pg-window" ref={windowRef}>
+        {/* Calling render() instead of mounting <Scene> keeps the effect at the same tree position as in
+            `preview`, so the running canvas carries over. Card nests it deeper and starts a fresh one. */}
+        {scene
+          ? scene.render({ ...scene.copy, ...scene.tone, solid: solid ? "" : undefined, onAction, children: effect })
+          : preview}
       </div>
 
       {previewActions && <div className="playground-actions">{previewActions}</div>}
@@ -292,7 +417,10 @@ export function PlaygroundShell({ preview, controls, code, onReset, previewActio
 
       {/* Live code block */}
       <div className="pg-code">
-        <CodeBlock code={code} language="tsx" />
+        <CodeBlock
+          code={shown}
+          language="tsx"
+        />
       </div>
     </div>
   );

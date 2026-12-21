@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { MagneticField } from "../../../components/MagneticField";
@@ -90,28 +91,32 @@ function MagneticFieldPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <MagneticField
+      preset={preset}
+      fieldLineCount={fieldLines}
+      stepSize={stepSize}
+      maxSteps={maxSteps}
+      positiveColor={posColor}
+      negativeColor={negColor}
+      lineColor={lineColor}
+      backgroundColor={bg}
+      lineWidth={lineWidth}
+      lineOpacity={lineOpacity}
+      poleRadius={poleRadius}
+      glowEffect={glowEffect}
+      glowBlur={glowBlur}
+      animated={animated}
+      interactive={interactive}
+      maxPoles={maxPoles}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <MagneticField
-        preset={preset}
-        fieldLineCount={fieldLines}
-        stepSize={stepSize}
-        maxSteps={maxSteps}
-        positiveColor={posColor}
-        negativeColor={negColor}
-        lineColor={lineColor}
-        backgroundColor={bg}
-        lineWidth={lineWidth}
-        lineOpacity={lineOpacity}
-        poleRadius={poleRadius}
-        glowEffect={glowEffect}
-        glowBlur={glowBlur}
-        animated={animated}
-        interactive={interactive}
-        maxPoles={maxPoles}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel />
     </div>
   );
@@ -143,7 +148,7 @@ function MagneticFieldPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="MagneticField" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function MagneticFieldPage() {
@@ -155,6 +160,8 @@ export function MagneticFieldPage() {
       lead="Visualize the invisible: field lines trace the path a charged particle would follow through a magnetic field. Drag the red N-pole and blue S-pole to reshape the field in real time. Click to add more poles; right-click to remove."
     >
       <MagneticFieldPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="MagneticField" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

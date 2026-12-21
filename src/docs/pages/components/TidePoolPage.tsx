@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { TidePool } from "../../../components/TidePool";
@@ -60,10 +61,14 @@ function TidePoolPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <TidePool preset={preset} waterColor={water} rockColor={rock} anemoneColor={anemone} starfishColor={star}
+      fishCount={fishCount} anemoneCount={anemoneCount} causticIntensity={caustics} interactive={interactive} width="100%" height="100%" />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <TidePool preset={preset} waterColor={water} rockColor={rock} anemoneColor={anemone} starfishColor={star}
-        fishCount={fishCount} anemoneCount={anemoneCount} causticIntensity={caustics} interactive={interactive} width="100%" height="100%" />
+      {effect}
       <PLiveLabel text={interactive ? "Reach into the pool · tap to splash" : undefined} />
     </div>
   );
@@ -88,7 +93,7 @@ function TidePoolPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="TidePool" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function TidePoolPage() {
@@ -100,10 +105,7 @@ export function TidePoolPage() {
       lead="A rock pool seen from above. Sunlight caustics ripple over pebbles and shells, sea anemones sway their tentacles and snap shut when your cursor comes close, starfish slowly curl their arms, and little fish dart away from your hand. Moving the cursor stirs ripples; tapping splashes."
     >
       <TidePoolPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="TidePool" />
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>
         <PropsTable props={PROPS} />

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { SpiderWeb } from "../../../components/SpiderWeb";
@@ -78,26 +79,30 @@ function SpiderWebPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <SpiderWeb
+      preset={preset}
+      webColor={webColor}
+      backgroundColor={bg}
+      spiderColor={spiderColor}
+      glowColor={glowColor}
+      spokeCount={spokeCount}
+      ringCount={ringCount}
+      swaySpeed={swaySpeed}
+      disturbRadius={disturbRadius}
+      dewDrops={dewDrops}
+      interactive={interactive}
+      showSpider={showSpider}
+      showMoon={showMoon}
+      moonColor={moonColor}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: bg }}>
-      <SpiderWeb
-        preset={preset}
-        webColor={webColor}
-        backgroundColor={bg}
-        spiderColor={spiderColor}
-        glowColor={glowColor}
-        spokeCount={spokeCount}
-        ringCount={ringCount}
-        swaySpeed={swaySpeed}
-        disturbRadius={disturbRadius}
-        dewDrops={dewDrops}
-        interactive={interactive}
-        showSpider={showSpider}
-        showMoon={showMoon}
-        moonColor={moonColor}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text={interactive ? "Move cursor to disturb the web" : "Web sways in ambient breeze"} />
     </div>
   );
@@ -126,7 +131,7 @@ function SpiderWebPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="SpiderWeb" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function SpiderWebPage() {
@@ -138,10 +143,7 @@ export function SpiderWebPage() {
       lead="An orb-weaver's silk web with spring-physics strands, glowing dew drops, and a spider that stalks your cursor. Move your mouse to pull the web."
     >
       <SpiderWebPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="SpiderWeb" />
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>
         <PropsTable props={PROPS} />

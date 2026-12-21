@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { Eye } from "../../../components/Eye";
@@ -75,12 +76,16 @@ function EyePlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <Eye preset={preset} irisColor={iris} irisInnerColor={inner} scleraColor={sclera}
+      skinColor={skin} lashColor={lash} backgroundColor={bg} pupilShape={shape}
+      pupilSize={pupil} eyeSize={eyeSize} blinkInterval={blinkInterval}
+      followCursor={followCursor} showLashes={lashes} width="100%" height="100%" />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <Eye preset={preset} irisColor={iris} irisInnerColor={inner} scleraColor={sclera}
-        skinColor={skin} lashColor={lash} backgroundColor={bg} pupilShape={shape}
-        pupilSize={pupil} eyeSize={eyeSize} blinkInterval={blinkInterval}
-        followCursor={followCursor} showLashes={lashes} width="100%" height="100%" />
+      {effect}
       <PLiveLabel text={followCursor ? "Move the cursor · click to blink" : "Click to blink"} />
     </div>
   );
@@ -109,7 +114,7 @@ function EyePlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Eye" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function EyePage() {
@@ -121,10 +126,7 @@ export function EyePage() {
       lead="A single living eye, painted like a chiaroscuro portrait. Fibrous iris, a pupil that breathes and narrows as your cursor comes near, saccadic glances, lids that ride with the gaze, lashes that sweep through every blink, and a wet window reflection on the cornea. Click to make it blink."
     >
       <EyePlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="Eye" />
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>
         <PropsTable props={PROPS} />

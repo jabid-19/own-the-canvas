@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { DemoSolid } from "../../components/DemoSolid";
@@ -66,20 +67,24 @@ function FirefliesPlayground({ onReset }: { onReset?: () => void }) {
     ...(collide ? [``, `{/* fireflies perch on any element marked: */}`, `<h1 data-otc-solid>Your headline here</h1>`] : []),
   ].join("\n");
 
+  const effect = (
+    <Fireflies
+      preset={preset}
+      color={color}
+      backgroundColor={bg}
+      count={count}
+      sync={sync}
+      period={period}
+      glow={glow}
+      collide={collide}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: bg }}>
-      <Fireflies
-        preset={preset}
-        color={color}
-        backgroundColor={bg}
-        count={count}
-        sync={sync}
-        period={period}
-        glow={glow}
-        collide={collide}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       {collide && <DemoSolid />}
       <PLiveLabel text="Watch the flashing sync up · tap for a wave" />
     </div>
@@ -103,7 +108,7 @@ function FirefliesPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Fireflies" effect={effect} solid={collide} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function FirefliesPage() {
@@ -115,6 +120,8 @@ export function FirefliesPage() {
       lead="Glowing fireflies that drift at dusk and slowly fall into synchronized flashing, using the same pulse-coupled oscillator model that explains real firefly swarms. They gather near the cursor and perch on your page's elements."
     >
       <FirefliesPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="Fireflies" />
 
       <section className="page-section" aria-labelledby="how-h">
         <h2 className="page-h2" id="how-h">How the sync works</h2>

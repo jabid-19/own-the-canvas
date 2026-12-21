@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { WindowRain } from "../../../components/WindowRain";
@@ -60,20 +61,24 @@ function WindowRainPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <WindowRain
+      preset={preset}
+      backgroundColor={backgroundColor}
+      fogColor={fogColor}
+      rain={rain}
+      dropSize={dropSize}
+      fog={fog}
+      lights={lights}
+      interactive={interactive}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: backgroundColor }}>
-      <WindowRain
-        preset={preset}
-        backgroundColor={backgroundColor}
-        fogColor={fogColor}
-        rain={rain}
-        dropSize={dropSize}
-        fog={fog}
-        lights={lights}
-        interactive={interactive}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text="Drag across the glass to wipe it" />
     </div>
   );
@@ -96,7 +101,7 @@ function WindowRainPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="WindowRain" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function WindowRainPage() {
@@ -108,6 +113,8 @@ export function WindowRainPage() {
       lead="Rain on a window at night: drops bead, merge, and run down the glass, clearing trails through the condensation. Each running drop is a tiny lens showing the blurred city lights behind it, upside down. Drag the cursor to wipe a streak clear."
     >
       <WindowRainPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="WindowRain" />
 
       <section className="page-section" aria-labelledby="how-h">
         <h2 className="page-h2" id="how-h">How the drops behave</h2>

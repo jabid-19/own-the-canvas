@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { GalaxySpiral } from "../../../components/GalaxySpiral";
@@ -74,23 +75,27 @@ function GalaxySpiralPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <GalaxySpiral
+      preset={preset}
+      starCount={starCount}
+      armCount={armCount}
+      armTightness={armTightness}
+      coreColor={coreColor}
+      diskColor={diskColor}
+      backgroundColor={bg}
+      rotationSpeed={rotSpeed / 1000}
+      tiltX={tiltX}
+      interactive={interactive}
+      coreGlow={coreGlow}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: bg }}>
-      <GalaxySpiral
-        preset={preset}
-        starCount={starCount}
-        armCount={armCount}
-        armTightness={armTightness}
-        coreColor={coreColor}
-        diskColor={diskColor}
-        backgroundColor={bg}
-        rotationSpeed={rotSpeed / 1000}
-        tiltX={tiltX}
-        interactive={interactive}
-        coreGlow={coreGlow}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       {interactive && <PLiveLabel text="Move cursor to tilt the viewing angle" />}
     </div>
   );
@@ -116,7 +121,7 @@ function GalaxySpiralPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="GalaxySpiral" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function GalaxySpiralPage() {
@@ -129,10 +134,7 @@ export function GalaxySpiralPage() {
     >
       <GalaxySpiralPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
 
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="GalaxySpiral" />
 
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>

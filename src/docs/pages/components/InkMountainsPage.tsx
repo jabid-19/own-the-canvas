@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { InkMountains } from "../../../components/InkMountains";
@@ -65,22 +66,26 @@ function InkMountainsPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <InkMountains
+      preset={preset}
+      paperColor={paperColor}
+      inkColor={inkColor}
+      sunColor={sunColor}
+      layers={layers}
+      mist={mist}
+      drift={drift}
+      birds={birds}
+      pines={pines}
+      parallax={parallax}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: paperColor }}>
-      <InkMountains
-        preset={preset}
-        paperColor={paperColor}
-        inkColor={inkColor}
-        sunColor={sunColor}
-        layers={layers}
-        mist={mist}
-        drift={drift}
-        birds={birds}
-        pines={pines}
-        parallax={parallax}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text="Move the cursor for parallax" />
     </div>
   );
@@ -105,7 +110,7 @@ function InkMountainsPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="InkMountains" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function InkMountainsPage() {
@@ -117,6 +122,8 @@ export function InkMountainsPage() {
       lead="An ink-wash landscape: layered ridgelines fade from wet black ink up close to pale mist in the distance, with fog drifting through the valleys, pines on the near slopes, and birds crossing. The view slowly pans, and shifts in depth as you move the cursor."
     >
       <InkMountainsPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="InkMountains" />
 
       <section className="page-section" aria-labelledby="how-h">
         <h2 className="page-h2" id="how-h">How it's painted</h2>

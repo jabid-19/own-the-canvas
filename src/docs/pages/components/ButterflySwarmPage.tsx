@@ -1,6 +1,7 @@
 // src/docs/pages/components/ButterflySwarmPage.tsx
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { ButterflySwarm } from "../../../components/ButterflySwarm";
@@ -66,22 +67,26 @@ function ButterflySwarmPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <ButterflySwarm
+      preset={preset}
+      wingColor={wingColor}
+      patternColor={patternColor}
+      backgroundColor={bg}
+      butterflyCount={butterflyCount}
+      flapSpeed={flapSpeed}
+      speed={speed}
+      attractRadius={attractRadius}
+      interactive={interactive}
+      showTrails={showTrails}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: bg }}>
-      <ButterflySwarm
-        preset={preset}
-        wingColor={wingColor}
-        patternColor={patternColor}
-        backgroundColor={bg}
-        butterflyCount={butterflyCount}
-        flapSpeed={flapSpeed}
-        speed={speed}
-        attractRadius={attractRadius}
-        interactive={interactive}
-        showTrails={showTrails}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text="Hover to attract · move fast to scatter" />
     </div>
   );
@@ -106,7 +111,7 @@ function ButterflySwarmPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="ButterflySwarm" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function ButterflySwarmPage() {
@@ -118,10 +123,7 @@ export function ButterflySwarmPage() {
       lead="Butterflies with veined fore- and hindwings, dark margins and pale spots, folding in perspective as they beat and gliding now and then. Hover to slowly attract them — move fast to scatter the swarm."
     >
       <ButterflySwarmPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="ButterflySwarm" />
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>
         <PropsTable props={PROPS} />

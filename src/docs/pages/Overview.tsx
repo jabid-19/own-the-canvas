@@ -133,7 +133,7 @@ export default function App() {
           Point any assistant (ChatGPT, Copilot, Gemini) at{" "}
           <a style={LINK} href="/llms.txt">llms.txt</a> for the component index, or{" "}
           <a style={LINK} href="/llms-full.txt">llms-full.txt</a> for every component and prop.
-          Each component page also has <strong>Copy prompt</strong> and <strong>Open in Claude</strong> buttons.
+          Each component page also has a <strong>Copy AI prompt</strong> button. The prompt includes the settings you picked in the playground.
         </p>
 
         <h3 className="page-h3" style={{ marginTop: 28 }}>Claude Code skill</h3>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { DemoSolid } from "../../components/DemoSolid";
@@ -65,21 +66,25 @@ function IvyGrowthPlayground({ onReset }: { onReset?: () => void }) {
     ...(collide ? [``, `{/* vines climb any element marked: */}`, `<h1 data-otc-solid>Your headline here</h1>`] : []),
   ].join("\n");
 
+  const effect = (
+    <IvyGrowth
+      preset={preset}
+      color={stem}
+      leafColor={leaf}
+      backgroundColor={bg}
+      growthSpeed={speed}
+      density={density}
+      leafDensity={leafDensity}
+      collide={collide}
+      loop={!collide}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: bg }}>
-      <IvyGrowth
-        preset={preset}
-        color={stem}
-        leafColor={leaf}
-        backgroundColor={bg}
-        growthSpeed={speed}
-        density={density}
-        leafDensity={leafDensity}
-        collide={collide}
-        loop={!collide}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       {collide && <DemoSolid top="50%">Vines climb this card</DemoSolid>}
       <PLiveLabel text="Vines lean toward your cursor" />
     </div>
@@ -103,7 +108,7 @@ function IvyGrowthPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="IvyGrowth" effect={effect} solid={collide} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function IvyGrowthPage() {
@@ -115,6 +120,8 @@ export function IvyGrowthPage() {
       lead="Ivy that grows across your page in real time: vines branch, thicken, curl tendrils, and unfold leaves. With collide on, they climb the edges of your actual headline and cards, and lean toward the cursor like it's sunlight."
     >
       <IvyGrowthPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="IvyGrowth" />
 
       <section className="page-section" aria-labelledby="how-h">
         <h2 className="page-h2" id="how-h">How it grows</h2>

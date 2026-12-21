@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { DemoSolid } from "../../components/DemoSolid";
@@ -67,10 +68,14 @@ function SnailPlayground({ onReset }: { onReset?: () => void }) {
     collide ? `\n{/* the snail crawls along the top of a marked element: */}\n<h2 data-otc-solid>Slow and steady</h2>` : null,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <Snail preset={preset} shellColor={shell} bodyColor={body} trailColor={trailColor} backgroundColor={bg}
+      size={size} speed={speed} trail={trail} interactive={interactive} collide={collide} width="100%" height="100%" />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <Snail preset={preset} shellColor={shell} bodyColor={body} trailColor={trailColor} backgroundColor={bg}
-        size={size} speed={speed} trail={trail} interactive={interactive} collide={collide} width="100%" height="100%" />
+      {effect}
       {collide && <DemoSolid top="70%">Slow and steady wins the race</DemoSolid>}
       <PLiveLabel text={interactive ? "Hover in front of it · poke an eye or tap to make it hide" : undefined} />
     </div>
@@ -97,7 +102,7 @@ function SnailPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Snail" effect={effect} solid={collide} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function SnailPage() {
@@ -109,6 +114,8 @@ export function SnailPage() {
       lead="A garden snail gliding on rippling pedal waves, leaving a glistening slime trail that slowly dries. Its eye stalks lean toward your cursor out of curiosity; poke an eye and that stalk shrinks back, and move fast or tap it and the whole snail pulls into its shell, then cautiously comes back out. Turn on collide and it crawls along your headline."
     >
       <SnailPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+      <GoodFor name="Snail" />
+
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>
         <p className="page-p">

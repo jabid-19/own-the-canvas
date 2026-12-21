@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { Metaballs } from "../../../components/Metaballs";
@@ -81,25 +82,29 @@ function MetaballsPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <Metaballs
+      preset={preset}
+      blobCount={blobCount}
+      color={color}
+      backgroundColor={bg}
+      threshold={threshold}
+      speed={speed}
+      minRadius={minRadius}
+      maxRadius={maxRadius}
+      glowEffect={glowEffect}
+      glowBlur={glowBlur}
+      resolution={resolution}
+      interactive={interactive}
+      animated={animated}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <Metaballs
-        preset={preset}
-        blobCount={blobCount}
-        color={color}
-        backgroundColor={bg}
-        threshold={threshold}
-        speed={speed}
-        minRadius={minRadius}
-        maxRadius={maxRadius}
-        glowEffect={glowEffect}
-        glowBlur={glowBlur}
-        resolution={resolution}
-        interactive={interactive}
-        animated={animated}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel />
     </div>
   );
@@ -128,7 +133,7 @@ function MetaballsPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="Metaballs" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function MetaballsPage() {
@@ -140,6 +145,8 @@ export function MetaballsPage() {
       lead="Glossy blobs of glowing wax that rise, sink and melt into each other like a lava lamp. Built on implicit-surface math and lit as a 3D height map. Drag to move a blob, click empty space to add one."
     >
       <MetaballsPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="Metaballs" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

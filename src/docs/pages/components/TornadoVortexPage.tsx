@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { TornadoVortex } from "../../../components/TornadoVortex";
@@ -73,23 +74,27 @@ function TornadoVortexPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <TornadoVortex
+      preset={preset}
+      funnelColor={funnelColor}
+      debrisColor={debrisColor}
+      backgroundColor={bg}
+      particleCount={particleCount}
+      rotationSpeed={rotSpeed}
+      funnelHeight={funnelHeight}
+      showLightning={showLightning}
+      showGroundDust={showDust}
+      interactive={interactive}
+      speed={speed}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: bg }}>
-      <TornadoVortex
-        preset={preset}
-        funnelColor={funnelColor}
-        debrisColor={debrisColor}
-        backgroundColor={bg}
-        particleCount={particleCount}
-        rotationSpeed={rotSpeed}
-        funnelHeight={funnelHeight}
-        showLightning={showLightning}
-        showGroundDust={showDust}
-        interactive={interactive}
-        speed={speed}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       {interactive && <PLiveLabel text="Move cursor to steer the tornado" />}
     </div>
   );
@@ -115,7 +120,7 @@ function TornadoVortexPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="TornadoVortex" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function TornadoVortexPage() {
@@ -128,10 +133,7 @@ export function TornadoVortexPage() {
     >
       <TornadoVortexPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
 
-      <section className="page-section" aria-labelledby="usage-h">
-        <h2 className="page-h2" id="usage-h">Usage</h2>
-        <p className="page-p">The code block above updates live as you adjust the controls.</p>
-      </section>
+      <GoodFor name="TornadoVortex" />
 
       <section aria-labelledby="props-h">
         <h2 className="page-h2" id="props-h">Props</h2>

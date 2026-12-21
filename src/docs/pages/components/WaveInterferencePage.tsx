@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { WaveInterference, PRESETS as WAVE_PRESETS } from "../../../components/WaveInterference";
@@ -57,21 +58,25 @@ function WaveInterferencePlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].filter(Boolean).join("\n");
 
+  const effect = (
+    <WaveInterference
+      preset={preset}
+      wavelength={wavelength}
+      speed={speed}
+      decay={decay}
+      resolution={resolution}
+      colorHigh={colorHigh}
+      colorLow={colorLow}
+      showSources={showSources}
+      animated={animated}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative" }}>
-      <WaveInterference
-        preset={preset}
-        wavelength={wavelength}
-        speed={speed}
-        decay={decay}
-        resolution={resolution}
-        colorHigh={colorHigh}
-        colorLow={colorLow}
-        showSources={showSources}
-        animated={animated}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text="Click to add a source · drag to move · hover to stir" />
     </div>
   );
@@ -96,7 +101,7 @@ function WaveInterferencePlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="WaveInterference" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function WaveInterferencePage() {
@@ -108,6 +113,8 @@ export function WaveInterferencePage() {
       lead="Wave interference as a lit water surface. Each source sends out ripples, and where they meet the summed surface is shaded with light and a glossy glint, so bright fringes and calm nodal lines read crisply. Click to add a source, click one to remove it, drag to move it, and your cursor stirs its own ripples."
     >
       <WaveInterferencePlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="WaveInterference" />
 
       <section className="page-section" aria-labelledby="usage-h">
         <h2 className="page-h2" id="usage-h">Usage</h2>

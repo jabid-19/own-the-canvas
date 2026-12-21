@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageShell } from "../../components/PageShell";
+import { GoodFor } from "../../components/GoodFor";
 import { PropsTable } from "../../components/PropsTable";
 import { PlaygroundShell, PSel, PSlider, PColor, PToggle, PDivider, PLiveLabel } from "../../components/PlaygroundControls";
 import { SunbeamDust } from "../../../components/SunbeamDust";
@@ -62,20 +63,24 @@ function SunbeamDustPlayground({ onReset }: { onReset?: () => void }) {
     `/>`,
   ].join("\n");
 
+  const effect = (
+    <SunbeamDust
+      preset={preset}
+      color={color}
+      backgroundColor={bg}
+      beams={beams}
+      angle={angle}
+      intensity={intensity}
+      dustCount={dust}
+      interactive={interactive}
+      width="100%"
+      height="100%"
+    />
+  );
+
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: bg }}>
-      <SunbeamDust
-        preset={preset}
-        color={color}
-        backgroundColor={bg}
-        beams={beams}
-        angle={angle}
-        intensity={intensity}
-        dustCount={dust}
-        interactive={interactive}
-        width="100%"
-        height="100%"
-      />
+      {effect}
       <PLiveLabel text="Move through the light to stir the dust" />
     </div>
   );
@@ -98,7 +103,7 @@ function SunbeamDustPlayground({ onReset }: { onReset?: () => void }) {
     </>
   );
 
-  return <PlaygroundShell preview={preview} controls={controls} code={code} onReset={onReset} />;
+  return <PlaygroundShell scenes="SunbeamDust" effect={effect} preview={preview} controls={controls} code={code} onReset={onReset} />;
 }
 
 export function SunbeamDustPage() {
@@ -110,6 +115,8 @@ export function SunbeamDustPage() {
       lead="Shafts of light through a window with dust drifting in the air. Motes only sparkle where the light catches them, and moving the cursor through a beam stirs them into slow swirls."
     >
       <SunbeamDustPlayground key={resetKey} onReset={() => setResetKey((k) => k + 1)} />
+
+      <GoodFor name="SunbeamDust" />
 
       <section className="page-section" aria-labelledby="how-h">
         <h2 className="page-h2" id="how-h">How it works</h2>
