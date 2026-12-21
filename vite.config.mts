@@ -16,7 +16,7 @@ export default defineConfig(({ mode }) => {
         ? [
             dts({
               include: ["src/components/**", "src/hooks/**", "src/runtime/**", "src/types/**", "src/index.ts"],
-              exclude: ["**/*.test.ts", "**/*.test.tsx", "**/*.stories.tsx"],
+              exclude: ["**/*.test.ts", "**/*.test.tsx"],
               outDir: "lib",
               insertTypesEntry: true,
             }),
@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => {
     build: isLib
       ? {
           lib: {
-            entry: resolve(__dirname, "src/index.ts"),
+            entry: resolve(import.meta.dirname, "src/index.ts"),
             name: "OwnTheCanvas",
             formats: ["es", "cjs"],
             // preserveModules: one output file per source module, so bundlers can
@@ -50,7 +50,7 @@ export default defineConfig(({ mode }) => {
       : {},
     resolve: {
       alias: {
-        "@": resolve(__dirname, "src"),
+        "@": resolve(import.meta.dirname, "src"),
       },
     },
     test: {

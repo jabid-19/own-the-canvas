@@ -8,5 +8,5 @@
     "allowImportingTsExtensions": false
   },
   "include": ["src/components/**/*.ts", "src/components/**/*.tsx", "src/hooks/**/*.ts", "src/runtime/**/*.ts", "src/runtime/**/*.tsx", "src/types/**/*.ts", "src/index.ts"],
-  "exclude": ["**/*.test.ts", "**/*.test.tsx", "**/*.stories.tsx"]
+  "exclude": ["**/*.test.ts", "**/*.test.tsx"]
 }
