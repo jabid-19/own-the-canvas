@@ -146,7 +146,7 @@ own-the-canvas/
 │   ├── index.es.js                   # ESM bundle
 │   ├── index.cjs.js                  # CommonJS bundle
 │   └── index.d.ts                    # Type declarations
-├── vite.config.ts                    # Dual build (demo app + library)
+├── vite.config.mts                   # Dual build (demo app + library)
 ├── tsconfig.json                     # App TypeScript config
 ├── tsconfig.lib.json                 # Library-only TypeScript config
 ├── package.json
@@ -219,7 +219,6 @@ npm run build        → Build the documentation/demo app (static site)
 npm run build:lib    → Build the npm library (ESM + CJS + .d.ts)
 npm run test         → Vitest test suite (jsdom environment)
 npm run test:watch   → Vitest watch mode
-npm run storybook    → Storybook dev server on port 6006
 npm run type-check   → TypeScript type check only
 ```
 
@@ -1316,11 +1315,6 @@ Each page provides:
 2. **Dynamic code block** — updates as controls change, shows exactly how to reproduce current state
 3. **Control panel** — sliders for numeric props, color inputs, toggles for booleans, dropdowns for enums
 4. **Props table** — complete prop documentation
-
-### Storybook
-Components with Storybook stories:
-- `MatrixRain.stories.tsx` — Default, ToxicGreen, Binary, Katakana, Blood
-- `Confetti.stories.tsx` — Default, Colorful, Celebration, Continuous
 
 ---
 
