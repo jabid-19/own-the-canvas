@@ -16,3 +16,7 @@ Key routing rules:
 - Save progress → invoke /context-save
 - Resume context → invoke /context-restore
 - Author a backlog-ready spec/issue → invoke /spec
+
+## Before every commit
+
+Run `yarn build && yarn build:lib` on the final state of the changes. `.githooks/pre-commit` enforces this (enable once per clone: `git config core.hooksPath .githooks`); never bypass it with `--no-verify`. Both must exit 0. If either fails, do not commit: fix it first, or report the failure. If the build regenerates tracked files, include them in the commit.
