@@ -60,26 +60,26 @@ const GLOBAL_CSS = `
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --bg-base:      #fbf5e8;
-    --bg-elevated:  #f4ead6;
-    --bg-overlay:   #ebdfc5;
+    --bg-base:      #fdfaf3;
+    --bg-elevated:  #f7f2e8;
+    --bg-overlay:   #efe8da;
     --surface:      rgba(60,35,10,0.05);
     --surface-hov:  rgba(60,35,10,0.09);
-    --border:       #dccbab;
-    --border-mid:   #c4ae88;
+    --border:       #e4dac8;
+    --border-mid:   #cdbfa7;
     --text-1:       #2b2118;
     --text-2:       #4f4136;
-    --text-3:       #6f5f4d;
-    --purple:       #c4442a;
-    --purple-light: #e8795a;
-    --cyan:         #2f6f73;
-    --cyan-light:   #8fbf9f;
-    --gradient:     linear-gradient(135deg, #c4442a 0%, #e8795a 100%);
-    --glow-purple:  rgba(196,68,42,0.25);
+    --text-3:       #6b5c4b;
+    --purple:       #b4402a;
+    --purple-light: #b4402a;
+    --cyan:         #2f5f62;
+    --cyan-light:   #9db59c;
+    --gradient:     #b4402a;
+    --glow-purple:  rgba(180,64,42,0.18);
     --glow-cyan:    rgba(47,111,115,0.2);
-    --r-sm:         8px;
-    --r:            12px;
-    --r-lg:         16px;
+    --r-sm:         4px;
+    --r:            6px;
+    --r-lg:         8px;
     --ease:         cubic-bezier(0.16,1,0.3,1);
     --font:         'DM Sans', system-ui, -apple-system, sans-serif;
     --mono:         'JetBrains Mono', 'Fira Code', monospace;
@@ -96,7 +96,7 @@ const GLOBAL_CSS = `
     -moz-osx-font-smoothing: grayscale;
   }
 
-  ::selection { background: #f2b134; }
+  ::selection { background: #dfae55; }
 
   ::-webkit-scrollbar { width: 4px; height: 4px; }
   ::-webkit-scrollbar-track { background: transparent; }
@@ -111,7 +111,7 @@ const GLOBAL_CSS = `
     display: flex; align-items: center; gap: 16px;
     padding: 0 24px; height: 52px; flex-shrink: 0;
     border-bottom: 1px solid var(--border);
-    background: rgba(251,245,232,0.95);
+    background: rgba(253,250,243,0.95);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     position: relative; z-index: 10;
@@ -165,8 +165,8 @@ const GLOBAL_CSS = `
   }
   .tab-btn:hover { background: var(--surface-hov); color: var(--text-1); }
   .tab-btn.active {
-    background: rgba(107,114,128,0.14);
-    border: 1px solid rgba(107,114,128,0.28) !important;
+    background: #f8e8de;
+    border: 1px solid #e8c3b0 !important;
     color: var(--purple-light);
   }
   .tab-btn svg { opacity: 0.7; flex-shrink: 0; }

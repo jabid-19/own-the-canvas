@@ -18,7 +18,7 @@ const CSS = `
   padding: 0 14px;
   height: var(--topbar-h);
   background: var(--grain), var(--bg);
-  box-shadow: 0 2px 0 var(--mustard), 0 5px 0 rgba(var(--shadow-ink), .14), 0 8px 12px -4px rgba(var(--shadow-ink), .25);
+  box-shadow: 0 .5px 0 rgba(var(--shadow-ink), .2), 0 4px 14px -4px rgba(var(--shadow-ink), .14);
   flex-shrink: 0;
   position: sticky;
   top: 0;
@@ -34,13 +34,12 @@ const CSS = `
   border-radius: var(--r);
   border: none;
   background: var(--bg-subtle);
-  box-shadow: 0 2px 0 var(--border-mid), 0 4px 6px -1px rgba(var(--shadow-ink), .25);
   cursor: pointer;
   color: var(--text-1);
   flex-shrink: 0;
-  transition: transform 150ms var(--ease), box-shadow 150ms var(--ease);
+  transition: background 150ms var(--ease);
 }
-.docs-topbar-hamburger:active { transform: translateY(2px); box-shadow: none; }
+.docs-topbar-hamburger:active { background: var(--border); }
 
 .docs-main {
   flex: 1;

@@ -3,35 +3,39 @@ import { Link } from "react-router-dom";
 import { ComponentIcon } from "./ComponentIcon";
 
 const CSS = `
-/* Each card is a stack of three sheets. The two under it take the component's colour. */
+/* Each card is a cream sheet on one tinted sheet. Component accents range from neon to near-white,
+   so they are pulled to one lightness and chroma band here: the whole grid reads as one paper stock. */
 .cc-wrap {
   position: relative;
   --cut: var(--cut-a);
-  filter: drop-shadow(0 2px 1px rgba(var(--shadow-ink), .26)) drop-shadow(0 8px 9px rgba(var(--shadow-ink), .2));
+  --tint: color-mix(in srgb, var(--card-accent, #dfae55) 55%, #a08f78);
+  --tint-soft: color-mix(in srgb, var(--tint) 34%, #fdfaf3);
+  --tint-deep: color-mix(in srgb, var(--tint) 60%, #2b2118);
+  filter: var(--drop-2);
+  transition: filter 260ms var(--ease);
+}
+@supports (color: oklch(from red l c h)) {
+  .cc-wrap {
+    --tint: oklch(from var(--card-accent, #dfae55) clamp(.6, l, .74) min(c, .1) h);
+    --tint-soft: oklch(from var(--card-accent, #dfae55) .9 min(c, .04) h);
+    --tint-deep: oklch(from var(--card-accent, #dfae55) .42 min(c, .08) h);
+  }
 }
 .cc-wrap:nth-of-type(4n+2) { --cut: var(--cut-b); }
 .cc-wrap:nth-of-type(4n+3) { --cut: var(--cut-c); }
 .cc-wrap:nth-of-type(4n+4) { --cut: var(--cut-d); }
 
-.cc-wrap::before,
-.cc-wrap::after {
+.cc-wrap::before {
   content: "";
   position: absolute;
   inset: 0;
   clip-path: var(--cut);
-  transition: transform 340ms var(--ease);
+  background: var(--tint);
+  transform: translateY(5px);
+  transition: transform 260ms var(--ease);
 }
-.cc-wrap::before {
-  background: var(--grain), color-mix(in srgb, var(--card-accent, #f2b134) 55%, #fbf5e8);
-  transform: translate(6px, 7px) rotate(1deg);
-}
-.cc-wrap::after {
-  background: var(--grain), var(--card-accent, #f2b134);
-  transform: translate(-5px, 11px) rotate(-1.2deg);
-  z-index: -1;
-}
-.cc-wrap:hover::before { transform: translate(14px, 9px) rotate(3.2deg); }
-.cc-wrap:hover::after  { transform: translate(-13px, 14px) rotate(-3.6deg); }
+.cc-wrap:hover { filter: var(--drop-3); }
+.cc-wrap:hover::before { transform: translateY(7px); }
 
 .component-card {
   position: relative;
@@ -42,10 +46,10 @@ const CSS = `
   clip-path: var(--cut);
   text-decoration: none;
   color: inherit;
-  transition: transform 340ms var(--ease);
+  transition: transform 260ms var(--ease);
   background: var(--grain), var(--bg);
 }
-.cc-wrap:hover .component-card { transform: translate(-3px, -5px); }
+.cc-wrap:hover .component-card { transform: translateY(-3px); }
 .component-card:focus-visible {
   outline: 3px solid var(--navy);
   outline-offset: -6px;
@@ -58,8 +62,7 @@ const CSS = `
   position: relative;
   flex-shrink: 0;
   border-radius: 2px;
-  margin: 18px 18px 0;
-  box-shadow: 0 0 0 4px #f4ecd8, 0 0 0 5px rgba(43,33,24,.45), 0 0 0 7px #d8a959, 0 0 0 8px #8a5a1d, 0 0 0 12px #8c5a2e, 0 0 0 13px #4b2d14;
+  margin: 12px 12px 0;
 }
 /* punched-window edge shadow over the canvas */
 .component-card-preview::after {
@@ -68,7 +71,8 @@ const CSS = `
   inset: 0;
   pointer-events: none;
   z-index: 3;
-  box-shadow: inset 0 4px 8px rgba(0,0,0,.5), inset 3px 0 6px -2px rgba(0,0,0,.35);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 .5px rgba(var(--shadow-ink), .35), inset 0 2px 5px rgba(var(--shadow-ink), .3);
 }
 
 .component-card-preview canvas {
@@ -86,7 +90,7 @@ const CSS = `
   opacity: 1;
 }
 
-/* Placeholder: a tinted sheet with the component's glyph cut into it */
+/* Placeholder: a tinted sheet with a round window cut in it, the component's glyph lying inside */
 .component-card-placeholder {
   position: absolute;
   inset: 0;
@@ -96,8 +100,17 @@ const CSS = `
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: var(--grain), color-mix(in srgb, var(--card-accent, #f2b134) 38%, #fbf5e8);
+  background: var(--grain), var(--tint-soft);
   transition: opacity 200ms var(--ease);
+}
+.component-card-placeholder::before {
+  content: "";
+  position: absolute;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tint-soft) 45%, #fffdf8);
+  box-shadow: inset 0 2px 5px rgba(var(--shadow-ink), .26), inset 0 0 0 .5px rgba(var(--shadow-ink), .2), 0 1px 0 rgba(255,255,255,.7);
 }
 .component-card-placeholder.hidden {
   opacity: 0;
@@ -105,30 +118,16 @@ const CSS = `
 }
 
 .component-card-placeholder-icon {
-  width: 84px;
-  height: 84px;
-  color: color-mix(in srgb, var(--card-accent, #2b2118) 70%, #2b2118);
-  opacity: .9;
+  width: 68px;
+  height: 68px;
+  color: var(--tint-deep);
   position: relative;
   z-index: 1;
   user-select: none;
   pointer-events: none;
-  filter: drop-shadow(2px 3px 0 rgba(255,255,255,.55));
+  filter: drop-shadow(0 1.5px 1.5px rgba(var(--shadow-ink), .28));
 }
 
-.component-card-placeholder-hint {
-  font-size: 10px;
-  font-weight: 600;
-  font-family: var(--mono);
-  color: var(--text-1);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  pointer-events: none;
-  user-select: none;
-  position: relative;
-  z-index: 1;
-  opacity: 0.75;
-}
 
 .component-card-play {
   position: absolute;
@@ -139,34 +138,26 @@ const CSS = `
   justify-content: center;
   background: rgba(43,33,24,.35);
   color: #fff;
-  font-size: 24px;
   opacity: 0;
   transition: opacity 200ms var(--ease);
   cursor: pointer;
 }
-.component-card-preview:hover .component-card-play {
-  opacity: 1;
-}
-@media (hover: none) {
-  .component-card-placeholder-hint { display: none; }
-}
 @media (max-width: 600px) {
   .component-card-preview { height: 150px; }
-  .component-card-preview:hover .component-card-play {
-    opacity: 0;
-  }
-  .component-card-play {
+  .component-card-placeholder:not(.hidden) ~ .component-card-play {
     opacity: 1;
     background: transparent;
     color: var(--text-1);
     align-items: flex-start;
     justify-content: flex-end;
-    padding: 8px 12px;
-    font-size: 18px;
+    padding: 12px;
   }
 }
 .component-card-body {
-  padding: 14px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px 20px 20px;
   flex: 1;
 }
 
@@ -175,50 +166,42 @@ const CSS = `
   font-size: 19px;
   font-weight: 700;
   color: var(--text-1);
+  letter-spacing: -0.01em;
   margin-bottom: 4px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-/* the colour chip is a little punched-out confetti dot */
-.component-card-accent {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px rgba(var(--shadow-ink), .25), 1px 2px 0 3px rgba(var(--shadow-ink), .12);
 }
 
 .component-card-desc {
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--text-2);
   line-height: 1.55;
+  margin-bottom: 16px;
 }
 
 .component-card-footer-play {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  margin-top: 12px;
-  padding: 6px 12px;
-  min-height: 32px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  gap: 7px;
+  margin-top: auto;
+  padding: 0 12px;
+  min-height: 34px;
+  font: 600 13px/1 var(--font);
   color: var(--text-1);
   background: var(--bg-subtle);
   border: none;
-  border-radius: 3px;
-  box-shadow: 0 2px 0 var(--border-mid), 0 4px 5px -1px rgba(var(--shadow-ink), .2);
+  border-radius: var(--r-sm);
   cursor: pointer;
-  transition: transform 150ms var(--ease), box-shadow 150ms var(--ease), background 150ms var(--ease);
-  font-family: var(--mono);
+  transition: background 150ms var(--ease);
 }
-.component-card-footer-play:hover { background: var(--mustard); }
-.component-card-footer-play:active { transform: translateY(2px); box-shadow: none; }
+.component-card-footer-play:hover { background: var(--border); }
+.component-card-footer-play:active { background: var(--border-mid); }
 `;
+
+const PlayIcon = ({ size = 10 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M2 .8v8.4L9 5z" /></svg>
+);
+const StopIcon = () => (
+  <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><rect x="1.5" y="1.5" width="7" height="7" rx="1" /></svg>
+);
 
 interface ComponentCardProps {
   name: string;
@@ -243,18 +226,16 @@ export function ComponentCard({ name, description, path, accent, preview }: Comp
           onMouseLeave={() => setHovered(false)}
         >
         <div className="component-card-preview" aria-hidden="true">
-          <div className="component-card-play" onClick={() => setHovered(true)} aria-label="Play preview">▶</div>
           <div className={`component-card-placeholder${hovered ? " hidden" : ""}`}>
             <ComponentIcon name={name} className="component-card-placeholder-icon" />
-            <span className="component-card-placeholder-hint">hover to preview</span>
           </div>
           <div className={`component-card-canvas${hovered ? " visible" : ""}`}>
             {hovered ? <Suspense fallback={null}>{preview}</Suspense> : null}
           </div>
+          <div className="component-card-play" onClick={() => setHovered(true)}><PlayIcon size={20} /></div>
         </div>
         <div className="component-card-body">
           <div className="component-card-name">
-            <div className="component-card-accent" style={{ background: accent }} />
             {name}
           </div>
           <div className="component-card-desc">{description}</div>
@@ -267,7 +248,8 @@ export function ComponentCard({ name, description, path, accent, preview }: Comp
             }}
             aria-label={hovered ? "Stop preview" : "Play preview"}
           >
-            {hovered ? "✕ Stop" : "▶ Preview"}
+            {hovered ? <StopIcon /> : <PlayIcon />}
+            {hovered ? "Stop" : "Preview"}
           </button>
         </div>
       </Link>

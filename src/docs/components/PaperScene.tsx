@@ -1,15 +1,15 @@
 import React, { useId } from "react";
 
-/** Back-to-front paper colours: far mountains, mid hills, near hills, front hills. */
+/** Back-to-front paper colours, one hue per scene, pale in the distance and deep up close.
+ *  PageShell's UNDER has one matching tint per palette. */
 const PALETTES: string[][] = [
-  ["#3f7f86", "#8fbf9f", "#f2b134", "#e8795a"],
-  ["#27406b", "#4f86a3", "#8fbf9f", "#f2b5a6"],
-  ["#c4442a", "#e8795a", "#f2b134", "#8fbf9f"],
-  ["#3b5b8c", "#7fb0c2", "#8fbf9f", "#f2b134"],
-  ["#8a6a4a", "#d3a45f", "#f2b134", "#8fbf9f"],
-  ["#2f6f73", "#e8795a", "#f2b5a6", "#f2b134"],
+  ["#bfd2c8", "#84aaa1", "#48787a", "#234a50"],
+  ["#c0ced5", "#8aa5b6", "#4f6f8c", "#294262"],
+  ["#ecc9b1", "#d79a7b", "#b05b42", "#743226"],
+  ["#cdc7d6", "#9f95b3", "#6b618a", "#3e385b"],
+  ["#ead6ab", "#d2ad68", "#a1763a", "#614423"],
+  ["#c9d3b4", "#97ac82", "#5c7c5a", "#2d4b3a"],
 ];
-const TREE = "#22403a";
 
 export function sceneIndex(seed: string): number {
   let h = 0;
@@ -62,17 +62,15 @@ export function PaperScene({ seed = "", className, cream = false }: { seed?: str
       focusable="false"
     >
       <defs>
-        {/* Oil-paint look: horizontal brush streaks lit from the upper left give the paint a
-            ridged surface, a small displacement wobbles the edges like a hand-painted line,
-            and the upward shadow still separates each layer from the one behind. */}
+        {/* each sheet: a lit cut edge on top, a tight contact shadow and a soft one on the sheet behind */}
         <filter id={`ao-${uid}`} x="-5%" y="-40%" width="110%" height="180%" colorInterpolationFilters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.005 0.07" numOctaves="3" seed="7" result="streaks" />
-          <feDisplacementMap in="SourceGraphic" in2="streaks" scale="4" xChannelSelector="R" yChannelSelector="G" result="wobbly" />
-          <feDiffuseLighting in="streaks" lightingColor="#ffffff" surfaceScale="0.9" diffuseConstant="1" result="light">
-            <feDistantLight azimuth="235" elevation="58" />
-          </feDiffuseLighting>
-          <feComposite in="wobbly" in2="light" operator="arithmetic" k1="1.17" k2="0" k3="0" k4="0" result="painted" />
-          <feDropShadow in="painted" dx="0" dy="-3" stdDeviation="3.2" floodColor="#2b1a08" floodOpacity="0.38" />
+          <feOffset in="SourceAlpha" dy="1.4" result="down" />
+          <feComposite in="SourceAlpha" in2="down" operator="out" result="edge" />
+          <feFlood floodColor="#fff" floodOpacity="0.4" />
+          <feComposite in2="edge" operator="in" result="lit" />
+          <feMerge result="sheet"><feMergeNode in="SourceGraphic" /><feMergeNode in="lit" /></feMerge>
+          <feDropShadow in="sheet" dx="0" dy="-1" stdDeviation="1" floodColor="#2b1a08" floodOpacity="0.22" result="near" />
+          <feDropShadow in="near" dx="0" dy="-5" stdDeviation="7" floodColor="#2b1a08" floodOpacity="0.26" />
         </filter>
         <filter id={`fl-${uid}`} x="-10%" y="-20%" width="120%" height="160%">
           <feDropShadow dx="1" dy="3" stdDeviation="2" floodColor="#2b1a08" floodOpacity="0.22" />
@@ -80,9 +78,9 @@ export function PaperScene({ seed = "", className, cream = false }: { seed?: str
       </defs>
 
       {/* sun: three stacked paper discs */}
-      <circle cx={sunX} cy="112" r="62" fill="#f8d9b5" opacity="0.75" />
-      <circle cx={sunX} cy="112" r="46" fill="#f6c9a0" />
-      <circle cx={sunX} cy="112" r="30" fill="#fff4d9" />
+      <circle cx={sunX} cy="112" r="62" fill="#f6e3cb" filter={`url(#fl-${uid})`} />
+      <circle cx={sunX} cy="112" r="46" fill="#f1cfab" filter={`url(#fl-${uid})`} />
+      <circle cx={sunX} cy="112" r="30" fill="#fff6e4" filter={`url(#fl-${uid})`} />
 
       {/* clouds */}
       <g fill="#fffaf0" filter={`url(#fl-${uid})`}>
@@ -101,14 +99,14 @@ export function PaperScene({ seed = "", className, cream = false }: { seed?: str
       </g>
 
       {/* birds, cut from dark paper */}
-      <g fill="none" stroke={TREE} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" opacity="0.8">
+      <g fill="none" stroke={front} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" opacity="0.8">
         <path d="M600 120 q11 -13 22 0 q11 -13 22 0" />
         <path d="M652 96 q8 -9 16 0 q8 -9 16 0" />
       </g>
 
       <path d={MOUNTAINS} fill={far} filter={`url(#ao-${uid})`} />
       <path d={HILLS_MID} fill={mid} filter={`url(#ao-${uid})`} />
-      <path d={PINES.map(([x, y, s]) => pine(x, y, s)).join("")} fill={TREE} />
+      <path d={PINES.map(([x, y, s]) => pine(x, y, s)).join("")} fill={front} filter={`url(#fl-${uid})`} />
       <path d={HILLS_NEAR} fill={near} filter={`url(#ao-${uid})`} />
       <path d={HILLS_FRONT} fill={front} filter={`url(#ao-${uid})`} />
       {cream && <path d="M0 292 C240 280 420 298 640 288 C860 278 1020 300 1200 286 L1200 300 L0 300Z" fill="var(--bg)" filter={`url(#ao-${uid})`} />}

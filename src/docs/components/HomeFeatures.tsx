@@ -13,40 +13,33 @@ const ALL = Object.keys(MOODS).map((name) => ({
 const EXAMPLES = ["cozy", "spooky", "calm ocean"].map((q) => ({ q, hits: searchComponents(ALL, q).slice(0, 3) }));
 
 const CSS = `
-.feat { margin: 0 0 96px; }
+.feat { margin: 0 0 112px; }
 .feat-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 34px 30px;
-  filter: drop-shadow(0 2px 1px rgba(var(--shadow-ink), .22)) drop-shadow(0 12px 12px rgba(var(--shadow-ink), .18));
+  gap: 28px;
+  filter: var(--drop-2);
 }
 .feat-card {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 34px 28px 28px;
+  padding: 30px 28px 28px;
   background: var(--grain), var(--bg);
   clip-path: var(--cut-b);
 }
 .feat-card:nth-child(3) { clip-path: var(--cut-c); }
 .feat-card:nth-child(4) { clip-path: var(--cut-d); }
 .feat-tag {
-  align-self: flex-start;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--text-1);
-  padding: 4px 12px 4px 9px;
-  background: repeating-linear-gradient(-45deg, rgba(143,191,159,.95) 0 6px, rgba(165,205,178,.95) 6px 12px);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 50%, 100% 100%, 0 100%);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
 }
 .feat-card h3 {
   font-family: var(--font-display);
   font-size: 23px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.01em;
   color: var(--text-1);
@@ -55,28 +48,27 @@ const CSS = `
 .feat-link {
   margin-top: auto;
   padding-top: 6px;
-  font-weight: 700;
-  font-size: 14.5px;
+  font-weight: 600;
+  font-size: 15px;
   color: var(--accent);
-  text-decoration: underline dashed;
-  text-underline-offset: 4px;
+  text-decoration: none;
 }
-.feat-link:hover { color: var(--accent-deep); text-decoration-style: solid; }
+.feat-link:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; }
 
-/* the AI card is the headline: full width, text left, a dark chat slip right */
+/* the AI card is the headline: the one deep-coloured sheet, text left, a chat slip right */
 .feat-ai {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 1.15fr 1fr;
-  gap: 36px;
+  gap: 48px;
   align-items: center;
-  padding: 40px 40px 36px;
-  background: var(--grain), var(--mustard);
+  padding: 52px 48px;
+  background: var(--grain), var(--pine);
   clip-path: var(--cut-a);
 }
-.feat-ai .feat-tag { background: var(--grain), var(--accent); color: #fff; }
-.feat-ai h3 { font-size: clamp(26px, 3vw, 34px); }
-.feat-ai p { color: var(--text-1); opacity: .82; font-size: 16px; }
+.feat-ai .feat-tag { color: var(--mustard); }
+.feat-ai h3 { font-size: clamp(28px, 3.2vw, 38px); font-weight: 500; font-variation-settings: "opsz" 72; letter-spacing: -0.01em; line-height: 1.12; color: #fdfaf3; }
+.feat-ai p { color: #cfdad2; font-size: 16px; }
 .feat-ai-copy {
   display: flex;
   align-items: center;
@@ -87,16 +79,17 @@ const CSS = `
   font-family: var(--mono);
   font-size: 12px;
   color: var(--text-1);
-  background: var(--grain), var(--bg);
+  background: var(--bg);
   border: none;
-  border-radius: var(--r-sm);
-  box-shadow: 0 3px 0 #c98f12;
+  border-radius: var(--r);
+  box-shadow: var(--lift-ink);
   cursor: pointer;
   text-align: left;
-  transition: transform 160ms var(--ease), box-shadow 160ms var(--ease);
+  transition: background 160ms var(--ease);
 }
-.feat-ai-copy:hover { transform: translateY(-1px); }
-.feat-ai-copy:active { transform: translateY(3px); box-shadow: 0 0 0 #c98f12; }
+.feat-ai-copy:hover { background: #fff; }
+.feat-ai-copy:active { background: var(--bg-subtle); }
+.feat-ai :focus-visible { outline-color: var(--mustard); }
 .feat-ai-copy code { overflow-wrap: anywhere; line-height: 1.5; }
 .feat-ai-copy span {
   flex: none;
@@ -106,24 +99,25 @@ const CSS = `
   font-weight: 700;
   color: var(--accent);
 }
-.feat-ai .feat-link { margin-top: 4px; color: var(--accent-deep); }
+.feat-ai .feat-link { margin-top: 4px; color: var(--mustard); }
+.feat-ai .feat-link:hover { color: #f0cb85; }
 
 .feat-chat {
   font-family: var(--mono);
   font-size: 13px;
   line-height: 1.6;
-  color: #d9c9ac;
-  background: var(--grain), var(--code-bg);
-  border-radius: var(--r);
-  padding: 18px 20px;
-  box-shadow: 0 3px 0 #1c150f, 0 10px 14px -6px rgba(var(--shadow-ink), .45);
-  transform: rotate(1deg);
+  color: #e3dccb;
+  background: var(--pine-deep);
+  border-radius: 3px;
+  padding: 24px;
+  /* recessed: a window cut through the pine sheet */
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.45), inset 0 0 0 .5px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.1);
 }
 .feat-chat div + div { margin-top: 10px; }
 .feat-chat .who { color: var(--mustard); font-weight: 700; }
-.feat-chat .tool { color: #8fbf9f; }
-.feat-chat .dim { color: #a89878; }
-.feat-chat .tag { color: #f2b5a6; }
+.feat-chat .tool { color: #a5c7ae; }
+.feat-chat .dim { color: #94a79f; }
+.feat-chat .tag { color: #ecc0ae; }
 
 .feat-moods { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
 .feat-mood { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 14px; }
@@ -131,8 +125,8 @@ const CSS = `
   font-family: var(--mono);
   font-size: 12px;
   padding: 2px 8px;
-  border: 1px dashed var(--border-mid);
-  border-radius: 999px;
+  background: var(--bg-subtle);
+  border-radius: var(--r-sm);
   color: var(--text-1);
   quotes: none;
 }
@@ -145,7 +139,6 @@ const CSS = `
   border: 1px solid var(--border-mid);
   border-radius: 3px;
   background: var(--bg-subtle);
-  box-shadow: 0 1.5px 0 var(--border-mid);
 }
 .feat-list { display: flex; flex-direction: column; gap: 6px; font-size: 14.5px; color: var(--text-2); }
 .feat-list li { list-style: none; padding-left: 18px; position: relative; }
@@ -153,10 +146,10 @@ const CSS = `
   content: "";
   position: absolute;
   left: 0;
-  top: .55em;
-  width: 8px;
-  height: 7px;
-  border-radius: 55% 45% 50% 50% / 45% 55% 45% 55%;
+  top: .6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
   background: var(--sage);
 }
 

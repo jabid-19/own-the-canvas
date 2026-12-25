@@ -82,25 +82,12 @@ const CSS = `
   width: var(--sidebar-w);
   height: 100%;
   background: var(--grain), var(--sidebar-bg);
-  box-shadow: 3px 0 0 var(--border-mid), 5px 0 14px rgba(var(--shadow-ink), .2);
+  box-shadow: .5px 0 0 rgba(var(--shadow-ink), .2), 6px 0 20px -4px rgba(var(--shadow-ink), .14);
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
   padding: 0 0 24px;
 }
-/* torn zig-zag right edge, shadowed on its own so the teeth cast shadows too */
-.sidebar::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 100%;
-  width: 12px;
-  pointer-events: none;
-  background: conic-gradient(from 0deg at 100% 50%, transparent 243.43deg, var(--bg) 243.43deg 296.57deg, transparent 296.57deg) 0 0 / 12px 12px repeat-y;
-  filter: drop-shadow(2px 0 1.5px rgba(var(--shadow-ink), .28));
-}
-
 .sidebar-logo-area {
   display: flex;
   align-items: center;
@@ -116,17 +103,14 @@ const CSS = `
   text-decoration: none;
 }
 .sidebar-logo-img {
-  width: 52px !important;
-  height: 52px !important;
+  width: 44px !important;
+  height: 44px !important;
   object-fit: contain;
-  transform: rotate(-7deg);
-  transition: transform 300ms var(--ease);
 }
-.sidebar-logo:hover .sidebar-logo-img { transform: rotate(8deg) scale(1.06); }
 .sidebar-logo-name {
   font-family: var(--font-display);
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.01em;
   color: var(--text-1);
@@ -140,20 +124,12 @@ const CSS = `
 
 .sidebar-section { padding: 0 14px; margin-bottom: 8px; }
 
-/* washi-tape labels */
 .sidebar-label {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--text-1);
-  padding: 4px 14px 4px 10px;
-  margin: 18px 0 8px -4px;
-  background: repeating-linear-gradient(-45deg, rgba(143,191,159,.95) 0 6px, rgba(165,205,178,.95) 6px 12px);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 25%, 100% 50%, calc(100% - 4px) 75%, 100% 100%, 0 100%, 4px 75%, 0 50%, 4px 25%);
-  transform: rotate(-1.2deg);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-3);
+  padding: 0 12px;
+  margin: 18px 0 8px;
 }
 .sidebar-section:first-of-type .sidebar-label { margin-top: 8px; }
 .sidebar-section-start {
@@ -167,10 +143,9 @@ const CSS = `
   left: 20px;
   right: 20px;
   bottom: 0;
-  height: 3px;
-  background: repeating-linear-gradient(90deg, var(--border-mid) 0 8px, transparent 8px 14px);
+  height: 1px;
+  background: var(--border);
 }
-.sidebar-components-scroll .sidebar-label { background: repeating-linear-gradient(-45deg, rgba(232,121,90,.92) 0 6px, rgba(240,140,108,.92) 6px 12px); }
 
 /* search: a cream slip pressed into the sheet, pinned while the list scrolls */
 .sidebar-find {
@@ -189,7 +164,9 @@ const CSS = `
   right: 0;
   top: 100%;
   height: 14px;
-  background: linear-gradient(var(--sidebar-bg), transparent);
+  background: var(--grain), var(--sidebar-bg);
+  -webkit-mask-image: linear-gradient(#000, #0000);
+          mask-image: linear-gradient(#000, #0000);
   pointer-events: none;
 }
 .sidebar-search-box { position: relative; }
@@ -210,10 +187,10 @@ const CSS = `
   font: inherit;
   font-size: 14px;
   color: var(--text-1);
-  background: var(--grain), var(--bg);
-  border: 1.5px solid var(--border-mid);
+  background: #fff;
+  border: 1px solid var(--border-mid);
   border-radius: var(--r);
-  box-shadow: inset 0 2px 3px rgba(var(--shadow-ink), .12);
+  box-shadow: inset 0 1px 2px rgba(var(--shadow-ink), .08);
   outline: none;
   transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
   -webkit-appearance: none;
@@ -224,7 +201,7 @@ const CSS = `
 .sidebar-search:hover { border-color: var(--text-2); }
 .sidebar-search:focus-visible {
   border-color: var(--accent);
-  box-shadow: inset 0 2px 3px rgba(var(--shadow-ink), .12), 0 0 0 3px var(--accent-soft);
+  box-shadow: 0 0 0 3px var(--accent-mid);
 }
 .sidebar-search-box:focus-within .sidebar-search-icon { color: var(--accent); }
 .sidebar-search-kbd, .sidebar-search-clear {
@@ -242,7 +219,6 @@ const CSS = `
   border: 1px solid var(--border-mid);
   border-radius: 3px;
   background: var(--bg-subtle);
-  box-shadow: 0 1.5px 0 var(--border-mid);
   pointer-events: none;
 }
 .sidebar-search-box:focus-within .sidebar-search-kbd { opacity: 0; }
@@ -262,17 +238,16 @@ const CSS = `
 .sidebar-search-clear:hover { background: var(--accent-soft); color: var(--accent); }
 .sidebar-moods { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
 .sidebar-mood {
-  font-family: var(--mono);
-  font-size: 11px;
-  padding: 3px 8px;
-  border: 1px dashed var(--border-mid);
+  font: 500 12.5px/1 var(--font);
+  padding: 6px 10px;
+  border: none;
   border-radius: 999px;
-  background: transparent;
+  background: var(--bg-subtle);
   color: var(--text-2);
   cursor: pointer;
-  transition: background 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+  transition: background 160ms var(--ease), color 160ms var(--ease);
 }
-.sidebar-mood:hover { border-style: solid; border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.sidebar-mood:hover { color: var(--accent-deep); background: var(--accent-soft); }
 .sidebar-search-count {
   margin-top: 8px;
   font-family: var(--mono);
@@ -285,59 +260,30 @@ const CSS = `
   display: flex;
   align-items: center;
   padding: 8px 12px;
-  margin: 3px 0;
+  margin: 1px 0;
   border-radius: var(--r-sm);
   font-size: 14px;
   font-weight: 500;
   color: var(--text-2);
   text-decoration: none;
   position: relative;
-  transition: background 160ms var(--ease), color 160ms var(--ease), transform 220ms var(--ease), box-shadow 220ms var(--ease);
+  transition: background 160ms var(--ease), color 160ms var(--ease);
   line-height: 1.35;
 }
-/* each link starts with a dab of paint from the palette */
-.sidebar-link::before {
-  content: "";
-  flex: none;
-  width: 9px;
-  height: 8px;
-  margin-right: 10px;
-  border-radius: 55% 45% 50% 50% / 45% 55% 45% 55%;
-  background: var(--dab, #e8795a);
-  transform: rotate(-14deg);
-}
-.sidebar-link:nth-of-type(5n+1) { --dab: #e8795a; }
-.sidebar-link:nth-of-type(5n+2) { --dab: #f2b134; }
-.sidebar-link:nth-of-type(5n+3) { --dab: #2f6f73; }
-.sidebar-link:nth-of-type(5n+4) { --dab: #8fbf9f; }
-.sidebar-link:nth-of-type(5n+5) { --dab: #27406b; }
-.sidebar-link.active::before { --dab: var(--accent); }
 .sidebar-link:hover {
   background: var(--bg-subtle);
   color: var(--text-1);
-  transform: translateX(3px);
 }
-/* the page you're on is a mustard paper tab pulled out of the stack */
+/* the page you're on is a slip of terracotta-tinted paper */
 .sidebar-link.active {
-  background: var(--grain), var(--mustard);
-  color: var(--text-1);
-  font-weight: 700;
-  transform: translateX(6px) rotate(-.6deg);
-  box-shadow: 0 2px 0 #c98f12, 0 4px 0 rgba(var(--shadow-ink), .18), 0 8px 10px -3px rgba(var(--shadow-ink), .3);
-  clip-path: none;
-}
-.sidebar-link.active::after {
-  content: "";
-  margin-left: auto;
-  width: 8px;
-  height: 8px;
-  background: var(--accent);
-  transform: rotate(45deg);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-weight: 600;
 }
 
 .sidebar-divider {
-  height: 3px;
-  background: repeating-linear-gradient(90deg, var(--border-mid) 0 8px, transparent 8px 14px);
+  height: 1px;
+  background: var(--border);
   margin: 10px 20px 14px;
 }
 
@@ -346,21 +292,18 @@ const CSS = `
   align-items: center;
   gap: 9px;
   padding: 10px 14px;
-  border-radius: 4px;
+  border-radius: var(--r);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: #fff;
-  background: var(--grain), var(--accent);
+  background: var(--accent);
   text-decoration: none;
   position: relative;
-  box-shadow: 0 3px 0 var(--accent-deep), 0 6px 0 rgba(var(--shadow-ink), .16), 0 9px 12px -4px rgba(var(--shadow-ink), .3);
-  transition: transform 160ms var(--ease), box-shadow 160ms var(--ease);
+  box-shadow: var(--lift-ink);
+  transition: background 160ms var(--ease);
 }
-.sidebar-playground-link:hover { transform: translateY(-2px); }
-.sidebar-playground-link:active, .sidebar-playground-link.active {
-  transform: translateY(3px);
-  box-shadow: 0 0 0 var(--accent-deep), 0 2px 3px rgba(var(--shadow-ink), .3);
-}
+.sidebar-playground-link:hover { background: var(--accent-hover); }
+.sidebar-playground-link:active, .sidebar-playground-link.active { background: var(--accent-deep); }
 
 .sidebar-close {
   display: none;
@@ -370,7 +313,6 @@ const CSS = `
   border-radius: var(--r);
   border: none;
   background: var(--bg-subtle);
-  box-shadow: 0 2px 0 var(--border-mid);
   cursor: pointer;
   align-items: center;
   justify-content: center;
@@ -464,7 +406,9 @@ export function Sidebar({ open, onClose }: SidebarProps) {
           </Link>
           {onClose && (
             <button className="sidebar-close" onClick={onClose} aria-label="Close navigation">
-              ✕
+              <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true">
+                <path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+              </svg>
             </button>
           )}
         </div>

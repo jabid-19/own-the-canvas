@@ -89,7 +89,7 @@ const CSS = `
   padding: 0 36px 80px;
 }
 
-/* Topbar: a cream strip with a mustard edge */
+/* Topbar: a cream strip */
 .home-topbar {
   display: flex;
   align-items: center;
@@ -99,19 +99,15 @@ const CSS = `
   position: sticky;
   top: 0;
   background: var(--grain), var(--bg);
-  box-shadow: 0 3px 0 var(--mustard), 0 6px 0 rgba(var(--shadow-ink), .14), 0 10px 14px -6px rgba(var(--shadow-ink), .3);
+  box-shadow: 0 .5px 0 rgba(var(--shadow-ink), .2), 0 4px 14px -4px rgba(var(--shadow-ink), .14);
   z-index: 20;
 }
 
 .home-topbar-version {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--text-1);
-  letter-spacing: 0.06em;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-3);
   font-family: var(--mono);
-  background: var(--blush);
-  padding: 3px 12px 3px 9px;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 50%, 100% 100%, 0 100%);
 }
 
 .home-topbar-link {
@@ -124,13 +120,11 @@ const CSS = `
   color: var(--text-1);
   text-decoration: none;
   padding: 6px 14px;
-  background: var(--bg-subtle);
-  border-radius: 3px;
-  box-shadow: 0 2px 0 var(--border-mid), 0 4px 6px -2px rgba(var(--shadow-ink), .25);
-  transition: transform 150ms var(--ease), box-shadow 150ms var(--ease), background 150ms var(--ease);
+  border-radius: var(--r);
+  transition: background 150ms var(--ease);
 }
-.home-topbar-link:hover { background: var(--mustard); transform: translateY(-1px); }
-.home-topbar-link:active { transform: translateY(2px); box-shadow: none; }
+.home-topbar-link:hover { background: var(--bg-subtle); }
+.home-topbar-link:active { background: var(--border); }
 
 /* Hero */
 .home-hero {
@@ -139,52 +133,28 @@ const CSS = `
   text-align: center;
 }
 
-.home-hero-eyebrow {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--text-1);
-  padding: 7px 22px;
-  margin-bottom: 30px;
-  background: repeating-linear-gradient(-45deg, rgba(143,191,159,.95) 0 8px, rgba(165,205,178,.95) 8px 16px);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 25%, 100% 50%, calc(100% - 7px) 75%, 100% 100%, 0 100%, 7px 75%, 0 50%, 7px 25%);
-  transform: rotate(-1.6deg);
-  max-width: 100%;
-}
 
 .home-hero-title {
   font-family: var(--font-display);
   font-size: clamp(46px, 8vw, 92px);
-  font-weight: 800;
+  font-weight: 500;
   font-variation-settings: "opsz" 144;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   color: var(--text-1);
   line-height: 1.02;
   margin: 0 auto 26px;
   max-width: 860px;
 }
-/* "Canvas arts" is painted on with one fat stroke */
-.home-hero-brush {
-  display: inline-block;
-  padding: 0 .1em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M4 40 C60 14 130 46 200 28 C270 12 340 40 396 18 L390 50 C330 60 270 36 200 52 C130 62 60 42 8 56Z' fill='%23f2b5a6' fill-opacity='.85'/%3E%3C/svg%3E") left bottom / 100% 48% no-repeat;
-}
-
-/* "for React" is its own strip of terracotta paper, glued on at a tilt */
+/* "for React" is its own strip of terracotta paper, laid on by hand: the only tilted thing on the page */
 .home-hero-strip {
   display: inline-block;
-  position: relative;
-  padding: 0 .22em .06em;
+  padding: .02em .2em .1em;
   margin-top: .06em;
   color: #fff8ec;
-  text-shadow: none;
   background: var(--grain), var(--accent);
-  transform: rotate(-2.2deg);
-  box-shadow: .06em .07em 0 var(--accent-deep), .12em .16em 0 rgba(var(--shadow-ink), .22), .1em .3em .4em -.1em rgba(var(--shadow-ink), .4);
-  clip-path: polygon(0 3%, 99% 0, 100% 97%, 1% 100%);
+  border-radius: 2px;
+  transform: rotate(-1.4deg);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 1px 2px rgba(var(--shadow-ink), .3), 0 10px 20px -6px rgba(var(--shadow-ink), .38);
 }
 
 .home-hero-sub {
@@ -199,9 +169,9 @@ const CSS = `
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 34px;
+  margin-bottom: 28px;
 }
 
 .btn-primary, .btn-secondary {
@@ -209,42 +179,42 @@ const CSS = `
   align-items: center;
   gap: 8px;
   min-height: 48px;
-  padding: 12px 26px;
-  border-radius: 4px;
+  padding: 12px 24px;
+  border-radius: var(--r);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   transition: transform 160ms var(--ease), box-shadow 160ms var(--ease), background 160ms var(--ease);
 }
 .btn-primary {
-  background: var(--grain), var(--accent);
+  background: var(--accent);
   color: #fff;
-  box-shadow: 0 4px 0 var(--accent-deep), 0 8px 0 rgba(var(--shadow-ink), .18), 0 14px 16px -6px rgba(var(--shadow-ink), .35);
+  box-shadow: var(--lift-ink);
 }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--accent-deep), 0 11px 0 rgba(var(--shadow-ink), .16), 0 18px 20px -6px rgba(var(--shadow-ink), .35); }
-.btn-primary:active { transform: translateY(4px); box-shadow: 0 0 0 var(--accent-deep), 0 2px 4px rgba(var(--shadow-ink), .35); }
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(1px); }
 .btn-secondary {
-  background: var(--grain), var(--bg);
+  background: var(--bg);
   color: var(--text-1);
-  box-shadow: 0 4px 0 var(--border-mid), 0 8px 0 rgba(var(--shadow-ink), .12), 0 14px 16px -6px rgba(var(--shadow-ink), .28);
+  box-shadow: var(--lift-2);
 }
-.btn-secondary:hover { transform: translateY(-2px); background: #fff; }
-.btn-secondary:active { transform: translateY(4px); box-shadow: 0 0 0 var(--border-mid), 0 2px 4px rgba(var(--shadow-ink), .3); }
+.btn-secondary:hover { background: #fff; transform: translateY(-1px); }
+.btn-secondary:active { transform: translateY(1px); }
 
 /* Install command: a ticket with half-circle punches in its ends */
 .home-install {
   display: flex;
   justify-content: center;
-  filter: drop-shadow(0 2px 0 rgba(var(--shadow-ink), .25)) drop-shadow(0 8px 7px rgba(var(--shadow-ink), .2));
+  filter: var(--drop-2);
 }
 .home-install-block {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: var(--grain), var(--bg);
-  padding: 13px 34px;
+  background: var(--bg);
+  padding: 12px 32px;
   font-family: var(--mono);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--text-1);
   -webkit-mask: radial-gradient(circle at 0 50%, #0000 9px, #000 9.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, #0000 9px, #000 9.5px) right / 51% 100% no-repeat;
@@ -254,28 +224,26 @@ const CSS = `
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 22px;
-  padding: 6px 14px 6px 6px;
-  font-size: 14.5px;
+  margin-bottom: 28px;
+  padding: 5px 16px 5px 6px;
+  min-height: 36px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--text-1);
   text-decoration: none;
-  background: var(--grain), var(--bg-subtle);
-  border: 1.5px dashed var(--border-mid);
+  background: var(--bg);
   border-radius: 999px;
-  transition: border-color 160ms var(--ease), transform 160ms var(--ease);
+  box-shadow: var(--lift-1);
+  transition: box-shadow 160ms var(--ease);
 }
-.home-new:hover { border-style: solid; border-color: var(--accent); transform: translateY(-1px); }
+.home-new:hover { box-shadow: var(--lift-2); }
 .home-new-tag {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: #fff;
-  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-deep);
+  padding: 3px 10px;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--accent-soft);
 }
 .home-new-arrow { color: var(--accent); font-weight: 700; transition: transform 160ms var(--ease); }
 .home-new:hover .home-new-arrow { transform: translateX(3px); }
@@ -290,21 +258,13 @@ const CSS = `
   content: "";
   position: absolute;
   inset: 10px 8px 0;
-  box-shadow: 0 3px 2px rgba(var(--shadow-ink), .22), 0 16px 28px -6px rgba(var(--shadow-ink), .32), 0 36px 60px -22px rgba(var(--shadow-ink), .3);
-}
-.home-diorama-wrap::after {
-  content: "";
-  position: absolute;
-  inset: 12px -9px -9px 10px;
-  background: var(--grain), var(--mustard);
-  clip-path: var(--cut-sheet);
-  transform: rotate(.4deg);
+  box-shadow: var(--lift-3);
 }
 .home-diorama {
   position: relative;
   z-index: 1;
   height: 400px;
-  background: var(--grain), #f3dcb6;
+  background: var(--grain), #f3e8d6;
   clip-path: var(--cut-sheet);
   overflow: hidden;
 }
@@ -322,111 +282,78 @@ const CSS = `
   top: 54px;
   width: min(78%, 660px);
   height: 240px;
-  transform: translateX(-50%) rotate(-.5deg);
+  transform: translateX(-50%);
   background: #17110c;
-  border-radius: 3px;
+  border-radius: 2px;
   overflow: hidden;
-  box-shadow:
-    0 0 0 9px #f4ecd8,
-    0 0 0 10px rgba(43,33,24,.5),
-    0 0 0 12px #d8a959,
-    0 0 0 13px #8a5a1d,
-    0 0 0 23px #8c5a2e,
-    0 0 0 24px #4b2d14,
-    0 16px 24px 20px rgba(var(--shadow-ink), .3);
+  box-shadow: var(--mat);
 }
 .home-window::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  box-shadow: inset 0 7px 12px rgba(0,0,0,.55), inset 6px 0 10px -4px rgba(0,0,0,.4);
+  z-index: 1;
+  box-shadow: var(--mat-inner);
 }
 
-/* Stats as hang tags */
+/* Stats: one slip of paper, scored into four */
 .home-stats {
-  display: flex;
-  justify-content: center;
-  gap: 26px;
-  margin: 0 0 76px;
-  flex-wrap: wrap;
-  filter: drop-shadow(0 2px 0 rgba(var(--shadow-ink), .22)) drop-shadow(0 9px 7px rgba(var(--shadow-ink), .2));
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 0 104px;
+  background: var(--grain), var(--bg);
+  border-radius: 3px;
+  box-shadow: var(--lift-2);
 }
 .home-stat {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  width: 138px;
-  padding: 34px 10px 16px;
-  clip-path: polygon(20% 0, 80% 0, 100% 16%, 100% 100%, 0 100%, 0 16%);
-  background: var(--grain), var(--mustard);
+  gap: 4px;
+  padding: 24px 12px 22px;
 }
-.home-stat:nth-child(2) { background: var(--grain), var(--sage); transform: rotate(2deg) translateY(6px); }
-.home-stat:nth-child(3) { background: var(--grain), var(--blush); transform: rotate(-1.6deg); }
-.home-stat:nth-child(4) { background: var(--grain), #9fc9d3; transform: rotate(2.4deg) translateY(4px); }
-.home-stat:nth-child(1) { transform: rotate(-2.6deg) translateY(2px); }
-.home-stat::before {
-  content: "";
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  width: 14px;
-  height: 14px;
-  margin-left: -7px;
-  border-radius: 50%;
-  background: var(--desk);
-  box-shadow: inset 0 2px 3px rgba(var(--shadow-ink), .5);
-}
+/* a score line: a dark crease with a lit edge next to it */
+.home-stat + .home-stat { box-shadow: inset 1px 0 0 var(--border), inset 2px 0 0 #fff; }
 
 .home-stat-n {
   font-family: var(--font-display);
-  font-size: 38px;
-  font-weight: 800;
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1.1;
   color: var(--text-1);
 }
-.home-stat-l {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--text-1);
-}
+.home-stat-l { font-size: 14px; color: var(--text-2); }
 
 /* Grid */
 .home-grid-title {
   font-family: var(--font-display);
-  font-size: clamp(34px, 5vw, 46px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 500;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
   color: var(--text-1);
-  margin-bottom: 10px;
-  display: inline-block;
-  background: linear-gradient(transparent 62%, rgba(242,177,52,.8) 62% 92%, transparent 92%);
-  padding: 0 6px;
-  margin-left: -6px;
+  margin-bottom: 12px;
 }
 
 .home-grid-sub {
   font-size: 16.5px;
   color: var(--text-2);
-  margin-bottom: 46px;
+  margin-bottom: 36px;
 }
 
 .home-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 52px 40px;
-  padding: 0 14px 18px 0;
+  gap: 36px 28px;
 }
 
 /* Quick install lives on its own sheet */
 .home-sheet-wrap {
   margin-top: 90px;
-  filter: drop-shadow(0 2px 1px rgba(var(--shadow-ink), .25)) drop-shadow(0 14px 16px rgba(var(--shadow-ink), .22));
+  filter: var(--drop-3);
 }
 .home-sheet {
   background: var(--grain), var(--bg);
@@ -442,8 +369,8 @@ const CSS = `
   justify-content: space-between;
   margin-top: 80px;
   padding-top: 26px;
-  background: repeating-linear-gradient(90deg, var(--border-mid) 0 9px, transparent 9px 16px) top / 100% 3px no-repeat;
-  font-size: 13.5px;
+  border-top: 1px solid var(--border-mid);
+  font-size: 14px;
   font-weight: 500;
   color: var(--text-2);
   flex-wrap: wrap;
@@ -458,13 +385,14 @@ const CSS = `
   .home-install-block { font-size: 13px; padding: 11px 26px; }
   .home-diorama { height: 330px; }
   .home-window { top: 44px; height: 190px; width: 78%; }
-  .home-grid { grid-template-columns: 1fr; padding-right: 12px; }
-  .home-stats { gap: 16px; }
-  .home-stat { width: 128px; }
+  .home-grid { grid-template-columns: 1fr; }
+  .home-stats { grid-template-columns: 1fr 1fr; margin-bottom: 72px; }
+  .home-stat { padding: 18px 8px; }
+  .home-stat:nth-child(3) { box-shadow: inset 0 1px 0 var(--border); }
+  .home-stat:nth-child(4) { box-shadow: inset 0 1px 0 var(--border), inset 1px 0 0 var(--border); }
   .home-sheet { padding: 30px 20px 34px; }
   .home-footer { flex-direction: column; align-items: flex-start; gap: 4px; }
   .home-new { font-size: 13.5px; text-align: left; line-height: 1.35; }
-  .home-hero-eyebrow { font-size: 10px; padding: 6px 16px; letter-spacing: 0.06em; }
 }
 
 /* Landing entrance: the hero settles in piece by piece instead of snapping on */
@@ -1059,11 +987,13 @@ export function Home() {
       <div className="home">
         {/* Hero */}
         <section className="home-hero">
-          <div className="home-hero-eyebrow">
-            50+ components · Zero dependencies · TypeScript
-          </div>
+          <Link to="/overview#ai" className="home-new">
+            <span className="home-new-tag">New</span>
+            Your AI can now pick components by mood
+            <span className="home-new-arrow" aria-hidden="true">→</span>
+          </Link>
           <h1 className="home-hero-title">
-            <span className="home-hero-brush">Canvas arts</span> <span className="home-hero-strip">for React</span>
+            Canvas arts <span className="home-hero-strip">for React</span>
           </h1>
           <p className="home-hero-sub">
             Beautiful, responsive, fully customizable canvas-based visual
@@ -1091,12 +1021,6 @@ export function Home() {
               <span>{INSTALL_CMD}</span>
             </div>
           </div>
-
-          <Link to="/overview#ai" className="home-new">
-            <span className="home-new-tag">New</span>
-            Your AI can now pick components by mood
-            <span className="home-new-arrow" aria-hidden="true">→</span>
-          </Link>
         </section>
 
         {/* Diorama */}

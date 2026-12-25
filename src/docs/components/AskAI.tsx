@@ -22,21 +22,21 @@ const CSS = `
   text-decoration: none;
   cursor: pointer;
   touch-action: manipulation;
-  box-shadow: 0 0 0 1px var(--border), 0 2px 0 var(--border-mid), 0 4px 5px -1px rgba(var(--shadow-ink), .22);
-  transition: background 180ms var(--ease), transform 150ms var(--ease), box-shadow 150ms var(--ease);
+  box-shadow: var(--lift-1);
+  transition: background 180ms var(--ease);
 }
 .pg-ai-btn:hover { background: var(--accent-soft); }
-.pg-ai-btn:active { transform: translateY(2px); box-shadow: 0 0 0 1px var(--border); }
+.pg-ai-btn:active { background: var(--border); }
 .pg-ai-btn svg { flex: none; width: 16px; height: 16px; }
 .pg-ai-btn.primary {
   min-width: 152px;
   color: #fff;
-  background: var(--grain), var(--accent);
-  box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 2px 0 var(--accent-deep), 0 4px 6px -1px rgba(var(--shadow-ink), .4);
+  background: var(--accent);
+  box-shadow: var(--lift-ink);
 }
-.pg-ai-btn.primary:hover { background: var(--grain), var(--accent-hover); }
-.pg-ai-btn.primary:active { box-shadow: none; }
-.pg-ai-btn.primary.copied { background: var(--grain), var(--success); box-shadow: 0 2px 0 #22603f; }
+.pg-ai-btn.primary:hover { background: var(--accent-hover); }
+.pg-ai-btn.primary:active { background: var(--accent-deep); }
+.pg-ai-btn.primary.copied { background: var(--success); }
 /* next to the scene switcher there is only room for icons; the names stay for screen readers */
 .has-scenes .pg-ai-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .has-scenes .pg-ai-btn:not(.primary) { padding: 0; }

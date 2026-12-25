@@ -8,7 +8,7 @@ const CSS = `
   grid-template-columns: 240px 1fr;
   gap: 4px 28px;
   padding: 14px 0;
-  border-bottom: 1px dashed var(--border-mid);
+  border-bottom: 1px solid var(--border);
 }
 .good-for li:first-child { padding-top: 0; }
 .good-for li:last-child { border-bottom: none; }

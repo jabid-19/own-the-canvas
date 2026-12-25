@@ -2,7 +2,7 @@
 // laid out (fonts in, first route's lazy chunk loaded) by the time the overlay fades.
 const fontsReady = Promise.race([
   Promise.all([
-    document.fonts.load('800 1em Fraunces'),
+    document.fonts.load('500 1em Fraunces'),
     document.fonts.load('400 1em "DM Sans"'),
     document.fonts.load('600 1em "DM Sans"'),
     document.fonts.load('500 1em "JetBrains Mono"'),

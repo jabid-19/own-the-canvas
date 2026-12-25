@@ -12,8 +12,8 @@ const BASE_PROPS = [
 
 const LINK: React.CSSProperties = {
   color: "var(--accent)",
-  fontWeight: 700,
-  textDecoration: "underline dashed",
+  fontWeight: 600,
+  textDecoration: "underline",
   textUnderlineOffset: 4,
   whiteSpace: "nowrap",
 };

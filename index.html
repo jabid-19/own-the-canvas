@@ -9,15 +9,15 @@
     <meta name="description" content="Beautiful, responsive HTML canvas-based React visual components" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" />
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      /* kraft desk colour before any JS runs, so the first paint matches the page */
-      html, body { background: #e4d3b3; }
+      /* desk colour before any JS runs, so the first paint matches the page */
+      html, body { background: #e8dfcf; }
       /* boot loader: paper enso cutting itself. Sits above #root; React renders underneath and src/docs/boot.ts fades it out.
          Spin/bob are transforms on HTML-level boxes so they keep moving on the compositor while the bundle parses. */
       .boot { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
-        background: radial-gradient(ellipse at 50% 42%, #f3e6c8 0%, #e4d3b3 55%, #d4bf96 100%); transition: opacity 400ms 120ms ease; }
+        background: radial-gradient(ellipse at 50% 42%, #f3ede1 0%, #e8dfcf 60%, #ddd1bc 100%); transition: opacity 400ms 120ms ease; }
       /* exit: contents go first, then the paper backdrop, so the name never double-exposes over the page's heading */
       .boot > * { transition: opacity 200ms ease; }
       .boot.out { opacity: 0; pointer-events: none; }
@@ -25,7 +25,7 @@
       .boot::before { content: ""; position: absolute; inset: 0; opacity: .35; mix-blend-mode: multiply; pointer-events: none;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
       .boot-mark { position: relative; width: 168px; height: 168px; animation: boot-bob 2.8s ease-in-out infinite; will-change: transform; }
-      .boot-mark::before { content: ""; position: absolute; inset: 7.875px; border-radius: 50%; background: #fbf5e8; box-shadow: 1px 2px 0 rgba(60,40,20,.18), 3px 10px 14px rgba(60,40,20,.28); }
+      .boot-mark::before { content: ""; position: absolute; inset: 7.875px; border-radius: 50%; background: #fdfaf3; box-shadow: 1px 2px 0 rgba(60,40,20,.18), 3px 10px 14px rgba(60,40,20,.28); }
       .boot-mark svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
       .boot-mark .spin { animation: boot-spin 2.4s linear infinite; will-change: transform; }
       .boot-mark .rev { animation-duration: 3.2s; animation-direction: reverse; }

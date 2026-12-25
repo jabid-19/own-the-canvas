@@ -156,8 +156,8 @@ export function PButton({ label, onClick, variant = "primary" }: {
         color: variant === "primary" ? "#fff" : "var(--text-1)",
         border: "none",
         boxShadow: variant === "primary"
-          ? "0 3px 0 var(--accent-deep), 0 6px 8px -2px rgba(43,33,24,.3)"
-          : "0 3px 0 var(--border-mid), 0 6px 8px -2px rgba(43,33,24,.2)",
+          ? "var(--lift-ink)"
+          : "var(--lift-1)",
         marginBottom: 10,
       } as React.CSSProperties}
     >
@@ -172,8 +172,7 @@ export function PLiveLabel({ text = "Live preview" }: { text?: string }) {
     <div style={{
       position: "absolute", bottom: 12, left: 14, fontSize: 11, fontWeight: 600,
       color: "var(--text-1)", fontFamily: "var(--mono)", background: "var(--bg)",
-      padding: "3px 10px 3px 8px", boxShadow: "var(--lift-1)",
-      clipPath: "polygon(0 0, 100% 0, calc(100% - 5px) 50%, 100% 100%, 0 100%)",
+      padding: "4px 10px", boxShadow: "var(--lift-1)", borderRadius: "var(--r-sm)",
       display: "flex", alignItems: "center", gap: 6, pointerEvents: "none", zIndex: 10,
     }}>
       <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#2f9e5f" }} />
@@ -189,23 +188,16 @@ const PLAYGROUND_CSS = `
   background: var(--grain), var(--bg-subtle);
   border-radius: var(--r-lg);
   overflow: hidden;
-  box-shadow: 0 0 0 1px var(--border-mid), 0 3px 0 var(--border-mid), 0 7px 0 rgba(var(--shadow-ink), .1), 0 18px 26px -10px rgba(var(--shadow-ink), .32);
+  box-shadow: var(--lift-2);
 }
 .pg-window {
   position: relative;
   height: 320px;
-  margin: 40px 40px 14px;
+  margin: 36px 34px 34px;
   overflow: hidden;
   border-radius: 2px;
   background: #17110c;
-  box-shadow:
-    0 0 0 10px #f4ecd8,
-    0 0 0 11px rgba(43,33,24,.5),
-    0 0 0 13px #d8a959,
-    0 0 0 14px #8a5a1d,
-    0 0 0 24px #8c5a2e,
-    0 0 0 25px #4b2d14,
-    0 18px 26px 22px rgba(var(--shadow-ink), .26);
+  box-shadow: var(--mat);
 }
 .pg-window::after {
   content: "";
@@ -213,7 +205,7 @@ const PLAYGROUND_CSS = `
   inset: 0;
   pointer-events: none;
   z-index: 9;
-  box-shadow: inset 0 6px 10px rgba(0,0,0,.5), inset 5px 0 8px -3px rgba(0,0,0,.35);
+  box-shadow: var(--mat-inner);
 }
 .playground-controls {
   padding: 14px 22px 18px;
@@ -223,14 +215,14 @@ const PLAYGROUND_CSS = `
 }
 @media (max-width: 640px) {
   .playground-controls { grid-template-columns: 1fr; padding: 12px 16px 16px; }
-  .pg-window { height: 240px; margin: 30px 26px 10px; box-shadow: 0 0 0 7px #f4ecd8, 0 0 0 8px rgba(43,33,24,.5), 0 0 0 9px #d8a959, 0 0 0 16px #8c5a2e, 0 0 0 17px #4b2d14, 0 12px 18px 14px rgba(var(--shadow-ink), .26); }
+  .pg-window { height: 240px; margin: 30px 26px 28px; }
 }
 .playground-controls-header {
   grid-column: 1 / -1;
   display: flex;
   justify-content: flex-end;
   padding-bottom: 10px;
-  background: repeating-linear-gradient(90deg, var(--border-mid) 0 8px, transparent 8px 14px) bottom / 100% 3px no-repeat;
+  border-bottom: 1px solid var(--border-mid);
   margin-bottom: 6px;
 }
 .playground-reset-btn {
@@ -239,18 +231,17 @@ const PLAYGROUND_CSS = `
   gap: 5px;
   padding: 5px 14px;
   min-height: 34px;
-  border-radius: 3px;
+  border-radius: var(--r);
   border: none;
   background: var(--bg);
   color: var(--text-1);
-  font-size: 12px;
-  font-weight: 700;
+  font: 600 13px/1 var(--font);
   cursor: pointer;
-  box-shadow: 0 2px 0 var(--border-mid), 0 4px 5px -1px rgba(var(--shadow-ink), .22);
-  transition: transform 150ms var(--ease), box-shadow 150ms var(--ease), background 150ms var(--ease);
+  box-shadow: var(--lift-1);
+  transition: background 150ms var(--ease);
 }
-.playground-reset-btn:hover { background: var(--mustard); }
-.playground-reset-btn:active { transform: translateY(2px); box-shadow: none; }
+.playground-reset-btn:hover { background: #fff; }
+.playground-reset-btn:active { background: var(--border); }
 .playground-actions {
   display: flex;
   justify-content: center;
@@ -277,8 +268,8 @@ const PLAYGROUND_CSS = `
   gap: 4px;
   padding: 4px;
   border-radius: 8px;
-  background: rgba(var(--shadow-ink), .13);
-  box-shadow: inset 0 2px 4px rgba(var(--shadow-ink), .3), 0 1px 0 rgba(255,255,255,.7);
+  background: rgba(var(--shadow-ink), .08);
+  box-shadow: inset 0 1px 2px rgba(var(--shadow-ink), .18), 0 1px 0 rgba(255,255,255,.7);
 }
 .pg-scene {
   display: inline-flex;
@@ -303,7 +294,7 @@ const PLAYGROUND_CSS = `
 .pg-scene[aria-pressed="true"] {
   background: var(--bg);
   color: var(--accent-deep);
-  box-shadow: 0 1px 0 #fff inset, 0 2px 0 rgba(var(--shadow-ink), .3), 0 4px 6px -1px rgba(var(--shadow-ink), .3);
+  box-shadow: var(--lift-1);
 }
 .pg-scene[aria-pressed="true"] svg { opacity: 1; color: var(--accent); }
 @media (max-width: 640px) { .pg-bar { margin: 12px 9px 0; } }

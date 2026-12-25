@@ -3,14 +3,14 @@ import React, { useState } from "react";
 const CSS = `
 /* Code sits on a sheet of dark ink-brown paper, stacked on the page */
 .codeblock {
-  background: var(--grain), var(--code-bg);
-  border-radius: 0 0 var(--r) var(--r);
+  background: var(--code-bg);
+  border-radius: var(--r);
   overflow: hidden;
   font-family: var(--mono);
   font-size: 13.5px;
   line-height: 1.7;
   color: #d9c9ac;
-  box-shadow: 0 3px 0 #1c150f, 0 6px 0 rgba(var(--shadow-ink), .2), 0 12px 16px -6px rgba(var(--shadow-ink), .35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 1px 2px rgba(var(--shadow-ink), .25), 0 10px 20px -8px rgba(var(--shadow-ink), .32);
 }
 
 .codeblock-header {
@@ -18,37 +18,30 @@ const CSS = `
   align-items: center;
   justify-content: space-between;
   padding: 8px 14px;
-  border-bottom: 2px dashed rgba(217,201,172,.18);
+  border-bottom: 1px solid rgba(217,201,172,.14);
 }
 
 .codeblock-lang {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text-1);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  background: var(--mustard);
-  padding: 2px 12px 2px 8px;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 50%, 100% 100%, 0 100%);
+  font-size: 12px;
+  font-weight: 500;
+  color: #b5a58a;
 }
 
 .codeblock-copy {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-1);
-  background: var(--bg);
+  font: 600 12.5px/1 var(--font);
+  color: #e8dcc4;
+  background: rgba(255,255,255,.08);
   border: none;
-  border-radius: 3px;
-  padding: 3px 12px;
-  min-height: 28px;
+  border-radius: var(--r-sm);
+  padding: 0 12px;
+  min-height: 30px;
   cursor: pointer;
-  font-family: var(--font);
-  box-shadow: 0 2px 0 var(--border-mid);
-  transition: transform 150ms var(--ease), box-shadow 150ms var(--ease), background 150ms var(--ease);
+  transition: background 150ms var(--ease);
 }
-.codeblock-copy:hover { background: #fff; }
-.codeblock-copy:active { transform: translateY(2px); box-shadow: none; }
-.codeblock-copy.copied { background: var(--sage); }
+.codeblock-copy:hover { background: rgba(255,255,255,.16); }
+.codeblock-copy:active { background: rgba(255,255,255,.22); }
+.codeblock-copy:focus-visible { outline-color: var(--mustard); }
+.codeblock-copy.copied { background: var(--sage); color: var(--text-1); }
 
 .codeblock-pre {
   padding: 16px 18px;
@@ -181,7 +174,6 @@ export function InlineCode({ children }: { children: React.ReactNode }) {
       borderRadius: "3px",
       padding: "1px 6px",
       color: "var(--accent-deep)",
-      boxShadow: "0 1px 0 var(--accent-mid)",
     }}>
       {children}
     </code>

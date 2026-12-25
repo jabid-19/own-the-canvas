@@ -5,7 +5,7 @@ const CSS = `
   overflow-x: auto;
   background: var(--bg);
   border-radius: var(--r);
-  box-shadow: 0 2px 0 var(--border-mid), 0 4px 0 rgba(var(--shadow-ink), .1), 0 12px 18px -8px rgba(var(--shadow-ink), .28);
+  box-shadow: var(--lift-2);
 }
 .props-table {
   width: 100%;
@@ -15,26 +15,23 @@ const CSS = `
 .props-table th {
   text-align: left;
   padding: 11px 16px;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-1);
-  background: var(--grain), var(--mustard);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-mid);
 }
 .props-table td {
   padding: 11px 16px;
-  border-bottom: 2px dotted var(--border);
+  border-bottom: 1px solid var(--border);
   color: var(--text-2);
   vertical-align: top;
 }
 .props-table tr:last-child td {
   border-bottom: none;
 }
-.props-table tbody tr:nth-child(even) td { background: rgba(244,234,214,.55); }
 .props-table tr:hover td {
-  background: var(--accent-soft);
+  background: var(--bg-subtle);
 }
 .prop-name {
   font-family: var(--mono);
@@ -74,10 +71,9 @@ const CSS = `
 @media (max-width: 640px) {
   .props-table, .props-table tbody { display: block; }
   .props-table thead { display: none; }
-  .props-table tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 12px 14px; border-bottom: 2px dotted var(--border); }
+  .props-table tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
   .props-table tr:last-child { border-bottom: none; }
   .props-table td, .props-table tbody tr:nth-child(even) td { padding: 0; border: 0; background: none; }
-  .props-table tbody tr:nth-child(even) { background: rgba(244,234,214,.55); }
   .props-table tr:hover td { background: none; }
   .props-table td:nth-child(4) { flex: 0 0 100%; margin-top: 4px; }
   .props-table td:nth-child(3) .prop-default::before { content: "default "; opacity: .6; }
