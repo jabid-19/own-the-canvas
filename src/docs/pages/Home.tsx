@@ -1,10 +1,10 @@
-import React, { lazy, Suspense } from "react";
+import { lazy } from "react";
 import pkg from "../../../package.json";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ComponentCard } from "../components/ComponentCard";
 import { CodeBlock } from "../components/CodeBlock";
-import { PaperScene } from "../components/PaperScene";
+import { HomeHero } from "../components/HomeHero";
 import { HomeFeatures } from "../components/HomeFeatures";
 
 // Canvas components load on demand, so the landing page's own bundle stays small.
@@ -77,11 +77,6 @@ const TornadoVortex = lazy(() => import("../../components/TornadoVortex").then((
 const SolarFlare = lazy(() => import("../../components/SolarFlare").then((m) => ({ default: m.SolarFlare })));
 const ButterflySwarm = lazy(() => import("../../components/ButterflySwarm").then((m) => ({ default: m.ButterflySwarm })));
 
-/** The hero window shows one of these, picked at random on each page load. */
-const HERO_CANVASES = [
-  KoiPond, DragonCursor, Eye, Jellyfish, TidePool, InkMountains, CloudSea, SpiderWeb, Rain,
-] as React.ComponentType<{ width?: string; height?: string }>[];
-
 const CSS = `
 .home {
   max-width: 1120px;
@@ -125,177 +120,6 @@ const CSS = `
 }
 .home-topbar-link:hover { background: var(--bg-subtle); }
 .home-topbar-link:active { background: var(--border); }
-
-/* Hero */
-.home-hero {
-  position: relative;
-  padding: 72px 0 44px;
-  text-align: center;
-}
-
-
-.home-hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(46px, 8vw, 92px);
-  font-weight: 500;
-  font-variation-settings: "opsz" 144;
-  letter-spacing: -0.035em;
-  color: var(--text-1);
-  line-height: 1.02;
-  margin: 0 auto 26px;
-  max-width: 860px;
-}
-/* "for React" is its own strip of terracotta paper, laid on by hand: the only tilted thing on the page */
-.home-hero-strip {
-  display: inline-block;
-  padding: .02em .2em .1em;
-  margin-top: .06em;
-  color: #fff8ec;
-  background: var(--grain), var(--accent);
-  border-radius: 2px;
-  transform: rotate(-1.4deg);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 1px 2px rgba(var(--shadow-ink), .3), 0 10px 20px -6px rgba(var(--shadow-ink), .38);
-}
-
-.home-hero-sub {
-  font-size: 19px;
-  color: var(--text-2);
-  line-height: 1.6;
-  max-width: 540px;
-  margin: 0 auto 36px;
-}
-
-.home-hero-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-bottom: 28px;
-}
-
-.btn-primary, .btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 12px 24px;
-  border-radius: var(--r);
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 160ms var(--ease), box-shadow 160ms var(--ease), background 160ms var(--ease);
-}
-.btn-primary {
-  background: var(--accent);
-  color: #fff;
-  box-shadow: var(--lift-ink);
-}
-.btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
-.btn-primary:active { transform: translateY(1px); }
-.btn-secondary {
-  background: var(--bg);
-  color: var(--text-1);
-  box-shadow: var(--lift-2);
-}
-.btn-secondary:hover { background: #fff; transform: translateY(-1px); }
-.btn-secondary:active { transform: translateY(1px); }
-
-/* Install command: a ticket with half-circle punches in its ends */
-.home-install {
-  display: flex;
-  justify-content: center;
-  filter: var(--drop-2);
-}
-.home-install-block {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--bg);
-  padding: 12px 32px;
-  font-family: var(--mono);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-1);
-  -webkit-mask: radial-gradient(circle at 0 50%, #0000 9px, #000 9.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, #0000 9px, #000 9.5px) right / 51% 100% no-repeat;
-          mask: radial-gradient(circle at 0 50%, #0000 9px, #000 9.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, #0000 9px, #000 9.5px) right / 51% 100% no-repeat;
-}
-.home-new {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 28px;
-  padding: 5px 16px 5px 6px;
-  min-height: 36px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-1);
-  text-decoration: none;
-  background: var(--bg);
-  border-radius: 999px;
-  box-shadow: var(--lift-1);
-  transition: box-shadow 160ms var(--ease);
-}
-.home-new:hover { box-shadow: var(--lift-2); }
-.home-new-tag {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent-deep);
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-}
-.home-new-arrow { color: var(--accent); font-weight: 700; transition: transform 160ms var(--ease); }
-.home-new:hover .home-new-arrow { transform: translateX(3px); }
-.home-install-prefix { color: var(--accent); font-weight: 700; user-select: none; }
-
-/* Diorama: layered paper hills with a live canvas punched through them */
-.home-diorama-wrap {
-  position: relative;
-  margin: 12px 0 56px;
-}
-.home-diorama-wrap::before {
-  content: "";
-  position: absolute;
-  inset: 10px 8px 0;
-  box-shadow: var(--lift-3);
-}
-.home-diorama {
-  position: relative;
-  z-index: 1;
-  height: 400px;
-  background: var(--grain), #f3e8d6;
-  clip-path: var(--cut-sheet);
-  overflow: hidden;
-}
-.home-diorama-scene {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.home-window {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  top: 54px;
-  width: min(78%, 660px);
-  height: 240px;
-  transform: translateX(-50%);
-  background: #17110c;
-  border-radius: 2px;
-  overflow: hidden;
-  box-shadow: var(--mat);
-}
-.home-window::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  box-shadow: var(--mat-inner);
-}
 
 /* Stats: one slip of paper, scored into four */
 .home-stats {
@@ -380,11 +204,6 @@ const CSS = `
 @media (max-width: 768px) {
   .home { padding: 0 16px 60px; }
   .home-topbar { padding: 8px 14px; position: static; }
-  .home-hero { padding: 44px 0 32px; }
-  .home-hero-sub { font-size: 17px; }
-  .home-install-block { font-size: 13px; padding: 11px 26px; }
-  .home-diorama { height: 330px; }
-  .home-window { top: 44px; height: 190px; width: 78%; }
   .home-grid { grid-template-columns: 1fr; }
   .home-stats { grid-template-columns: 1fr 1fr; margin-bottom: 72px; }
   .home-stat { padding: 18px 8px; }
@@ -392,34 +211,8 @@ const CSS = `
   .home-stat:nth-child(4) { box-shadow: inset 0 1px 0 var(--border), inset 1px 0 0 var(--border); }
   .home-sheet { padding: 30px 20px 34px; }
   .home-footer { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .home-new { font-size: 13.5px; text-align: left; line-height: 1.35; }
 }
 
-/* Landing entrance: the hero settles in piece by piece instead of snapping on */
-@keyframes home-rise {
-  from { opacity: 0; translate: 0 14px; }
-  to   { opacity: 1; translate: 0 0; }
-}
-@keyframes home-fade { from { opacity: 0; } to { opacity: 1; } }
-.home-hero > *,
-.home-diorama-wrap,
-.home-stats {
-  animation: home-rise 700ms var(--ease) both;
-}
-.home-hero > :nth-child(2) { animation-delay: 70ms; }
-.home-hero > :nth-child(3) { animation-delay: 140ms; }
-.home-hero > :nth-child(4) { animation-delay: 210ms; }
-.home-hero > :nth-child(5) { animation-delay: 260ms; }
-.home-diorama-wrap { animation-delay: 320ms; animation-duration: 900ms; }
-.home-stats        { animation-delay: 420ms; }
-.home-window-canvas {
-  position: absolute;
-  inset: 0;
-  animation: home-fade 900ms ease-out 150ms both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-hero > *, .home-diorama-wrap, .home-stats, .home-window-canvas { animation: none; }
-}
 `;
 
 const COMPONENTS = [
@@ -930,9 +723,6 @@ const COMPONENTS = [
 const INSTALL_CMD = "npm install own-the-canvas";
 
 export function Home() {
-  const [HeroCanvas] = React.useState(
-    () => HERO_CANVASES[Math.floor(Math.random() * HERO_CANVASES.length)],
-  );
   return (
     <>
       <Helmet>
@@ -984,59 +774,9 @@ export function Home() {
         </div>
       </div>
 
+      <HomeHero />
+
       <div className="home">
-        {/* Hero */}
-        <section className="home-hero">
-          <Link to="/overview#ai" className="home-new">
-            <span className="home-new-tag">New</span>
-            Your AI can now pick components by mood
-            <span className="home-new-arrow" aria-hidden="true">→</span>
-          </Link>
-          <h1 className="home-hero-title">
-            Canvas arts <span className="home-hero-strip">for React</span>
-          </h1>
-          <p className="home-hero-sub">
-            Beautiful, responsive, fully customizable canvas-based visual
-            components. Drop them in anywhere — no canvas knowledge required.
-          </p>
-
-          <div className="home-hero-actions">
-            <Link to="/overview" className="btn-primary">
-              Get Started
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </Link>
-            <Link to="/playground" className="btn-secondary">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <polygon points="2,1 13,7 2,13" fill="currentColor" opacity="0.85" />
-              </svg>
-              View Playground
-            </Link>
-          </div>
-
-          <div className="home-install">
-            <div className="home-install-block" aria-label={`Install command: ${INSTALL_CMD}`}>
-              <span className="home-install-prefix">$</span>
-              <span>{INSTALL_CMD}</span>
-            </div>
-          </div>
-        </section>
-
-        {/* Diorama */}
-        <div className="home-diorama-wrap">
-          <div className="home-diorama">
-            <PaperScene seed="home" className="home-diorama-scene" cream />
-            <div className="home-window">
-              <Suspense fallback={null}>
-                <div className="home-window-canvas">
-                  <HeroCanvas width="100%" height="100%" />
-                </div>
-              </Suspense>
-            </div>
-          </div>
-        </div>
-
         {/* Stats */}
         <div className="home-stats" role="list" aria-label="Library stats">
           {[

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/docs/components/HomeHero.tsx"
+        ],
+        "createdAt": "2026-12-25T02:55:59.595Z",
+        "reason": "Claude decided: 1px neutral divider between the component label and its Next button, not an accent bar"
+      }
+    ]
+  }
+}
