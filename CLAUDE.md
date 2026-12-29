@@ -8,11 +8,11 @@ Key routing rules:
 - Architecture → invoke /plan-eng-review
 - Design system/plan review → invoke /design-consultation or /plan-design-review
 - Full review pipeline → invoke /autoplan
-- Bugs/errors → invoke /investigate
-- QA/testing site behavior → invoke /qa or /qa-only
+- Bugs/errors → invoke /engineering:debug
+- QA/testing site behavior → invoke /run and check the behavior in a real browser
 - Code review/diff check → invoke /review
-- Visual polish → invoke /design-review
-- Ship/deploy/PR → invoke /ship or /land-and-deploy
+- Visual polish → invoke /design:design-critique
+- Ship/deploy/PR → invoke /gstack-ship or /land-and-deploy
 - Save progress → invoke /context-save
 - Resume context → invoke /context-restore
 - Author a backlog-ready spec/issue → invoke /spec
