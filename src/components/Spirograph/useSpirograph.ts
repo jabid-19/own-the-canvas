@@ -1,4 +1,5 @@
 import { useRef, useEffect, RefObject } from "react";
+import { startLoop } from "../../runtime/loop";
 
 export interface UseSpirographOptions {
   outerRadius: number;
@@ -45,8 +46,6 @@ export function useSpirograph(
 ) {
   const optionsRef = useRef(options);
   optionsRef.current = options;
-
-  const rafRef = useRef<number>(0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -211,7 +210,6 @@ export function useSpirograph(
       isFirstDraw = false;
 
       if (!animated) {
-        rafRef.current = requestAnimationFrame(draw);
         return;
       }
 
@@ -268,15 +266,13 @@ export function useSpirograph(
         applyParams(true);
         clearCanvas();
       }
-
-      rafRef.current = requestAnimationFrame(draw);
     }
 
-    rafRef.current = requestAnimationFrame(draw);
+    const stopLoop = startLoop(canvas, draw, 1200); // still: enough line for the figure to read
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(rafRef.current);
+      stopLoop();
     };
   }, [canvasRef]);
 }

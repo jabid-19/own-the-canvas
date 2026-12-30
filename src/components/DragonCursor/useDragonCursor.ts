@@ -1,6 +1,7 @@
 import { useRef, useEffect, RefObject } from "react";
 import { hexToRgbString } from "../../utils/color";
 import { pointerInCanvas } from "../../runtime/fx";
+import { startLoop } from "../../runtime/loop";
 
 interface Segment {
   x: number;
@@ -52,7 +53,6 @@ export function useDragonCursor(
   const segmentsRef = useRef<Segment[]>([]);
   const fireRef = useRef<FireParticle[]>([]);
   const starsRef = useRef<Star[]>([]);
-  const rafRef = useRef<number>(0);
   const mouseRef = useRef<{ x: number; y: number }>({ x: -999, y: -999 });
   const timeRef = useRef<number>(0);
 
@@ -684,13 +684,12 @@ export function useDragonCursor(
       const dt = lastTime ? timestamp - lastTime : 16;
       lastTime = timestamp;
       draw(dt);
-      rafRef.current = requestAnimationFrame(loop);
     }
-    rafRef.current = requestAnimationFrame(loop);
+    const stopLoop = startLoop(canvas, loop);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(rafRef.current);
+      stopLoop();
       window.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseleave", onMouseLeave);
     };

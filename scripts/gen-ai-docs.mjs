@@ -1,5 +1,5 @@
 // Generates AI-readable docs from the docs-site component pages:
-//   public/llms.txt, public/llms-full.txt, public/components/<slug>.md  (served by the docs site)
+//   public/llms.txt, public/llms-full.txt, public/components/<slug>.md, public/sitemap.xml  (served by the docs site)
 //   skills/own-the-canvas/SKILL.md + components.md                     (shipped in the npm package)
 // Source of truth = each src/docs/pages/components/*Page.tsx (title, lead, PROPS) + routes in DocsApp.tsx
 // + src/docs/moods.json + src/docs/goodFor.json.
@@ -8,7 +8,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SITE = "https://own-the-canvas.vercel.app";
+const SITE = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).homepage;
 
 export function extractComponents(root = ROOT) {
   const pagesDir = join(root, "src/docs/pages/components");
@@ -87,7 +87,7 @@ const USAGE = `## Usage rules
 
 const HEADER = `# own-the-canvas
 
-> Canvas-based, animated React visual components (nature scenes, creatures, particles, simulations). TypeScript, zero dependencies, React 18/19.
+> A canvas art library for React: living, animated artworks as components (nature scenes, creatures, particles, simulations). TypeScript, zero dependencies, React 18/19.
 `;
 
 export function generate(root = ROOT) {
@@ -95,7 +95,14 @@ export function generate(root = ROOT) {
   const index = components.map((c) => `- [${c.name}](${SITE}${c.path}.md): ${c.lead} Mood: ${c.moods.join(", ")}. Good for: ${places(c)}.`).join("\n");
   const full = components.map(componentMarkdown).join("\n---\n\n");
 
+  const urls = ["/", "/overview", "/playground", ...components.map((c) => c.path)];
+
   const out = {
+    "public/sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}
+</urlset>
+`,
     "public/llms.txt": `${HEADER}\n${USAGE}\n## Components\n\n${index}\n\n## Optional\n\n- [All components, full props](${SITE}/llms-full.txt)\n`,
     "public/llms-full.txt": `${HEADER}\n${USAGE}\n---\n\n${full}`,
     "skills/own-the-canvas/SKILL.md": `---

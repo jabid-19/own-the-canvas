@@ -4,7 +4,9 @@
 
 # own-the-canvas
 
-**50+ canvas-based React visual components. Zero dependencies. TypeScript.**
+**A canvas art library for React.**
+
+60+ living artworks painted in code: koi ponds, ink mountains, auroras, and creatures that react to your page. No image or video files, zero dependencies, fully typed.
 
 [![npm version](https://img.shields.io/npm/v/own-the-canvas?style=flat-square&color=555555)](https://www.npmjs.com/package/own-the-canvas)
 [![license](https://img.shields.io/npm/l/own-the-canvas?style=flat-square&color=555555)](LICENSE)
@@ -75,8 +77,8 @@ Your coding assistant can read the docs for every component, so it uses real pro
   ```bash
   mkdir -p .claude/skills && cp -r node_modules/own-the-canvas/skills/own-the-canvas .claude/skills/
   ```
-- **Cursor, Copilot, ChatGPT, others:** point them at [`llms.txt`](https://own-the-canvas.vercel.app/llms.txt) (index) or [`llms-full.txt`](https://own-the-canvas.vercel.app/llms-full.txt) (every component and prop).
-- **One component:** every docs page has **Copy AI prompt**, **Ask Claude**, and **Ask ChatGPT** buttons that include your playground settings, and a Markdown version at the page URL plus `.md` (e.g. [`/components/koi-pond.md`](https://own-the-canvas.vercel.app/components/koi-pond.md)).
+- **Cursor, Copilot, ChatGPT, others:** point them at [`llms.txt`](https://own-the-canvas.studiounish.com/llms.txt) (index) or [`llms-full.txt`](https://own-the-canvas.studiounish.com/llms-full.txt) (every component and prop).
+- **One component:** every docs page has **Copy AI prompt**, **Ask Claude**, and **Ask ChatGPT** buttons that include your playground settings, and a Markdown version at the page URL plus `.md` (e.g. [`/components/koi-pond.md`](https://own-the-canvas.studiounish.com/components/koi-pond.md)).
 
 ---
 
@@ -381,7 +383,7 @@ Nature effects with real models underneath, built for hero sections. Each one ru
 
 Full docs, live previews, and interactive playground:
 
-**[own-the-canvas.vercel.app](https://own-the-canvas.vercel.app)**
+**[own-the-canvas.studiounish.com](https://own-the-canvas.studiounish.com)**
 
 ---
 

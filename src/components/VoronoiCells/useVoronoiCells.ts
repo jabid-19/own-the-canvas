@@ -1,5 +1,6 @@
 import { useRef, useEffect, RefObject } from "react";
 import { sampleGradient } from "../../utils/color";
+import { startLoop } from "../../runtime/loop";
 
 export type VoronoiColorMode = "solid" | "gradient" | "cycle";
 
@@ -75,8 +76,6 @@ export function useVoronoiCells(
 ) {
   const optionsRef = useRef(options);
   optionsRef.current = options;
-
-  const rafRef = useRef<number>(0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -293,7 +292,6 @@ export function useVoronoiCells(
 
       const { seeds, gridW, gridH, imageData, offscreen, offCtx, cellIds } = stateRef;
       if (!imageData || !offscreen || !offCtx || seeds.length === 0) {
-        rafRef.current = requestAnimationFrame(draw);
         return;
       }
 
@@ -422,15 +420,13 @@ export function useVoronoiCells(
         }
         ctx.restore();
       }
-
-      rafRef.current = requestAnimationFrame(draw);
     }
 
-    rafRef.current = requestAnimationFrame(draw);
+    const stopLoop = startLoop(canvas, draw);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(rafRef.current);
+      stopLoop();
       canvas.removeEventListener("mousedown", onMouseDown);
       canvas.removeEventListener("mousemove", onMouseMove);
       canvas.removeEventListener("mouseup", onMouseUp);

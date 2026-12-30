@@ -1,5 +1,6 @@
 import { useRef, useEffect, RefObject } from "react";
 import { hexToRgbString } from "../../utils/color";
+import { startLoop } from "../../runtime/loop";
 
 export interface UseAntColonyOptions {
   antCount: number;
@@ -50,7 +51,7 @@ export function useAntColony(
     if (!parent) return;
     const ctx = canvas.getContext("2d")!;
 
-    let cssW = 0, cssH = 0, dpr = 1, rafId = 0, t = 0;
+    let cssW = 0, cssH = 0, dpr = 1, t = 0;
     let ants: Ant[] = [];
     let foods: FoodSource[] = [];
     let foodPheromone = new Float32Array(0); // guides foragers to food
@@ -218,7 +219,6 @@ export function useAntColony(
 
     let last = 0;
     function loop(now: number) {
-      rafId = requestAnimationFrame(loop);
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
       t += dt;
@@ -386,11 +386,11 @@ export function useAntColony(
 
       for (const ant of ants) drawAnt(ant, antRgb, foodRgb);
     }
-    rafId = requestAnimationFrame(loop);
+    const stopLoop = startLoop(canvas, loop);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(rafId);
+      stopLoop();
       parent.removeEventListener("mousedown", onMouseDown);
       parent.removeEventListener("touchstart", onTouchStart);
     };

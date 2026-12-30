@@ -1,27 +1,71 @@
-import React, { lazy, Suspense, useState } from "react";
+import React, { lazy, useState } from "react";
 import { Link } from "react-router-dom";
+import { InView } from "./InView";
 
 const INSTALL_CMD = "npm install own-the-canvas";
+
+type LayerProps = { width?: string; height?: string } & Record<string, unknown>;
+type Layer = React.LazyExoticComponent<React.ComponentType<LayerProps>>;
 
 type Piece = {
   name: string;
   path: string;
-  /** What the visitor can do to it. Only for pieces that respond. */
-  hint?: string;
-  Canvas: React.ComponentType<{ width?: string; height?: string }>;
+  /** What the visitor can do to it. */
+  hint: string;
+  Canvas: Layer;
+  props?: Record<string, unknown>;
+  /** A second component behind this one. */
+  behind?: { name: string; path: string; Canvas: Layer; props?: Record<string, unknown> };
+  /** Blend a black-backed canvas over `behind`, for effects that can't draw on transparent. */
+  screen?: boolean;
 };
 
-/** The hero opens on a random one of these; "Next" steps through the rest. */
+const load = (p: () => Promise<unknown>, name: string): Layer =>
+  lazy(() => p().then((m) => ({ default: (m as Record<string, React.ComponentType<LayerProps>>)[name] })));
+
+const SunbeamDust = load(() => import("../../components/SunbeamDust"), "SunbeamDust");
+const AuroraBorealis = load(() => import("../../components/AuroraBorealis"), "AuroraBorealis");
+const MoonlitSea = load(() => import("../../components/MoonlitSea"), "MoonlitSea");
+const GrassField = load(() => import("../../components/GrassField"), "GrassField");
+
+/** These use the headline sheet as a surface. The hero opens on a random one of them. */
+const RESIDENTS: Piece[] = [
+  {
+    name: "Cat", path: "/components/cat", hint: "Asleep on the paper. Pet it slowly.",
+    Canvas: load(() => import("../../components/Cat"), "Cat"),
+    props: { collide: true, backgroundColor: "transparent", size: 0.75 },
+    behind: { name: "SunbeamDust", path: "/components/sunbeam-dust", Canvas: SunbeamDust, props: { preset: "golden-hour" } },
+  },
+  {
+    name: "SnowDrift", path: "/components/snow-drift", hint: "It piles up on the paper. Brush it off.",
+    Canvas: load(() => import("../../components/SnowDrift"), "SnowDrift"),
+    props: { collide: true, backgroundColor: "#000000", count: 520, flakeSize: 2.8, fallSpeed: 1.4, maxDepth: 34 }, screen: true,
+    behind: { name: "AuroraBorealis", path: "/components/aurora-borealis", Canvas: AuroraBorealis },
+  },
+  {
+    name: "Owl", path: "/components/owl", hint: "It watches your cursor.",
+    Canvas: load(() => import("../../components/Owl"), "Owl"),
+    props: { collide: true, backgroundColor: "transparent", size: 0.75 },
+    behind: { name: "MoonlitSea", path: "/components/moonlit-sea", Canvas: MoonlitSea, props: { horizon: 0.6, moonX: 0.74 } },
+  },
+  {
+    name: "OrigamiCranes", path: "/components/origami-cranes", hint: "Wait, and one lands on the paper.",
+    Canvas: load(() => import("../../components/OrigamiCranes"), "OrigamiCranes"),
+    props: { collide: true, count: 11, size: 2.8, backgroundColor: "#1f3b39", colors: ["#fdfaf3", "#d58468", "#dfae55", "#9db59c", "#e6bfae"] },
+  },
+];
+
 const PIECES: Piece[] = [
-  { name: "KoiPond", path: "/components/koi-pond", hint: "Tap the water to feed them.", Canvas: lazy(() => import("../../components/KoiPond").then((m) => ({ default: m.KoiPond }))) },
-  { name: "DragonCursor", path: "/components/dragon-cursor", hint: "It follows your cursor.", Canvas: lazy(() => import("../../components/DragonCursor").then((m) => ({ default: m.DragonCursor }))) },
-  { name: "Eye", path: "/components/eye", hint: "Click to make it blink.", Canvas: lazy(() => import("../../components/Eye").then((m) => ({ default: m.Eye }))) },
-  { name: "Jellyfish", path: "/components/jellyfish", hint: "Tap near one to make it flash.", Canvas: lazy(() => import("../../components/Jellyfish").then((m) => ({ default: m.Jellyfish }))) },
-  { name: "TidePool", path: "/components/tide-pool", hint: "Get close and the anemones shut.", Canvas: lazy(() => import("../../components/TidePool").then((m) => ({ default: m.TidePool }))) },
-  { name: "InkMountains", path: "/components/ink-mountains", hint: "Your cursor shifts the layers.", Canvas: lazy(() => import("../../components/InkMountains").then((m) => ({ default: m.InkMountains }))) },
-  { name: "CloudSea", path: "/components/cloud-sea", hint: "Your cursor parts the clouds.", Canvas: lazy(() => import("../../components/CloudSea").then((m) => ({ default: m.CloudSea }))) },
-  { name: "SpiderWeb", path: "/components/spider-web", hint: "Pluck it and the spider comes.", Canvas: lazy(() => import("../../components/SpiderWeb").then((m) => ({ default: m.SpiderWeb }))) },
-  { name: "Rain", path: "/components/rain", Canvas: lazy(() => import("../../components/Rain").then((m) => ({ default: m.Rain }))) },
+  ...RESIDENTS,
+  {
+    name: "ButterflySwarm", path: "/components/butterfly-swarm", hint: "Hover slowly to draw them in.",
+    Canvas: load(() => import("../../components/ButterflySwarm"), "ButterflySwarm"),
+    props: { backgroundColor: "transparent", butterflyCount: 14 },
+    behind: { name: "GrassField", path: "/components/grass-field", Canvas: GrassField },
+  },
+  { name: "KoiPond", path: "/components/koi-pond", hint: "Tap the water to feed them.", Canvas: load(() => import("../../components/KoiPond"), "KoiPond") },
+  { name: "DragonCursor", path: "/components/dragon-cursor", hint: "It follows your cursor.", Canvas: load(() => import("../../components/DragonCursor"), "DragonCursor") },
+  { name: "SpiderWeb", path: "/components/spider-web", hint: "Pluck it and the spider comes.", Canvas: load(() => import("../../components/SpiderWeb"), "SpiderWeb") },
 ];
 
 const CSS = `
@@ -51,6 +95,8 @@ const CSS = `
   box-shadow: inset 0 3px 7px rgba(0,0,0,.38), inset 0 -2px 5px rgba(0,0,0,.3);
 }
 .hero-canvas { position: absolute; inset: 0; animation: hero-fade 700ms ease-out both; }
+.hero-layer { position: absolute; inset: 0; }
+.hero-layer--screen { mix-blend-mode: screen; }
 
 /* clip-path would cut off a box-shadow, so the shadow is a filter on this wrapper */
 .hero-sheet-wrap {
@@ -61,17 +107,17 @@ const CSS = `
   animation: hero-lay 700ms var(--ease) both;
 }
 .hero-sheet {
-  padding: 32px 38px 18px;
+  padding: 34px 38px 34px;
   background: var(--grain), var(--bg);
   clip-path: var(--cut-a);
 }
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(36px, 4.2vw, 48px);
+  font-size: clamp(40px, 4.8vw, 58px);
   font-weight: 500;
   font-variation-settings: "opsz" 144;
   letter-spacing: -0.025em;
-  line-height: 1.04;
+  line-height: 1.02;
   color: var(--text-1);
   text-wrap: balance;
 }
@@ -131,20 +177,6 @@ const CSS = `
 }
 .hero-browse:hover { text-decoration-color: currentColor; }
 
-.hero-news {
-  display: block;
-  margin-top: 18px;
-  padding: 13px 0 11px;
-  border-top: 1px solid var(--border);
-  font-size: 15px;
-  line-height: 1.4;
-  color: var(--text-2);
-  text-underline-offset: 4px;
-  text-decoration-color: var(--border-mid);
-}
-.hero-news strong { font-weight: 600; color: var(--accent-deep); }
-.hero-news:hover { color: var(--text-1); text-decoration-color: currentColor; }
-
 /* the label for whatever is on stage */
 .hero-label {
   position: relative;
@@ -157,13 +189,14 @@ const CSS = `
   box-shadow: var(--lift-2);
   animation: hero-lay 700ms var(--ease) 120ms both;
 }
-.hero-label-text { padding: 11px 16px 12px; width: 250px; }
+.hero-label-text { padding: 11px 16px 12px; width: 300px; }
 .hero-label-name {
   font: 600 14px/1.5 var(--mono);
   color: var(--text-1);
   text-underline-offset: 4px;
   text-decoration-color: var(--border-mid);
 }
+.hero-label-plus { font: 500 14px/1.5 var(--mono); color: var(--text-3); }
 .hero-label-name:hover { text-decoration-color: currentColor; }
 .hero-label-hint { display: block; font-size: 13.5px; line-height: 1.4; color: var(--text-2); }
 .hero-next {
@@ -197,7 +230,7 @@ const CSS = `
   .hero-stage { margin: 0 -16px; }
   .hero-label { align-self: stretch; }
   .hero-label-text { flex: 1; width: auto; min-width: 0; }
-  .hero-sheet { padding: 26px 20px 14px; }
+  .hero-sheet { padding: 26px 20px 26px; }
   .hero-sub { font-size: 16px; }
   .hero-install { font-size: 13px; }
 }
@@ -207,9 +240,9 @@ const CSS = `
 `;
 
 export function HomeHero() {
-  const [i, setI] = useState(() => Math.floor(Math.random() * PIECES.length));
+  const [i, setI] = useState(() => Math.floor(Math.random() * RESIDENTS.length));
   const [copied, setCopied] = useState(false);
-  const { name, path, hint, Canvas } = PIECES[i];
+  const { name, path, hint, Canvas, props, behind, screen } = PIECES[i];
 
   async function copy() {
     try {
@@ -225,18 +258,20 @@ export function HomeHero() {
     <section className="hero" aria-labelledby="hero-title">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="hero-stage">
-        <Suspense fallback={null}>
+        <InView className="hero-layer">
           <div className="hero-canvas" key={name}>
-            <Canvas width="100%" height="100%" />
+            {behind && <div className="hero-layer"><behind.Canvas width="100%" height="100%" {...behind.props} /></div>}
+            <div className={`hero-layer${screen ? " hero-layer--screen" : ""}`}><Canvas width="100%" height="100%" {...props} /></div>
           </div>
-        </Suspense>
+        </InView>
       </div>
 
-      <div className="hero-sheet-wrap">
+      {/* "live": the entrance slides these surfaces, so effects must re-read their position */}
+      <div className="hero-sheet-wrap" data-otc-solid="live">
         <div className="hero-sheet">
-          <h1 className="hero-title" id="hero-title">Animated canvas components for React</h1>
+          <h1 className="hero-title" id="hero-title">Living canvas art for React</h1>
           <p className="hero-sub">
-            Koi ponds, rain, spiderwebs and dozens more. Import one, set its props, and it runs.
+            60+ artworks painted live in code. A cat naps on your card, snow settles on your headline.
           </p>
           <button type="button" className="hero-install" onClick={copy}>
             <span>{INSTALL_CMD}</span>
@@ -244,18 +279,16 @@ export function HomeHero() {
           </button>
           <div className="hero-links">
             <Link to="/overview" className="hero-start">Get started</Link>
-            <Link to="#components-heading" className="hero-browse">Browse all components</Link>
+            <Link to="#components-heading" className="hero-browse">See the collection</Link>
           </div>
-          <Link to="/overview#ai" className="hero-news">
-            <strong>New:</strong> your AI can now pick components by mood
-          </Link>
         </div>
       </div>
 
-      <div className="hero-label">
+      <div className="hero-label" data-otc-solid="live">
         <div className="hero-label-text" aria-live="polite">
-          <Link to={path} className="hero-label-name">{`<${name} />`}</Link>
-          <span className="hero-label-hint">{hint ?? "Colour, wind and speed are props."}</span>
+          <Link to={path} className="hero-label-name">{name}</Link>
+          {behind && <><span className="hero-label-plus"> + </span><Link to={behind.path} className="hero-label-name">{behind.name}</Link></>}
+          <span className="hero-label-hint">{hint}</span>
         </div>
         <button type="button" className="hero-next" aria-label="Show the next component" onClick={() => setI((i + 1) % PIECES.length)}>
           Next

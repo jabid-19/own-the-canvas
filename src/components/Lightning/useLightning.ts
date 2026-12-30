@@ -1,5 +1,6 @@
 import { useRef, useEffect, RefObject } from "react";
 import { hexToRgbString } from "../../utils/color";
+import { startLoop } from "../../runtime/loop";
 
 interface Pt { x: number; y: number }
 
@@ -259,9 +260,8 @@ export function useLightning(canvasRef: RefObject<HTMLCanvasElement | null>, opt
       ctx.stroke();
     }
 
-    let raf = 0, last = 0;
+    let last = 0;
     function frame(now: number) {
-      raf = requestAnimationFrame(frame);
       const dt = last ? Math.min(0.064, (now - last) / 1000) : 1 / 60;
       last = now;
       t += dt;
@@ -398,11 +398,11 @@ export function useLightning(canvasRef: RefObject<HTMLCanvasElement | null>, opt
         ctx.fillRect(0, 0, w, h);
       }
     }
-    raf = requestAnimationFrame(frame);
+    const stopLoop = startLoop(canvas, frame, 8); // still: the opening strike is at its brightest
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(raf);
+      stopLoop();
       canvas.removeEventListener("click", onClick);
     };
   }, [canvasRef]);

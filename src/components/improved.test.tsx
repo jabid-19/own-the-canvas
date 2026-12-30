@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render } from "@testing-library/react";
 import type { ComponentType } from "react";
 import { useFrameHarness } from "../docs/test-frame-harness";
@@ -11,7 +11,7 @@ import { deform } from "./WatercolorBloom/useWatercolorBloom";
 import { SolarFlare } from "./SolarFlare";
 import { NoiseGradient } from "./NoiseGradient";
 import { WatercolorBloom } from "./WatercolorBloom";
-import { koiWidth } from "./KoiPond/useKoiPond";
+import { koiWidth, makeKoi, stepKoi, followSpine, MAX_JOINT } from "./KoiPond/useKoiPond";
 import { curtainProfile } from "./AuroraBorealis/useAuroraBorealis";
 import { starTint } from "./Starfield/useStarfield";
 import { stepLife } from "./GameOfLife/useGameOfLife";
@@ -127,6 +127,50 @@ describe("KoiPond, AuroraBorealis, Starfield: shapes", () => {
     expect(koiWidth(0.3)).toBeGreaterThan(koiWidth(0.05));
     expect(koiWidth(0.3)).toBeGreaterThan(koiWidth(0.9));
     expect(koiWidth(1.2)).toBe(0);
+  });
+  const worstJoint = (sp: Float32Array) => {
+    let worst = 0;
+    for (let i = 2; i < sp.length / 2; i++) {
+      const at = (k: number) => Math.atan2(sp[k * 2 + 1] - sp[k * 2 - 1], sp[k * 2] - sp[k * 2 - 2]);
+      const d = at(i) - at(i - 1);
+      worst = Math.max(worst, Math.abs(Math.atan2(Math.sin(d), Math.cos(d))));
+    }
+    return worst;
+  };
+  it("koi never fold up, at any frame rate", () => {
+    for (const hz of [30, 60, 120]) {
+      const f = makeKoi(600, 400, 0);
+      for (let i = 0; i < hz * 10; i++) { // spin the head far faster than a koi can
+        f.a += 6 / hz;
+        followSpine(f.sp, f.x + Math.cos(f.a), f.y + Math.sin(f.a), f.a, f.len);
+        expect(worstJoint(f.sp)).toBeLessThan(MAX_JOINT + 0.01);
+      }
+      const nose = Math.hypot(f.sp[2] - f.sp[0], f.sp[3] - f.sp[1]);
+      expect(nose).toBeCloseTo(f.len / 11, 2);
+    }
+  });
+  it("koi stay in the pond and reach food in the open, at the bank and in the corner", () => {
+    let seed = 7; // Park-Miller, so a failure repeats
+    const rnd = vi.spyOn(Math, "random").mockImplementation(() => (seed = seed * 48271 % 2147483647) / 2147483647);
+    const w = 700, h = 360, sec = 1 / 60;
+    for (const [x, y] of [[350, 180], [350, 4], [4, 4]]) {
+      for (let trial = 0; trial < 8; trial++) {
+        const koi = [makeKoi(w, h, 0), makeKoi(w, h, 1), makeKoi(w, h, 2)];
+        let t = 0, eaten = false;
+        for (; t < 10; t += sec) for (const f of koi) stepKoi(f, koi, [], w, h, t, sec, 1);
+        for (const f of koi) {
+          expect(f.x > -f.len * 0.7 && f.x < w + f.len * 0.7).toBe(true);
+          expect(f.y > -f.len * 0.7 && f.y < h + f.len * 0.7).toBe(true);
+        }
+        const food = [{ x, y, age: 0 }];
+        for (; t < 35 && !eaten; t += sec) {
+          food[0].age += sec;
+          for (const f of koi) if (stepKoi(f, koi, food, w, h, t, sec, 1)) eaten = true;
+        }
+        expect(eaten).toBe(true);
+      }
+    }
+    rnd.mockRestore();
   });
   it("aurora curtains have a sharp hem and a long upward glow", () => {
     expect(curtainProfile(-0.1, 0.3)).toBeLessThan(0.2); // falls off fast below the hem

@@ -2,7 +2,7 @@
 
 ## Project Summary
 
-**own-the-canvas** is a React component library of 50+ canvas-based visual effects and animations, built entirely on the HTML Canvas 2D API with zero runtime dependencies. Every component is optimized for performance, highly customizable through props, and ships with full TypeScript support.
+**own-the-canvas** is a canvas art library for React: 60+ living, interactive artworks, built entirely on the HTML Canvas 2D API with zero runtime dependencies. Every component is optimized for performance, highly customizable through props, and ships with full TypeScript support.
 
 | Field | Value |
 |---|---|
@@ -10,7 +10,7 @@
 | **Author** | Jabid Hasan |
 | **License** | MIT |
 | **npm** | `own-the-canvas` |
-| **Docs** | https://own-the-canvas.vercel.app |
+| **Docs** | https://own-the-canvas.studiounish.com |
 | **Repository** | https://github.com/jabid-19/own-the-canvas |
 | **React peer dep** | `^18.0.0` |
 | **Runtime dependencies** | None |

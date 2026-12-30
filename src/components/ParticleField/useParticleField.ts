@@ -1,6 +1,7 @@
 import { useRef, useEffect, RefObject } from "react";
 import { hexToRgbString } from "../../utils/color";
 import { pointerInCanvas, glowSprite } from "../../runtime/fx";
+import { startLoop } from "../../runtime/loop";
 
 interface Particle {
   x: number;
@@ -56,7 +57,6 @@ export function useParticleField(
   const dragRef = useRef<{ particleIndex: number; offsetX: number; offsetY: number } | null>(null);
   const optionsRef = useRef(options);
   optionsRef.current = options;
-  const rafRef = useRef<number>(0);
 
   const particleRgbRef = useRef<string>("");
   const lineRgbRef = useRef<string>("");
@@ -322,15 +322,13 @@ export function useParticleField(
         ctx.fillStyle = `rgba(${mixRgb(rgb, "255,255,255", 0.35 * depth)},${alpha})`;
         ctx.fill();
       }
-
-      rafRef.current = requestAnimationFrame(draw);
     }
 
-    rafRef.current = requestAnimationFrame(draw);
+    const stopLoop = startLoop(canvas, draw);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(rafRef.current);
+      stopLoop();
       canvas.removeEventListener("mousedown", onMouseDown);
       window.removeEventListener("mousemove", onMouseMove);
       canvas.removeEventListener("mouseup", onMouseUp);

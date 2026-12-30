@@ -1,6 +1,7 @@
 import { useRef, useEffect, RefObject } from "react";
 import { sampleGradient } from "../../utils/color";
 import { pointerInCanvas } from "../../runtime/fx";
+import { startLoop } from "../../runtime/loop";
 
 export interface UseSlimeMoldOptions {
   agentCount: number;
@@ -41,8 +42,6 @@ export function useSlimeMold(
 ) {
   const optionsRef = useRef(options);
   optionsRef.current = options;
-
-  const rafRef = useRef<number>(0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -189,13 +188,11 @@ export function useSlimeMold(
       }
 
       if (!animated) {
-        rafRef.current = requestAnimationFrame(draw);
         return;
       }
 
       const { agents, trail, nextTrail, gridW, gridH, imageData, offscreen, offCtx } = stateRef;
       if (!imageData || !offscreen || !offCtx) {
-        rafRef.current = requestAnimationFrame(draw);
         return;
       }
 
@@ -324,15 +321,13 @@ export function useSlimeMold(
 
       offCtx.putImageData(imageData, 0, 0);
       ctx.drawImage(offscreen, 0, 0, w, h);
-
-      rafRef.current = requestAnimationFrame(draw);
     }
 
-    rafRef.current = requestAnimationFrame(draw);
+    const stopLoop = startLoop(canvas, draw);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(rafRef.current);
+      stopLoop();
       window.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseleave", onMouseLeave);
     };

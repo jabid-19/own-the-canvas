@@ -1,5 +1,6 @@
 import { useEffect, useRef, RefObject } from "react";
 import { hexToRgbString } from "../../utils/color";
+import { startLoop } from "../../runtime/loop";
 
 export interface UseRainOptions {
   dropCount: number;
@@ -103,9 +104,8 @@ export function useRain(canvasRef: RefObject<HTMLCanvasElement | null>, options:
     const rect = parent.getBoundingClientRect();
     if (rect.width > 0 && rect.height > 0) applySize(rect.width, rect.height);
 
-    let raf = 0, last = 0;
+    let last = 0;
     function frame(now: number) {
-      raf = requestAnimationFrame(frame);
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
       t += dt;
@@ -266,11 +266,11 @@ export function useRain(canvasRef: RefObject<HTMLCanvasElement | null>, options:
         ctx.fillRect(0, 0, w, h);
       }
     }
-    raf = requestAnimationFrame(frame);
+    const stopLoop = startLoop(canvas, frame);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(raf);
+      stopLoop();
     };
   }, [canvasRef]);
 }

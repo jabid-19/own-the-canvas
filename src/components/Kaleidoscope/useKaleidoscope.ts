@@ -1,4 +1,5 @@
 import { useRef, useEffect, RefObject } from "react";
+import { startLoop } from "../../runtime/loop";
 
 export interface UseKaleidoscopeOptions {
   segments: number;
@@ -127,10 +128,9 @@ export function useKaleidoscope(
     const rect = parent.getBoundingClientRect();
     if (rect.width > 0 && rect.height > 0) applySize(rect.width, rect.height);
 
-    let raf = 0, last = 0, t = 0, spinAngle = 0;
+    let last = 0, t = 0, spinAngle = 0;
 
     function frame(now: number) {
-      raf = requestAnimationFrame(frame);
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
       if (w === 0) return;
@@ -246,11 +246,11 @@ export function useKaleidoscope(
       ctx.fillRect(0, 0, w, h);
     }
 
-    raf = requestAnimationFrame(frame);
+    const stopLoop = startLoop(canvas, frame);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(raf);
+      stopLoop();
     };
   }, [canvasRef]);
 }

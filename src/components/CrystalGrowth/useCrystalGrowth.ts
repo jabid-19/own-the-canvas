@@ -1,5 +1,6 @@
 import { useRef, useEffect, RefObject } from "react";
 import { hexToRgbString } from "../../utils/color";
+import { startLoop } from "../../runtime/loop";
 
 export type CrystalGrowthColorMode = "solid" | "age" | "cycle";
 
@@ -224,9 +225,8 @@ export function useCrystalGrowth(
       target.globalAlpha = 1;
     }
 
-    let raf = 0, last = 0;
+    let last = 0;
     function frame(now: number) {
-      raf = requestAnimationFrame(frame);
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
       t += dt;
@@ -301,11 +301,11 @@ export function useCrystalGrowth(
       }
       ctx.globalCompositeOperation = "source-over";
     }
-    raf = requestAnimationFrame(frame);
+    const stopLoop = startLoop(canvas, frame);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(raf);
+      stopLoop();
       parent.removeEventListener("mousedown", onMouseDown);
       parent.removeEventListener("touchstart", onTouchStart);
     };

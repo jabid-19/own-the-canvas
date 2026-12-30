@@ -2,6 +2,7 @@ import { useRef, useEffect, RefObject } from "react";
 import { hexToRgbString } from "../../utils/color";
 import { pointerInCanvas } from "../../runtime/fx";
 import { noise1 } from "../../runtime/noise";
+import { startLoop } from "../../runtime/loop";
 
 export interface UseNeuralWebOptions {
   nodeCount: number;
@@ -177,9 +178,8 @@ export function useNeuralWeb(
       y: (1 - u) * (1 - u) * a.y + 2 * (1 - u) * u * c.y + u * u * b.y,
     });
 
-    let raf = 0, last = 0;
+    let last = 0;
     function frame(now: number) {
-      raf = requestAnimationFrame(frame);
       const dtRaw = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
       if (w === 0) return;
@@ -332,11 +332,11 @@ export function useNeuralWeb(
         }
       }
     }
-    raf = requestAnimationFrame(frame);
+    const stopLoop = startLoop(canvas, frame);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(raf);
+      stopLoop();
       window.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseleave", onMouseLeave);
       parent.removeEventListener("mousedown", onMouseDown);

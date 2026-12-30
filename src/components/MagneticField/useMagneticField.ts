@@ -1,5 +1,6 @@
 import { useRef, useEffect, RefObject } from "react";
 import { hexToRgba } from "../../utils/color";
+import { startLoop } from "../../runtime/loop";
 
 export interface UseMagneticFieldOptions {
   fieldLineCount: number;
@@ -41,7 +42,6 @@ export function useMagneticField(
 
     let cssW = 0;
     let cssH = 0;
-    let rafId = 0;
     let cacheKey = "";
     let needsRedraw = true; // poles moved: re-trace lines and repaint filings
     let lines: { pts: number[]; from: number }[] = [];
@@ -351,14 +351,13 @@ export function useMagneticField(
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
       if (cssW > 0) drawFieldLines(dt);
-      rafId = requestAnimationFrame(loop);
     }
 
-    rafId = requestAnimationFrame(loop);
+    const stopLoop = startLoop(canvas, loop);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(rafId);
+      stopLoop();
       parent.removeEventListener("mousedown", onMouseDown);
       parent.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseup", onMouseUp);

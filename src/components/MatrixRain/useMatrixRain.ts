@@ -1,4 +1,5 @@
 import { useRef, useEffect, RefObject } from "react";
+import { startLoop } from "../../runtime/loop";
 
 const KATAKANA =
   "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン" +
@@ -32,7 +33,6 @@ export function useMatrixRain(
   optionsRef.current = options;
 
   const dropsRef = useRef<number[]>([]);
-  const rafRef = useRef<number>(0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -116,15 +116,13 @@ export function useMatrixRain(
         elapsed = elapsed % speed;
         draw();
       }
-
-      rafRef.current = requestAnimationFrame(loop);
     }
 
-    rafRef.current = requestAnimationFrame(loop);
+    const stopLoop = startLoop(canvas, loop);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(rafRef.current);
+      stopLoop();
     };
   }, [canvasRef]);
 }

@@ -1,6 +1,7 @@
 import { useRef, useEffect, RefObject } from "react";
 import { hexToRgbString } from "../../utils/color";
 import { pointerInCanvas } from "../../runtime/fx";
+import { startLoop } from "../../runtime/loop";
 
 interface Star {
   r: number;       // radial distance from center (galaxy plane)
@@ -34,7 +35,6 @@ export function useGalaxySpiral(
   optionsRef.current = options;
 
   const starsRef = useRef<Star[]>([]);
-  const rafRef = useRef<number>(0);
   const timeRef = useRef(0);
   const lastStarConfigRef = useRef({ starCount: -1, armCount: -1, armTightness: -1 });
   const viewRef = useRef({ tiltX: options.tiltX, tiltY: 0, targetTX: options.tiltX, targetTY: 0 });
@@ -259,13 +259,12 @@ export function useGalaxySpiral(
       const dt = lastTime ? timestamp - lastTime : 16;
       lastTime = timestamp;
       draw(dt);
-      rafRef.current = requestAnimationFrame(loop);
     }
-    rafRef.current = requestAnimationFrame(loop);
+    const stopLoop = startLoop(canvas, loop);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(rafRef.current);
+      stopLoop();
       window.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseleave", onMouseLeave);
     };

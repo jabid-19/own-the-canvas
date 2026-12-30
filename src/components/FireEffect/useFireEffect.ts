@@ -1,6 +1,7 @@
 import { useRef, useEffect, RefObject } from "react";
 import { sampleGradient } from "../../utils/color";
 import { noise1, fbm1, fbm2 } from "../../runtime/noise";
+import { startLoop } from "../../runtime/loop";
 
 export type FirePalette = "inferno" | "toxic" | "ice" | "plasma" | "smoke";
 
@@ -107,12 +108,10 @@ export function useFireEffect(
     const rect = parent.getBoundingClientRect();
     if (rect.width > 0 && rect.height > 0) applySize(rect.width, rect.height);
 
-    let raf = 0;
     let last = 0;
     let t = 0;
 
     function frame(now: number) {
-      raf = requestAnimationFrame(frame);
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
       t += dt;
@@ -201,11 +200,11 @@ export function useFireEffect(
       ctx.globalCompositeOperation = "source-over";
     }
 
-    raf = requestAnimationFrame(frame);
+    const stopLoop = startLoop(canvas, frame);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(raf);
+      stopLoop();
     };
   }, [canvasRef]);
 }

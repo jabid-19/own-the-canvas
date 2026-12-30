@@ -62,7 +62,7 @@ function handle(msg) {
         capabilities: { tools: {} },
         serverInfo: { name: "own-the-canvas", version },
         instructions:
-          "Use for animated canvas backgrounds and effects in React. Call list_components, choose by mood, then get_component before writing code.",
+          "Canvas art library. Use for living artworks, animated canvas backgrounds and effects in React. Call list_components, choose by mood, then get_component before writing code.",
       });
     case "ping":
       return ok({});

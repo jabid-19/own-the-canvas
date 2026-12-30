@@ -1,5 +1,6 @@
 import { useRef, useEffect, RefObject } from "react";
 import { hexToRgbString } from "../../utils/color";
+import { startLoop } from "../../runtime/loop";
 
 export type PendulaWaveColorMode = "solid" | "cycle" | "gradient";
 
@@ -105,9 +106,8 @@ export function usePendulaWave(
       };
     }
 
-    let raf = 0, last = 0;
+    let last = 0;
     function frame(now: number) {
-      raf = requestAnimationFrame(frame);
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
       if (w === 0) return;
@@ -195,11 +195,11 @@ export function usePendulaWave(
         ctx.globalCompositeOperation = "source-over";
       }
     }
-    raf = requestAnimationFrame(frame);
+    const stopLoop = startLoop(canvas, frame, 1200); // still: enough line for the figure to read
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(raf);
+      stopLoop();
     };
   }, [canvasRef]);
 }

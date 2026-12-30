@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://own-the-canvas.vercel.app/sitemap.xml
+Sitemap: https://own-the-canvas.studiounish.com/sitemap.xml

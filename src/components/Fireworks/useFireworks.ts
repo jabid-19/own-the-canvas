@@ -1,5 +1,6 @@
 import { useRef, useEffect, RefObject } from "react";
 import { hexToRgbString } from "../../utils/color";
+import { startLoop } from "../../runtime/loop";
 
 const MAX_PARTICLES = 1600;
 
@@ -225,9 +226,8 @@ export function useFireworks(
       }
     }
 
-    let raf = 0, last = 0;
+    let last = 0;
     function frame(now: number) {
-      raf = requestAnimationFrame(frame);
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
       t += dt;
@@ -390,11 +390,11 @@ export function useFireworks(
         for (const b of skyline) for (const [wx, wy] of b.windows) ctx.fillRect(b.x + wx, h - b.h + wy, 2.2, 3);
       }
     }
-    raf = requestAnimationFrame(frame);
+    const stopLoop = startLoop(canvas, frame);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(raf);
+      stopLoop();
       parent.removeEventListener("click", onClick);
     };
   }, [canvasRef]);

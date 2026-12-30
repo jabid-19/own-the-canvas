@@ -1,4 +1,5 @@
 import { useRef, useEffect, RefObject } from "react";
+import { startLoop } from "../../runtime/loop";
 
 export type DLASeedMode = "center" | "ring" | "bottom";
 
@@ -50,8 +51,6 @@ export function useDiffusionAggregation(
 ) {
   const optionsRef = useRef(options);
   optionsRef.current = options;
-
-  const rafRef = useRef<number>(0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -257,7 +256,6 @@ export function useDiffusionAggregation(
 
     function loop() {
       if (!grid) {
-        rafRef.current = requestAnimationFrame(loop);
         return;
       }
       if (lookKey() !== prevLook) repaint(); // particleSize/seedMode remount via deps
@@ -312,15 +310,13 @@ export function useDiffusionAggregation(
           }
         }
       }
-
-      rafRef.current = requestAnimationFrame(loop);
     }
 
-    rafRef.current = requestAnimationFrame(loop);
+    const stopLoop = startLoop(canvas, loop);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(rafRef.current);
+      stopLoop();
       canvas.removeEventListener("click", onClick);
     };
   }, [canvasRef, options.particleSize, options.seedMode]);

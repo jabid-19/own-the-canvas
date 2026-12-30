@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- The library is now described as a canvas art library across the homepage, README, npm description and AI docs. No API changes.
+
+### Fixed
+
+- The 26 effects with their own frame loop (`AntColony`, `BubbleUniverse`, `ButterflySwarm`, `Confetti`, `CrystalGrowth`, `DiffusionAggregation`, `DragonCursor`, `Eye`, `FireEffect`, `Fireworks`, `FlowField`, `GalaxySpiral`, `Kaleidoscope`, `Lightning`, `MagneticField`, `MatrixRain`, `Metaballs`, `NeuralWeb`, `ParticleField`, `PendulaWave`, `Rain`, `SandSimulation`, `SlimeMold`, `SpiderWeb`, `Spirograph`, `VoronoiCells`) now pause while offscreen, resume where they left off, and show one still frame under `prefers-reduced-motion`.
+- `Confetti`: under `prefers-reduced-motion` no burst is drawn and `onComplete` fires right away. While offscreen, a burst and its `onComplete` wait until the canvas is back in view.
+- `Cat` and `Owl`: `backgroundColor="transparent"` now clears the canvas each frame, so moving parts no longer leave smears.
+- `KoiPond`: koi no longer curl into rings or fold over when turning, slide along the edges, or circle a pellet without reaching it. Food dropped anywhere, including corners of wide ponds, gets eaten.
+
+### Improved
+
+- `KoiPond`: smooth rounded bodies and heads, a head-to-tail swimming wave that is the same at every frame rate, paired pectoral and pelvic fins, kick-and-glide pacing, koi that veer around each other, lily pads that no longer stack, and softer stones and caustics.
+
 ## [2.0.4] - 2026-11-24
 
 ### Added

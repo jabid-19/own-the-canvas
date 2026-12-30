@@ -1,5 +1,6 @@
 import { useRef, useEffect, RefObject } from "react";
 import { sampleGradient } from "../../utils/color";
+import { startLoop } from "../../runtime/loop";
 
 export interface UseMetaballsOptions {
   blobCount: number;
@@ -45,7 +46,6 @@ export function useMetaballs(
     let cssH = 0;
     let t = 0;
     let fieldBuf = new Float32Array(0);
-    let rafId = 0;
     let blobs: Blob[] = [];
     let dragIdx = -1;
     let dragOffX = 0;
@@ -208,7 +208,6 @@ export function useMetaballs(
       ctx.fillRect(0, 0, cssW, cssH);
 
       if (!animated || !imgData || gridW === 0) {
-        rafId = requestAnimationFrame(loop);
         return;
       }
 
@@ -301,15 +300,13 @@ export function useMetaballs(
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(offscreen, 0, 0, cssW, cssH);
-
-      rafId = requestAnimationFrame(loop);
     }
 
-    rafId = requestAnimationFrame(loop);
+    const stopLoop = startLoop(canvas, loop);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(rafId);
+      stopLoop();
       parent.removeEventListener("mousedown", onMouseDown);
       parent.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseup", onMouseUp);

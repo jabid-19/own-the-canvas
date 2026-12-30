@@ -1,6 +1,7 @@
 import { useRef, useEffect, RefObject } from "react";
 import { hexToRgbString } from "../../utils/color";
 import { pointerInCanvas } from "../../runtime/fx";
+import { startLoop } from "../../runtime/loop";
 
 interface Bubble {
   x: number; y: number;
@@ -35,7 +36,6 @@ export function useBubbleUniverse(
   optionsRef.current = options;
 
   const bubblesRef = useRef<Bubble[]>([]);
-  const rafRef = useRef<number>(0);
   const timeRef = useRef(0);
   const mouseRef = useRef<{ x: number; y: number } | null>(null);
 
@@ -373,13 +373,12 @@ export function useBubbleUniverse(
       const dt = lastTime ? timestamp - lastTime : 16;
       lastTime = timestamp;
       draw(dt);
-      rafRef.current = requestAnimationFrame(loop);
     }
-    rafRef.current = requestAnimationFrame(loop);
+    const stopLoop = startLoop(canvas, loop);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(rafRef.current);
+      stopLoop();
       window.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseleave", onMouseLeave);
       canvas.removeEventListener("click", onClick);

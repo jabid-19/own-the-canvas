@@ -1,11 +1,14 @@
-import { lazy } from "react";
+import { lazy, Suspense } from "react";
 import pkg from "../../../package.json";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ComponentCard } from "../components/ComponentCard";
-import { CodeBlock } from "../components/CodeBlock";
 import { HomeHero } from "../components/HomeHero";
-import { HomeFeatures } from "../components/HomeFeatures";
+import { HomeMoods } from "../components/HomeMoods";
+import { HomeSeries } from "../components/HomeSeries";
+import { HomeOutro } from "../components/HomeOutro";
+
+const HomeInUse = lazy(() => import("../components/HomeInUse"));
 
 // Canvas components load on demand, so the landing page's own bundle stays small.
 const DragonCursor = lazy(() => import("../../components/DragonCursor").then((m) => ({ default: m.DragonCursor })));
@@ -81,7 +84,7 @@ const CSS = `
 .home {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 0 36px 80px;
+  padding: 0 36px;
 }
 
 /* Topbar: a cream strip */
@@ -121,34 +124,17 @@ const CSS = `
 .home-topbar-link:hover { background: var(--bg-subtle); }
 .home-topbar-link:active { background: var(--border); }
 
-/* Stats: one slip of paper, scored into four */
-.home-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin: 0 0 104px;
-  background: var(--grain), var(--bg);
-  border-radius: 3px;
-  box-shadow: var(--lift-2);
-}
-.home-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 24px 12px 22px;
-}
-/* a score line: a dark crease with a lit edge next to it */
-.home-stat + .home-stat { box-shadow: inset 1px 0 0 var(--border), inset 2px 0 0 #fff; }
-
-.home-stat-n {
-  font-family: var(--font-display);
-  font-size: 34px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  color: var(--text-1);
-}
-.home-stat-l { font-size: 14px; color: var(--text-2); }
+/* Components inside real interfaces */
+.inuse { margin: 0 0 120px; }
+.inuse-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 28px; min-height: 860px; }
+.inuse-tile { grid-column: span 7; }
+.inuse-tile:nth-child(4n+2), .inuse-tile:nth-child(4n+3) { grid-column: span 5; }
+.inuse-frame { overflow: hidden; border-radius: 3px; box-shadow: var(--lift-3); }
+.inuse-effect { position: absolute; inset: 0; }
+.inuse-tile figcaption { margin-top: 14px; font-size: 15.5px; color: var(--text-2); }
+.inuse-tile figcaption a { font: 600 15px/1.5 var(--mono); color: var(--text-1); text-underline-offset: 4px; text-decoration-color: var(--border-mid); }
+.inuse-tile figcaption a:hover { text-decoration-color: currentColor; }
+.inuse code { font-size: .88em; padding: 1px 6px; background: var(--bg); border-radius: var(--r-sm); }
 
 /* Grid */
 .home-grid-title {
@@ -174,43 +160,15 @@ const CSS = `
   gap: 36px 28px;
 }
 
-/* Quick install lives on its own sheet */
-.home-sheet-wrap {
-  margin-top: 90px;
-  filter: var(--drop-3);
+@media (max-width: 1080px) {
+  .inuse-grid { grid-template-columns: minmax(0, 1fr); min-height: 1700px; }
+  .inuse-tile, .inuse-tile:nth-child(n) { grid-column: auto; }
 }
-.home-sheet {
-  background: var(--grain), var(--bg);
-  clip-path: var(--cut-sheet);
-  padding: 44px 44px 48px;
-}
-.home-sheet .home-grid-sub { margin-bottom: 22px; }
-
-/* Footer */
-.home-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 80px;
-  padding-top: 26px;
-  border-top: 1px solid var(--border-mid);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-2);
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
 @media (max-width: 768px) {
-  .home { padding: 0 16px 60px; }
+  .home { padding: 0 16px; }
   .home-topbar { padding: 8px 14px; position: static; }
   .home-grid { grid-template-columns: 1fr; }
-  .home-stats { grid-template-columns: 1fr 1fr; margin-bottom: 72px; }
-  .home-stat { padding: 18px 8px; }
-  .home-stat:nth-child(3) { box-shadow: inset 0 1px 0 var(--border); }
-  .home-stat:nth-child(4) { box-shadow: inset 0 1px 0 var(--border), inset 1px 0 0 var(--border); }
-  .home-sheet { padding: 30px 20px 34px; }
-  .home-footer { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .inuse { margin-bottom: 80px; }
 }
 
 `;
@@ -315,6 +273,14 @@ const COMPONENTS = [
     desc: "A curled-up sleeping cat that peeks at your cursor, purrs when petted and naps on your headline",
     preview: <Cat width="100%" height="100%" />,
   },
+  // Before Jellyfish: ties in the mood search keep this order, so "calm ocean" opens on TidePool.
+  {
+    name: "TidePool",
+    path: "/components/tide-pool",
+    accent: "#2a8a8f",
+    desc: "A rock pool from above: caustics, anemones that snap shut and fish that dart from your hand",
+    preview: <TidePool fishCount={5} width="100%" height="100%" />,
+  },
   {
     name: "Jellyfish",
     path: "/components/jellyfish",
@@ -342,13 +308,6 @@ const COMPONENTS = [
     accent: "#ffd9a0",
     desc: "Sunlight dappled through swaying leaves; your cursor is the breeze",
     preview: <Komorebi width="100%" height="100%" />,
-  },
-  {
-    name: "TidePool",
-    path: "/components/tide-pool",
-    accent: "#2a8a8f",
-    desc: "A rock pool from above: caustics, anemones that snap shut and fish that dart from your hand",
-    preview: <TidePool fishCount={5} width="100%" height="100%" />,
   },
   {
     name: "SunbeamDust",
@@ -438,7 +397,7 @@ const COMPONENTS = [
     name: "ButterflySwarm",
     path: "/components/butterfly-swarm",
     accent: "#f97316",
-    desc: "Flapping butterflies that drift and flock — hover to attract, move fast to scatter",
+    desc: "Flapping butterflies that drift and flock; hover to attract, move fast to scatter",
     preview: <ButterflySwarm butterflyCount={8} width="100%" height="100%" />,
   },
   {
@@ -720,16 +679,14 @@ const COMPONENTS = [
   },
 ];
 
-const INSTALL_CMD = "npm install own-the-canvas";
-
 export function Home() {
   return (
     <>
       <Helmet>
-        <title>Own The Canvas — React Canvas Component Library</title>
+        <title>Own The Canvas: Living Canvas Art for React</title>
         <meta
           name="description"
-          content="50+ beautiful, responsive canvas-based React components. MatrixRain, FluidSimulation, Boids, Fireworks, and more. Zero dependencies, TypeScript, MIT license."
+          content="A canvas art library for React. 60+ living artworks painted in code: koi ponds, ink mountains, auroras, creatures that react to your page. Zero dependencies, TypeScript, MIT."
         />
       </Helmet>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
@@ -777,31 +734,25 @@ export function Home() {
       <HomeHero />
 
       <div className="home">
-        {/* Stats */}
-        <div className="home-stats" role="list" aria-label="Library stats">
-          {[
-            { n: "50+", l: "Components" },
-            { n: "0", l: "Dependencies" },
-            { n: "TS", l: "TypeScript" },
-            { n: "MIT", l: "License" },
-          ].map((s) => (
-            <div key={s.l} className="home-stat" role="listitem">
-              <span className="home-stat-n">{s.n}</span>
-              <span className="home-stat-l">{s.l}</span>
-            </div>
-          ))}
-        </div>
+        <HomeMoods items={COMPONENTS} />
 
-        <HomeFeatures />
+        <HomeSeries />
+
+        <section className="inuse" aria-labelledby="inuse-heading">
+          <h2 className="home-grid-title" id="inuse-heading">Art that knows your page</h2>
+          <p className="home-grid-sub">
+            Add <code>data-otc-solid</code> to an element and a piece can land on it, perch on it or climb it.
+          </p>
+          <div className="inuse-grid"><Suspense fallback={null}><HomeInUse /></Suspense></div>
+        </section>
 
         {/* Grid */}
         <section aria-labelledby="components-heading">
           <h2 className="home-grid-title" id="components-heading">
-            Components
+            The collection
           </h2>
           <p className="home-grid-sub">
-            Click any component to see the full documentation and live props
-            playground.
+            Hover to bring a piece to life. Open it for docs, code and live controls.
           </p>
           <div className="home-grid">
             {COMPONENTS.map((c) => (
@@ -816,36 +767,9 @@ export function Home() {
             ))}
           </div>
         </section>
-
-        {/* Quick install section */}
-        <div className="home-sheet-wrap">
-        <section className="home-sheet" aria-labelledby="install-heading">
-          <h2 className="home-grid-title" id="install-heading">
-            Quick install
-          </h2>
-          <p className="home-grid-sub" style={{ marginBottom: 20 }}>
-            Install from npm and start using immediately.
-          </p>
-          <CodeBlock code={INSTALL_CMD} language="bash" />
-          <div style={{ marginTop: 16 }}>
-            <CodeBlock
-              code={`import { MatrixRain } from 'own-the-canvas';
-
-export default function App() {
-  return <MatrixRain width="100%" height="100%" />;
-}`}
-              language="tsx"
-            />
-          </div>
-        </section>
-        </div>
-
-        {/* Footer */}
-        <footer className="home-footer">
-          <span>own-the-canvas · MIT License</span>
-          <span>v{pkg.version}</span>
-        </footer>
       </div>
+
+      <HomeOutro />
     </>
   );
 }

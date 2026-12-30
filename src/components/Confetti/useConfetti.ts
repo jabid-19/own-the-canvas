@@ -1,4 +1,6 @@
 import { useRef, useEffect, RefObject } from "react";
+import { prefersReducedMotion } from "../../runtime/fx";
+import { startLoop } from "../../runtime/loop";
 
 export type ConfettiShape = "square" | "circle" | "triangle" | "strip";
 
@@ -47,7 +49,6 @@ export function useConfetti(
   const optionsRef = useRef(options);
   optionsRef.current = options;
   const piecesRef = useRef<Piece[]>([]);
-  const rafRef = useRef<number>(0);
   const prevTriggerRef = useRef<boolean>(false);
   const completedRef = useRef<boolean>(false);
   const lastTimeRef = useRef<number>(0);
@@ -196,15 +197,19 @@ export function useConfetti(
         completedRef.current = true;
         onComplete?.();
       }
-
-      rafRef.current = requestAnimationFrame(draw);
     }
 
-    rafRef.current = requestAnimationFrame(draw);
+    const stopLoop = startLoop(canvas, draw, 0);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(rafRef.current);
+      stopLoop();
     };
   }, [canvasRef]);
+
+  // Reduced motion: no burst, and nothing runs the loop above, so report completion here.
+  const { trigger, continuous } = options;
+  useEffect(() => {
+    if (trigger && !continuous && prefersReducedMotion()) optionsRef.current.onComplete?.();
+  }, [trigger, continuous]);
 }

@@ -1,4 +1,5 @@
 import { useRef, useEffect, RefObject } from "react";
+import { startLoop } from "../../runtime/loop";
 
 export type SandMaterial = "sand" | "water" | "fire" | "wall" | "erase";
 
@@ -38,7 +39,6 @@ export function useSandSimulation(
   const optionsRef = useRef(options);
   optionsRef.current = options;
 
-  const rafRef = useRef<number>(0);
   const gridRef = useRef<Uint8Array | null>(null);
   const heatRef = useRef<Float32Array | null>(null);
   const toneRef = useRef<Uint8Array | null>(null); // per-grain colour: band (high bits) + speckle (low bits), fixed at creation
@@ -373,14 +373,13 @@ export function useSandSimulation(
       gravityAcc = Math.min(8, gravityAcc + Math.max(0, optionsRef.current.gravity));
       while (gravityAcc >= 1) { simulate(); gravityAcc -= 1; }
       render();
-      rafRef.current = requestAnimationFrame(loop);
     }
 
-    rafRef.current = requestAnimationFrame(loop);
+    const stopLoop = startLoop(canvas, loop);
 
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(rafRef.current);
+      stopLoop();
       canvas.removeEventListener("mousedown", onMouseDown);
       canvas.removeEventListener("mousemove", onMouseMove);
       canvas.removeEventListener("mouseup", onMouseUp);

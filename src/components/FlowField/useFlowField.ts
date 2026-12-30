@@ -1,5 +1,6 @@
 import { useRef, useEffect, RefObject } from "react";
 import { pointerInCanvas } from "../../runtime/fx";
+import { startLoop } from "../../runtime/loop";
 
 // Permutation table for Perlin noise
 const PERM = new Uint8Array(512);
@@ -70,7 +71,6 @@ export function useFlowField(
   const optionsRef = useRef(options);
   optionsRef.current = options;
   const particlesRef = useRef<Particle[]>([]);
-  const rafRef = useRef<number>(0);
   const timeRef = useRef<number>(0);
   const reinitRef = useRef<(() => void) | null>(null);
   const mouseRef = useRef<{ x: number; y: number } | null>(null);
@@ -138,7 +138,6 @@ export function useFlowField(
 
     function draw() {
       if (!optionsRef.current.animated) { // frozen: keep the last painted frame
-        rafRef.current = requestAnimationFrame(draw);
         return;
       }
       const { speed, noiseScale, fadeStrength, lineWidth, backgroundColor, timeSpeed, curl, attractRadius, attractStrength } = optionsRef.current;
@@ -213,14 +212,12 @@ export function useFlowField(
           particlesRef.current[i] = makeParticle();
         }
       }
-
-      rafRef.current = requestAnimationFrame(draw);
     }
 
-    rafRef.current = requestAnimationFrame(draw);
+    const stopLoop = startLoop(canvas, draw);
     return () => {
       ro.disconnect();
-      cancelAnimationFrame(rafRef.current);
+      stopLoop();
       window.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseleave", onMouseLeave);
     };
