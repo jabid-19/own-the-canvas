@@ -105,5 +105,6 @@ export function useNoiseGradient(options: UseNoiseGradientOptions) {
     ctx.globalCompositeOperation = prev;
   }
 
-  return useCanvasSetup({ onFrame: draw });
+  // blendMode composites each frame onto the last one
+  return useCanvasSetup({ onFrame: draw, keepFrame: true });
 }

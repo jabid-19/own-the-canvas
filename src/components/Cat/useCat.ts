@@ -136,7 +136,6 @@ export function useCat(options: UseCatOptions) {
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
     const scene = !frame.overlay && o.backgroundColor !== "transparent";
-    if (!scene) ctx.clearRect(0, 0, w, h);
     if (scene) {
       const room = ctx.createLinearGradient(0, 0, 0, h);
       room.addColorStop(0, `rgb(${mix(solid, "0,0,0", 0.25)})`);

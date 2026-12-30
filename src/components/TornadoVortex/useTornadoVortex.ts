@@ -105,7 +105,7 @@ export function useTornadoVortex(options: UseTornadoVortexOptions) {
     const yAt = (u: number) => groundY - u * H;
 
     // Wall cloud is dark storm vapour: the funnel color sunk most of the way into the sky
-    const cloudRgb = sampleGradient([o.backgroundColor, o.funnelColor], 0.38);
+    const cloudRgb = sampleGradient([o.backgroundColor === "transparent" ? "#000000" : o.backgroundColor, o.funnelColor], 0.38);
     const cloudHex = "#" + cloudRgb.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
     if (spriteNeeded(s.sprite, cloudHex)) s.sprite = { color: cloudHex, img: glowSprite(cloudHex, 64) };
     if (spriteNeeded(s.dustSprite, o.debrisColor)) s.dustSprite = { color: o.debrisColor, img: glowSprite(o.debrisColor, 64) };

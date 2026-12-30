@@ -46,6 +46,49 @@
 **Effort:** S
 **Priority:** P3
 
+## QA (transparent backgrounds, 2026-12-30)
+
+### `backgroundColor="transparent"` still hides the page in some effects
+
+**What:** On the shared runtime, AuroraBorealis, GameOfLife, ReactionDiffusion, Starfield and WaveInterference take the prop but paint fully opaque. Effects with their own loop don't get the runtime clear at all: at 300×200, DragonCursor and FlowField end up fully covered, and GalaxySpiral and MatrixRain were still gaining coverage after 2000 frames (no control run, so check those two first); BubbleUniverse, CrystalGrowth, NeuralWeb, PendulaWave, SlimeMold and SpiderWeb paint mostly opaque white; AntColony, Kaleidoscope, MagneticField, Metaballs, SandSimulation and VoronoiCells stay opaque.
+
+**Why:** Silent; the page behind is hidden. Either support transparent or document which effects are opaque only.
+
+**Effort:** M
+**Priority:** P2
+
+### WatercolorBloom leaves a faint veil when transparent
+
+**What:** The paper grain is drawn at 6% over the whole canvas, so untouched areas have alpha 15 of 255 instead of 0.
+
+**Effort:** S
+**Priority:** P3
+
+### NoiseGradient `blendMode` runs away to black or white
+
+**What:** Each frame blends onto the last one (`keepFrame`), so `multiply` drops from mean brightness 107 to 9 in about a second and `screen` climbs to 251. `overlay` settles.
+
+**Why:** Existed before the runtime clear. If the intent is blending with the page, CSS `mix-blend-mode` on the canvas does that.
+
+**Effort:** S
+**Priority:** P2
+
+### TidePool see-through rim on a single static frame
+
+**What:** `keepFrame` hides the floor's edge wobble with earlier frames, but with reduced motion there is only one frame, so edge pixels drop to alpha 86 of 255. Repro: reduced motion on, TidePool over a bright background.
+
+**Why:** Thin visible rim. Filling with the rock color before the floor fixes it and may make `keepFrame` unnecessary here.
+
+**Effort:** S
+**Priority:** P3
+
+### Playground page has no title of its own
+
+**What:** `/playground` shows the home page title; every other page sets one.
+
+**Effort:** S
+**Priority:** P3
+
 ## Completed
 
 ### Solids inside nested scroll containers

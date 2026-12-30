@@ -80,7 +80,7 @@ export function useWindowRain(options: UseWindowRainOptions) {
     if (!g) return c;
     g.setTransform?.(dpr, 0, 0, dpr, 0, 0);
     g.fillStyle = o.backgroundColor;
-    g.fillRect(0, 0, w, h);
+    g.fillRect(0, 0, w + 1, h + 1); // past the rounded-up last pixel
     // City at night through wet glass: soft out-of-focus lights
     if (typeof g.createRadialGradient === "function") {
       for (let i = 0; i < o.lights; i++) {

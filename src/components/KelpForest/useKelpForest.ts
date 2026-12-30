@@ -199,7 +199,7 @@ export function useKelpForest(options: UseKelpForestOptions) {
     };
 
     // Kelp
-    const bg = sampleGradient([o.backgroundColor], 0);
+    const bg = sampleGradient([o.backgroundColor === "transparent" ? "#000000" : o.backgroundColor], 0);
     for (const kp of kelpRef.current) {
       const c = kp.chain;
       const n = c.x.length;

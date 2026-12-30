@@ -292,7 +292,8 @@ export function useTidePool(options: UseTidePoolOptions) {
     ctx.globalAlpha = 1;
   }
 
-  const setup = useCanvasSetup({ onFrame: draw });
+  // the floor wobbles a pixel or two off the edges; the last frame fills the gap
+  const setup = useCanvasSetup({ onFrame: draw, keepFrame: true });
   canvasEl.current = setup.canvas;
   return setup;
 }

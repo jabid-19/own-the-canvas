@@ -149,7 +149,6 @@ export function useOwl(options: UseOwlOptions) {
     ctx.globalCompositeOperation = "source-over";
     ctx.globalAlpha = 1;
     const scene = !frame.overlay && o.backgroundColor !== "transparent";
-    if (!scene) ctx.clearRect(0, 0, w, h);
     if (scene) {
       const sky = ctx.createLinearGradient(0, 0, 0, h);
       sky.addColorStop(0, `rgb(${mix(solid, "0,0,0", 0.2)})`);

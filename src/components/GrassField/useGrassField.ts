@@ -153,10 +153,11 @@ export function useGrassField(options: UseGrassFieldOptions) {
       // One fill per shade bucket per row (vertical gradient base → tip)
       const topY = baseY - h * o.height;
       const haze = 0.45 + 0.55 * depth; // back rows fade toward the background
+      const hazeColor = o.backgroundColor === "transparent" ? "#000000" : o.backgroundColor;
       for (let s = 0; s < SHADES; s++) {
         const lift = (s / (SHADES - 1)) * 0.35;
-        const base = sampleGradient([o.backgroundColor, o.baseColor], haze);
-        const tip = sampleGradient([o.backgroundColor, o.tipColor], haze * (0.65 + lift));
+        const base = sampleGradient([hazeColor, o.baseColor], haze);
+        const tip = sampleGradient([hazeColor, o.tipColor], haze * (0.65 + lift));
         const g = ctx.createLinearGradient(0, baseY, 0, topY);
         g.addColorStop(0, `rgb(${base[0] | 0},${base[1] | 0},${base[2] | 0})`);
         g.addColorStop(1, `rgb(${tip[0] | 0},${tip[1] | 0},${tip[2] | 0})`);
@@ -164,7 +165,7 @@ export function useGrassField(options: UseGrassFieldOptions) {
         ctx.fill(paths[s]);
       }
       if (o.flowers > 0) {
-        const fc = sampleGradient([o.backgroundColor, o.flowerColor], haze);
+        const fc = sampleGradient([hazeColor, o.flowerColor], haze);
         ctx.fillStyle = `rgb(${fc[0] | 0},${fc[1] | 0},${fc[2] | 0})`;
         ctx.fill(flowerPath);
       }

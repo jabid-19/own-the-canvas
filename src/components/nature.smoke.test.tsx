@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render } from "@testing-library/react";
 import { useFrameHarness } from "../docs/test-frame-harness";
 import type { ComponentType } from "react";
@@ -99,6 +99,43 @@ describe("nature effects: frame smoke test", () => {
     unmount();
     expect(h.pendingFrames()).toBe(0);
   }, 30000); // per-pixel effects (CloudSea) are slow under jsdom; real browsers hold 120fps
+
+  // Fireflies stands in for the effects that just fill with backgroundColor.
+  it.each<[string, ComponentType<Record<string, unknown>>]>([
+    ["Jellyfish", Jellyfish as never],
+    ["Hummingbird", Hummingbird as never],
+    ["Komorebi", Komorebi as never],
+    ["Octopus", Octopus as never],
+    ["Snail", Snail as never],
+    ["Sunflowers", Sunflowers as never],
+    ["Candle", Candle as never],
+    ["Cat", Cat as never],
+    ["Owl", Owl as never],
+    ["Fireflies", Fireflies as never],
+  ])("%s clears old frames when the background is transparent", (_name, Effect) => {
+    render(<Effect backgroundColor="transparent" />);
+    flush(5);
+    expect(h.stats.fullClears).toBe(5);
+  });
+
+  it("WindowRain fills its cached backdrop to the last pixel at fractional sizes", () => {
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({ left: 0, top: 0, width: 300.6, height: 200.6 } as DOMRect);
+    Object.defineProperty(window, "devicePixelRatio", { value: 1, configurable: true });
+    const makeContext = vi.mocked(HTMLCanvasElement.prototype.getContext).getMockImplementation()!;
+    const fills: { canvas: HTMLCanvasElement; right: number; bottom: number }[] = [];
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(function (this: HTMLCanvasElement) {
+      const ctx = makeContext.call(this, "2d") as unknown as CanvasRenderingContext2D;
+      let sx = 1, sy = 1;
+      ctx.setTransform = ((a: number, _b: number, _c: number, d: number) => { sx = a; sy = d; }) as never;
+      ctx.fillRect = (x, y, w, h) => { fills.push({ canvas: this, right: (x + w) * sx, bottom: (y + h) * sy }); };
+      return ctx as never;
+    });
+    const { container } = render(<WindowRain lights={0} />);
+    flush(1);
+    const backdrop = fills.find((f) => f.canvas !== container.querySelector("canvas"))!;
+    expect(backdrop.right).toBeGreaterThanOrEqual(backdrop.canvas.width);
+    expect(backdrop.bottom).toBeGreaterThanOrEqual(backdrop.canvas.height);
+  });
 
   it("overlay mode portals to body and clears instead of painting a background", () => {
     const { unmount } = render(<Fireflies overlay />);

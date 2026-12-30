@@ -268,7 +268,7 @@ export function useSnowDrift(options: UseSnowDriftOptions) {
     ctx.globalAlpha = 1;
 
     // Piles: snow color fading to a cool shadow at the base
-    const shade = sampleGradient([o.color, o.backgroundColor], 0.28);
+    const shade = sampleGradient([o.color, o.backgroundColor === "transparent" ? "#000000" : o.backgroundColor], 0.28);
     const shadeStr = `rgb(${shade[0] | 0},${shade[1] | 0},${shade[2] | 0})`;
     for (const [id, pl] of piles) {
       const s = id === -1 ? null : byId.get(id);

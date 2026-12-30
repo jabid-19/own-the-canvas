@@ -39,6 +39,7 @@ function setReducedMotion(v: boolean) {
 
 const ctx = HTMLCanvasElement.prototype.getContext("2d") as unknown as {
   clearRect: ReturnType<typeof vi.fn>;
+  setTransform: ReturnType<typeof vi.fn>;
 };
 
 beforeEach(() => {
@@ -172,6 +173,32 @@ describe("useCanvasSetup", () => {
     flush(1);
     expect(ctx.clearRect).toHaveBeenCalledWith(0, 0, 800, 600);
     expect(onFrame.mock.calls[0][4].overlay).toBe(true);
+  });
+
+  it("scales drawing to the rounded buffer, so a full fill leaves no see-through edge", () => {
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({ width: 300.6, height: 150.6 } as DOMRect);
+    ctx.setTransform.mockClear();
+    const { canvas } = setup();
+    const [sx, , , sy] = ctx.setTransform.mock.calls[0];
+    expect([canvas.width, canvas.height]).toEqual([301, 151]);
+    expect(300.6 * sx).toBeCloseTo(301);
+    expect(150.6 * sy).toBeCloseTo(151);
+  });
+
+  it("clears before every frame, so a transparent background doesn't smear", () => {
+    const { onFrame } = setup();
+    flush(3);
+    expect(ctx.clearRect.mock.calls).toEqual(Array(3).fill([0, 0, 300, 150]));
+    ctx.clearRect.mock.invocationCallOrder.forEach((order, i) => {
+      expect(order).toBeLessThan(onFrame.mock.invocationCallOrder[i]);
+    });
+  });
+
+  it("keepFrame leaves the previous frame in place", () => {
+    const { onFrame } = setup({ keepFrame: true });
+    flush(3);
+    expect(onFrame).toHaveBeenCalledTimes(3);
+    expect(ctx.clearRect).not.toHaveBeenCalled();
   });
 
   it("collide passes DOM solids to onFrame", () => {

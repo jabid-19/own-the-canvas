@@ -191,7 +191,7 @@ export function useMoths(options: UseMothsOptions) {
     }
 
     // Lit near the light, silhouettes far from it
-    const bg = sampleGradient([o.backgroundColor], 0);
+    const bg = sampleGradient([o.backgroundColor === "transparent" ? "#000000" : o.backgroundColor], 0);
     for (const m of moths) {
       const d = Math.hypot(m.x - L.x, m.y - L.y);
       const lit = Math.max(0, 1 - d / (o.glowRadius * 3));

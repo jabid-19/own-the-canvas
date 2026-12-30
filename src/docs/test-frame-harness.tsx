@@ -3,7 +3,7 @@ import { act } from "@testing-library/react";
 
 /**
  * Runs real animation frames in jsdom: queued rAF you flush by hand, a
- * permissive fake 2D context that records draw calls and arc centers, Path2D,
+ * permissive fake 2D context that records draw calls, full-canvas clears and arc centers, Path2D,
  * and a fixed 800×500 layout (elements marked data-otc-solid get a centered
  * 300×80 card). Call once at describe level.
  */
@@ -11,7 +11,7 @@ export function useFrameHarness() {
   let rafQueue = new Map<number, FrameRequestCallback>();
   let rafId = 0;
   let now = 1000;
-  const stats = { drawCalls: 0, arcs: [] as { x: number; y: number }[] };
+  const stats = { drawCalls: 0, fullClears: 0, arcs: [] as { x: number; y: number }[] };
 
   function fakeContext(): CanvasRenderingContext2D {
     const gradient = { addColorStop: () => {} };
@@ -25,6 +25,9 @@ export function useFrameHarness() {
           return (w: number, h: number) => ({ data: new Uint8ClampedArray(Math.max(1, (w | 0) * (h | 0)) * 4), width: w, height: h });
         }
         if (prop === "arc") return (x: number, y: number) => { stats.arcs.push({ x, y }); };
+        if (prop === "clearRect") {
+          return (x: number, y: number, w: number, h: number) => { if (x === 0 && y === 0 && w === 800 && h === 500) stats.fullClears++; };
+        }
         return () => {
           if (prop === "fill" || prop === "stroke" || prop === "drawImage" || prop === "fillRect") stats.drawCalls++;
         };
@@ -50,6 +53,7 @@ export function useFrameHarness() {
   beforeEach(() => {
     rafQueue = new Map();
     stats.drawCalls = 0;
+    stats.fullClears = 0;
     stats.arcs = [];
     vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
       rafQueue.set(++rafId, cb);

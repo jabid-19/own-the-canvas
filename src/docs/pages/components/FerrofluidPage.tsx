@@ -86,7 +86,7 @@ function FerrofluidPlayground({ onReset }: { onReset?: () => void }) {
   const preview = (
     <div style={{ width: "100%", height: "100%", position: "relative", background: backgroundColor }}>
       {effect}
-      <PLiveLabel text="Your cursor is the magnet \u00b7 click to pulse" />
+      <PLiveLabel text="Your cursor is the magnet · click to pulse" />
     </div>
   );
 

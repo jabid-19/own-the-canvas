@@ -5,7 +5,7 @@ import { subscribe, solidsFor } from "../runtime/world";
 export interface FrameInfo {
   /** 0.25..1 — lowered by the governor when frames run slow. Scale particle budgets by it. */
   quality: number;
-  /** Overlay canvases are already cleared; effects must not paint a background. */
+  /** Overlay canvases sit over the page; effects must not paint a background. */
   overlay: boolean;
   /** DOM solids in canvas-local px. Empty unless `collide` is on. */
   solids: readonly Solid[];
@@ -17,8 +17,10 @@ export interface CanvasSetupOptions {
   onResize?: (w: number, h: number) => void;
   /** Skip the built-in rAF loop entirely. */
   noLoop?: boolean;
-  /** Fixed full-viewport canvas: sized from the window, cleared each frame. */
+  /** Fixed full-viewport canvas, sized from the window. */
   overlay?: boolean;
+  /** Skip the clear before each frame, for opaque effects that draw onto their previous one. */
+  keepFrame?: boolean;
   /** Track [data-otc-solid] elements and pass them to onFrame. */
   collide?: boolean;
   /** "static" (default): one frame, no loop, when the OS asks for reduced motion. */
@@ -41,7 +43,7 @@ const MAX_DT = 64;
  *
  *   size: overlay ? window resize : ResizeObserver(parent) ─> DPR (capped) ─> onResize
  *   loop runs only when: !noLoop && visible on screen && tab visible && !reduced motion
- *   each frame: dt = min(elapsed, 64) ─> governor ─> overlay ? clearRect : -
+ *   each frame: dt = min(elapsed, 64) ─> governor ─> keepFrame ? - : clearRect
  *               ─> onFrame(ctx, w, h, dt, { quality, overlay, solids })
  *   resume after pause resets the clock, so dt never spikes.
  */
@@ -49,6 +51,7 @@ export function useCanvasSetup(options: CanvasSetupOptions = {}): CanvasSetupRes
   const {
     noLoop = false,
     overlay = false,
+    keepFrame = false,
     collide = false,
     reducedMotion = "static",
     maxDpr = 2,
@@ -84,7 +87,7 @@ export function useCanvasSetup(options: CanvasSetupOptions = {}): CanvasSetupRes
 
     const render = (dt: number) => {
       if (w === 0 || h === 0) return;
-      if (overlay) ctx.clearRect(0, 0, w, h);
+      if (!keepFrame) ctx.clearRect(0, 0, w, h);
       onFrameRef.current?.(ctx, w, h, dt, {
         quality: governor.quality,
         overlay,
@@ -119,7 +122,8 @@ export function useCanvasSetup(options: CanvasSetupOptions = {}): CanvasSetupRes
       canvas.height = Math.round(ch * dpr);
       canvas.style.width = `${cw}px`;
       canvas.style.height = `${ch}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // Not plain dpr: the buffer is rounded, and a fill must reach its last pixel
+      ctx.setTransform(canvas.width / cw, 0, 0, canvas.height / ch, 0, 0);
       w = cw;
       h = ch;
       onResizeRef.current?.(w, h);
@@ -185,7 +189,7 @@ export function useCanvasSetup(options: CanvasSetupOptions = {}): CanvasSetupRes
       mq?.removeEventListener?.("change", onMotionPref);
       unsubscribe?.();
     };
-  }, [canvas, noLoop, overlay, collide, reducedMotion, maxDpr]);
+  }, [canvas, noLoop, overlay, keepFrame, collide, reducedMotion, maxDpr]);
 
   return { canvasRef: setCanvas, canvas };
 }

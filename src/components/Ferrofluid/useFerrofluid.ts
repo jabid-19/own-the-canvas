@@ -187,7 +187,7 @@ export function useFerrofluid(options: UseFerrofluidOptions) {
       ctx.fillStyle = fluid;
       for (const rp of reflectionPaths) ctx.fill(rp);
       ctx.restore();
-      if (!frame.overlay) {
+      if (!frame.overlay && o.backgroundColor !== "transparent") {
         const fade = ctx.createLinearGradient(0, y0, 0, Math.min(h, y0 + maxH));
         fade.addColorStop(0, hexToRgba(o.backgroundColor, 0));
         fade.addColorStop(1, hexToRgba(o.backgroundColor, 1));

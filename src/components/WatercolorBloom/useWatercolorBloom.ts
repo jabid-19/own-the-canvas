@@ -188,8 +188,11 @@ export function useWatercolorBloom(options: UseWatercolorBloomOptions) {
 
     // Old washes slowly fade back into the paper
     if (o.animated && o.fadeSpeed > 0 && s.pctx && s.paper) {
+      // No paper color to fade into when transparent: erase instead
+      if (o.backgroundColor === "transparent") s.pctx.globalCompositeOperation = "destination-out";
       s.pctx.fillStyle = hexToRgba(o.backgroundColor, Math.min(1, o.fadeSpeed * 3 * k));
       s.pctx.fillRect(0, 0, s.paper.width, s.paper.height);
+      s.pctx.globalCompositeOperation = "source-over";
     }
 
     if (s.paper) {

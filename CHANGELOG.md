@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- `backgroundColor="transparent"` no longer leaves smears in `Jellyfish`, `Hummingbird`, `Komorebi`, `Octopus`, `Snail`, `Sunflowers`, `Candle`, and other effects on the shared canvas runtime that fill with their background color, such as `Fireflies`. The runtime now clears the canvas before every frame.
+- `Ferrofluid` with `backgroundColor="transparent"` no longer paints a white slab under the pool.
+- `WatercolorBloom` with `backgroundColor="transparent"` no longer washes the page out to white as old blooms fade.
+- `GrassField`, `KelpForest`, `Moths`, `SnowDrift` and `TornadoVortex` with `backgroundColor="transparent"` no longer pick up a white tint; they shade toward black like the other effects.
+
 ## [2.0.5] - 2026-12-30
 
 ### Changed
