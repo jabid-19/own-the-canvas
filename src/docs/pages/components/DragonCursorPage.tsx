@@ -67,6 +67,7 @@ function DragonCursorPlayground({ onReset }: { onReset?: () => void }) {
     `  fireColor="${fireColor}"`,
     `  backgroundColor="${bg}"`,
     `  segmentCount={${segments}}`,
+    `  segmentSize={${segSize}}`,
     `  wingSpan={${wingSpan}}`,
     `  followSpeed={${followSpeed}}`,
     `  showFire={${showFire}}`,

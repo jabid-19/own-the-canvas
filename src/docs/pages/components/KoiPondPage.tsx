@@ -56,6 +56,7 @@ function KoiPondPlayground({ onReset }: { onReset?: () => void }) {
     `<KoiPond`,
     `  preset="${preset}"`,
     `  fishColor="${fishColor}"`,
+    `  scaleColor="${scaleColor}"`,
     `  waterColor="${waterColor}"`,
     `  lilyColor="${lilyColor}"`,
     `  fishCount={${fishCount}}`,

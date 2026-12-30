@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { Home } from "./pages/Home";
 import { Overview } from "./pages/Overview";
+import { NotFound } from "./pages/NotFound";
 import { dismissBoot } from "./boot";
 
 const Playground = lazy(() => import("./pages/Playground").then((m) => ({ default: m.Playground })));
@@ -190,6 +191,7 @@ export function DocsApp() {
           <Route path="/components/moonlit-sea" element={<MoonlitSeaPage />} />
           <Route path="/components/cloud-sea" element={<CloudSeaPage />} />
           <Route path="/components/ferrofluid" element={<FerrofluidPage />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
     </Layout>

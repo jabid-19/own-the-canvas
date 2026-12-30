@@ -54,6 +54,7 @@ function MatrixRainPlayground({ onReset }: { onReset?: () => void }) {
     `  charset="${charset}"`,
     `  fontSize={${fontSize}}`,
     `  speed={${speed}}`,
+    `  resetThreshold={${resetThreshold}}`,
     `  backgroundColor="${bg}"`,
     `  width="100%"`,
     `  height="100%"`,

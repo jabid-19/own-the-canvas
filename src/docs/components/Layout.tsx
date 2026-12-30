@@ -130,6 +130,10 @@ export function Layout({ children }: LayoutProps) {
   useEffect(() => {
     setMobileOpen(false);
     lenisRef.current?.scrollTo(0, { immediate: true });
+  }, [location.pathname, location.hash]);
+
+  // `key` changes on every navigation, so clicking the same #link again scrolls again.
+  useEffect(() => {
     if (!location.hash) return;
     // deep links like /overview#ai: wait a frame for the page to render, then glide to the section
     const id = requestAnimationFrame(() => {
@@ -137,7 +141,7 @@ export function Layout({ children }: LayoutProps) {
       if (el) lenisRef.current?.scrollTo(el, { offset: -24 });
     });
     return () => cancelAnimationFrame(id);
-  }, [location.pathname, location.hash]);
+  }, [location.pathname, location.hash, location.key]);
 
   return (
     <>

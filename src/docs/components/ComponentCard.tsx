@@ -222,7 +222,8 @@ export function ComponentCard({ name, description, path, accent, preview }: Comp
           to={path}
           className="component-card"
           data-testid="component-card"
-          onMouseEnter={() => setHovered(true)}
+          // Touch fires enter just before click, so the Preview button would switch on and straight off again.
+          onPointerEnter={(e) => { if (e.pointerType !== "touch") setHovered(true); }}
           onMouseLeave={() => setHovered(false)}
         >
         <div className="component-card-preview" aria-hidden="true">
