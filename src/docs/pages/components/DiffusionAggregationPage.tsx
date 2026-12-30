@@ -58,6 +58,7 @@ function DiffusionAggregationPlayground({ onReset }: { onReset?: () => void }) {
     `  stepsPerFrame={${stepsPerFrame}}`,
     `  seedMode="${seedMode}"`,
     showWalkers ? `  showWalkers` : null,
+    showWalkers ? `  walkerColor="${walkerColor}"` : null,
     !glowEffect ? `  glowEffect={false}` : null,
     glowBlur !== 8 ? `  glowBlur={${glowBlur}}` : null,
     `  width="100%"`,

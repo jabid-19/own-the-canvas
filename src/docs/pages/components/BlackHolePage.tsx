@@ -68,6 +68,7 @@ function BlackHolePlayground({ onReset }: { onReset?: () => void }) {
     `<BlackHole`,
     `  preset="${preset}"`,
     `  diskColor="${diskColor}"`,
+    `  jetColor="${jetColor}"`,
     `  backgroundColor="${bg}"`,
     `  particleCount={${particleCount}}`,
     `  eventHorizonRadius={${ehRadius}}`,
