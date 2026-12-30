@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.0.5] - 2026-12-30
+
 ### Changed
 
 - The library is now described as a canvas art library across the homepage, README, npm description and AI docs. No API changes.
